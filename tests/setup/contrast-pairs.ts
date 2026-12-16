@@ -1,0 +1,30 @@
+/** Text/background token pairs checked for WCAG contrast, with the minimum ratio for each. */
+export const TEXT_PAIRS: [fg: string, bg: string, min: number][] = [
+  ['fg', 'page', 4.5],
+  ['fg', 'surface', 4.5],
+  ['fg-muted', 'surface', 4.5],
+  ['fg-muted', 'page', 4.5],
+  ['fg-muted', 'surface-muted', 4.5],
+  ['fg-subtle', 'surface', 3],
+  ['link', 'surface', 4.5],
+  ['on-primary', 'primary', 4.5],
+  ['primary-soft-fg', 'primary-soft', 4.5],
+  ['on-accent', 'accent', 4.5],
+  ['accent-soft-fg', 'accent-soft', 4.5],
+  ['on-secondary', 'secondary', 4.5],
+  ['secondary-soft-fg', 'secondary-soft', 4.5],
+  ['on-success', 'success', 4.5],
+  ['success-soft-fg', 'success-soft', 4.5],
+  ['on-danger', 'danger', 4.5],
+  ['danger-soft-fg', 'danger-soft', 4.5],
+  ['on-warning', 'warning', 4.5],
+  ['warning-soft-fg', 'warning-soft', 4.5],
+  ['on-info', 'info', 4.5],
+  ['info-soft-fg', 'info-soft', 4.5],
+  ['sidebar-fg', 'sidebar', 4.5],
+  ['sidebar-active-fg', 'sidebar-active', 4.5],
+  ['navbar-fg', 'navbar', 4.5],
+  ['on-surface-inverse', 'surface-inverse', 4.5],
+];
+/** Non-text UI pairs (WCAG 1.4.11): focus ring against the surface. */
+export const UI_PAIRS: [fg: string, bg: string, min: number][] = [['ring', 'surface', 3]];

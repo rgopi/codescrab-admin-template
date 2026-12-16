@@ -1,0 +1,67 @@
+/*
+ * CodeScrab Admin: Tailwind entry point.
+ *
+ * Only Tailwind directives live here. Visual styling is done with utility
+ * classes in components; colors, radius, fonts and shadows come from the
+ * token contract in src/themes/tokens.css and the six theme files.
+ */
+@import 'tailwindcss';
+
+@import '../themes/tokens.css';
+@import '../themes/ocean-blue.css';
+@import '../themes/emerald-grove.css';
+@import '../themes/violet-nova.css';
+@import '../themes/amber-sunset.css';
+@import '../themes/golden-horizon.css';
+@import '../themes/crimson-pulse.css';
+@import '../themes/bar-variants.css';
+@import './animations.css';
+
+/* `dark:` follows the resolved appearance mode set on any ancestor. */
+@custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));
+
+@layer base {
+  html {
+    @apply bg-page font-sans text-fg antialiased;
+  }
+  html[data-mode='dark'] {
+    @apply scheme-dark;
+  }
+  html[data-mode='light'] {
+    @apply scheme-light;
+  }
+  ::selection {
+    @apply bg-primary/20;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+/*
+ * Printing: when an element with .print-area is on screen, only it is printed
+ * (invoices, packing slips). Without one, the whole page prints as normal.
+ */
+@media print {
+  body:has(.print-area) * {
+    visibility: hidden;
+  }
+  body:has(.print-area) .print-area,
+  body:has(.print-area) .print-area * {
+    visibility: visible;
+  }
+  body:has(.print-area) .print-area {
+    position: absolute;
+    inset: 0 0 auto 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+  body:has(.print-area) .print-area .print-area {
+    position: static;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

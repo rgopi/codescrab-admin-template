@@ -1,0 +1,49 @@
+/*
+ * Sidebar and navbar color options. Tokens only.
+ *
+ * The attribute is placed on the sidebar or navbar element itself, so the
+ * override applies to that bar and everything inside it, in every theme and
+ * in light or dark mode. "default" uses the theme's own sidebar/navbar tokens.
+ */
+
+[data-bar='light'] {
+  --color-sidebar: #ffffff;
+  --color-sidebar-fg: var(--color-neutral-700);
+  --color-sidebar-fg-muted: var(--color-neutral-500);
+  --color-sidebar-hover: var(--color-neutral-100);
+  --color-sidebar-active: color-mix(in oklab, var(--color-primary) 12%, #ffffff);
+  --color-sidebar-active-fg: color-mix(in oklab, var(--color-primary) 70%, #000000);
+  --color-sidebar-border: var(--color-neutral-200);
+  --color-navbar: #ffffff;
+  --color-navbar-fg: var(--color-neutral-700);
+  --color-navbar-hover: var(--color-neutral-100);
+  --color-navbar-border: var(--color-neutral-200);
+}
+
+[data-bar='dark'] {
+  --color-sidebar: var(--color-neutral-900);
+  --color-sidebar-fg: var(--color-neutral-300);
+  --color-sidebar-fg-muted: var(--color-neutral-500);
+  --color-sidebar-hover: rgb(255 255 255 / 0.06);
+  --color-sidebar-active: color-mix(in oklab, var(--color-primary) 28%, transparent);
+  --color-sidebar-active-fg: #ffffff;
+  --color-sidebar-border: rgb(255 255 255 / 0.08);
+  --color-navbar: var(--color-neutral-900);
+  --color-navbar-fg: var(--color-neutral-200);
+  --color-navbar-hover: rgb(255 255 255 / 0.08);
+  --color-navbar-border: rgb(255 255 255 / 0.08);
+}
+
+[data-bar='brand'] {
+  --color-sidebar: var(--color-primary);
+  --color-sidebar-fg: color-mix(in oklab, var(--color-on-primary) 88%, transparent);
+  --color-sidebar-fg-muted: color-mix(in oklab, var(--color-on-primary) 65%, transparent);
+  --color-sidebar-hover: color-mix(in oklab, var(--color-on-primary) 10%, transparent);
+  --color-sidebar-active: color-mix(in oklab, var(--color-on-primary) 18%, transparent);
+  --color-sidebar-active-fg: var(--color-on-primary);
+  --color-sidebar-border: color-mix(in oklab, var(--color-on-primary) 14%, transparent);
+  --color-navbar: var(--color-primary);
+  --color-navbar-fg: var(--color-on-primary);
+  --color-navbar-hover: color-mix(in oklab, var(--color-on-primary) 12%, transparent);
+  --color-navbar-border: color-mix(in oklab, var(--color-on-primary) 14%, transparent);
+}

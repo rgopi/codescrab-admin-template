@@ -1,0 +1,178 @@
+/** Analytics, statistics, communication, email and chat, notifications, support, calendar and time. */
+import { arc, circle, corner, dot, line, path, polyline, rect, solid } from '../registry/draw';
+import { defineIcons } from '../registry/types';
+
+const axes = path('M3.5 3.5v17h17');
+const envelope = rect(2.5, 5, 19, 14, 2) + path('m3 6.5 9 6.5 9-6.5');
+const bubble = path('M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z');
+const bell = path('M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15ZM10 20.5a2 2 0 0 0 4 0');
+const cal = rect(3.5, 5, 17, 15.5, 2) + path('M3.5 10h17M8 3v4M16 3v4');
+
+export const analyticsIcons = defineIcons('analytics', [
+  ['chart-area', axes + path('M7 16.5 10.5 11l3.5 3 5-7v9.5Z'), ['area chart', 'graph', 'trend']],
+  ['chart-bar-horizontal', path('M3.5 3.5v17') + rect(3.5, 5, 12, 3.5, 0.5) + rect(3.5, 10.3, 16, 3.5, 0.5) + rect(3.5, 15.5, 8, 3.5, 0.5), ['bar chart', 'ranking', 'horizontal']],
+  ['chart-bar-stacked', axes + path('M7.5 20.5v-6M7.5 14.5v-4M12 20.5v-9M12 11.5V6M16.5 20.5v-4M16.5 16.5v-6') + path('M5.8 14.5h3.4M10.3 11.5h3.4M14.8 16.5h3.4'), ['stacked bar', 'composition']],
+  ['chart-column', axes + rect(6.5, 12, 3, 8.5, 0.5) + rect(11.5, 7, 3, 13.5, 0.5) + rect(16.5, 10, 3, 10.5, 0.5), ['column chart', 'vertical bars']],
+  ['chart-donut', circle(12, 12, 9) + circle(12, 12, 4.5) + path('M12 3v4.5M16.5 12H21'), ['doughnut', 'ring chart', 'share']],
+  ['chart-pie-slice', path('M11 4a8.5 8.5 0 1 0 9 9h-9Z') + path('M14 2.5A7.5 7.5 0 0 1 21.5 10H14Z'), ['pie', 'segment', 'portion']],
+  ['chart-scatter', axes + dot(8, 15, 1.4) + dot(11, 11, 1.4) + dot(14, 13, 1.4) + dot(16, 7.5, 1.4) + dot(18.5, 10, 1.4) + dot(9, 8, 1.4), ['scatter plot', 'correlation', 'points']],
+  ['chart-bubble', circle(8, 15, 3.5) + circle(15.5, 8.5, 5) + circle(17.5, 18, 2.5), ['bubble chart']],
+  ['chart-radar', path('M12 3 20.5 9.2 17.3 19.3H6.7L3.5 9.2Z') + path('M12 7.5 16.5 10l-1.5 5.5H9.5L7.5 11Z') + path('M12 3v9M20.5 9.2 12 12M17.3 19.3 12 12M6.7 19.3 12 12M3.5 9.2 12 12'), ['spider chart', 'web chart', 'skills']],
+  ['chart-funnel', path('M3 4h18l-6.5 8v6.5l-5 2V12Z'), ['funnel', 'conversion', 'pipeline']],
+  ['chart-gantt', path('M3.5 3.5v17') + rect(6, 5, 7, 3, 1) + rect(9, 10.5, 9, 3, 1) + rect(13, 16, 7, 3, 1), ['gantt', 'timeline', 'schedule']],
+  ['chart-histogram', axes + path('M6 20.5V14h3V9h3v4h3V7h3v13.5'), ['histogram', 'distribution']],
+  ['chart-waterfall', axes + rect(6, 13, 2.5, 7.5) + rect(9.5, 9, 2.5, 4) + rect(13, 6, 2.5, 3) + rect(16.5, 6, 2.5, 14.5), ['waterfall', 'bridge chart']],
+  ['chart-treemap', rect(3, 3, 18, 18, 1.5) + path('M12 3v18M12 12h9M3 14h9M16.5 12v9'), ['treemap', 'hierarchy', 'proportions']],
+  ['chart-heatmap', rect(3, 3, 18, 18, 1.5) + solid('M3.5 3.5h5.5v5.5H3.5ZM15 9h5.5v6H15ZM9 15h6v5.5H9Z') + path('M9 3v18M15 3v18M3 9h18M3 15h18'), ['heatmap', 'matrix', 'density']],
+  ['chart-sparkline', path('M3 15l3-4 3 2 3-6 3 5 3-3 3 4'), ['sparkline', 'mini chart', 'trend']],
+  ['chart-line-up', axes + path('m7 15 4-4 3 2 5-6') + path('M15.5 7H19v3.5'), ['growth', 'increase', 'uptrend']],
+  ['chart-line-down', axes + path('m7 8 4 4 3-2 5 6') + path('M15.5 16H19v-3.5'), ['decline', 'downtrend']],
+  ['chart-multi-line', axes + path('m7 16 4-5 4 3 4-6M7 10l4 3 4-4 4 2'), ['comparison', 'multiple series']],
+  ['analytics-magnify', axes + path('m7 16 3-4 3 2') + circle(16, 10, 3) + path('m18.2 12.2 2.3 2.3'), ['insights', 'analysis', 'investigate']],
+  ['pulse', path('M2.5 12h4l2-5 4 10 2.5-5h6.5'), ['heartbeat', 'live', 'realtime', 'monitor']],
+  ['funnel-alt', path('M4 4h16M6.5 9h11M9 14h6M11 19h2'), ['filter funnel', 'narrowing']],
+  ['data-trend', rect(3, 3, 18, 18, 2) + path('m7 15 3-3 2.5 2 4.5-5'), ['trend card', 'analytics tile']],
+  ['realtime', circle(12, 12, 2) + path('M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14'), ['live data', 'streaming', 'broadcast']],
+]);
+
+export const statisticsIcons = defineIcons('statistics', [
+  ['sigma', path('M18 5H6l6 7-6 7h12'), ['sum', 'total', 'math']],
+  ['average', circle(12, 12, 6) + line(5, 19, 19, 5), ['mean', 'avg']],
+  ['median', axes + path('M6.5 20.5V12M10.5 20.5V8M14.5 20.5V5M18.5 20.5V13') + path('M5 12.5h15', ), ['middle value', 'median line']],
+  ['bell-curve', path('M2.5 19.5c3.5 0 4.5-14 9.5-14s6 14 9.5 14') + line(12, 5.5, 12, 19.5), ['normal distribution', 'gaussian']],
+  ['percentage-circle', circle(12, 12, 9) + arc(12, 12, 9, -90, 120) + path('M9 15l6-6') + dot(9.5, 9.5, 0.9) + dot(14.5, 14.5, 0.9), ['progress', 'completion rate']],
+  ['counter', rect(3, 6, 18, 12, 2) + path('M7 10v4M10 10h2v2h-2v2h2M15 10h2v4h-2M15 12h2'), ['count', 'numbers', 'tally']],
+  ['tally-marks', path('M5 5v14M9 5v14M13 5v14M17 5v14M3 15 19 7'), ['count', 'votes']],
+  ['ratio', circle(7, 7, 3) + circle(17, 17, 3) + line(19, 5, 5, 19), ['proportion', 'rate']],
+  ['benchmark', path('M3.5 20.5h17M6 20.5V14M10 20.5V9M14 20.5V12M18 20.5V6') + path('M3.5 11h17', ) , ['target line', 'baseline', 'goal']],
+  ['dice', rect(3.5, 3.5, 17, 17, 3) + dot(8, 8, 1.4) + dot(16, 8, 1.4) + dot(12, 12, 1.4) + dot(8, 16, 1.4) + dot(16, 16, 1.4), ['random', 'probability', 'chance']],
+  ['variance', axes + path('M6 12h14') + path('M8 8v8M12 5v14M16 10v4') , ['spread', 'deviation', 'range']],
+  ['ranking', path('M8.5 20.5v-9h7v9M3 20.5v-6h5.5M15.5 20.5v-4H21v4M3 20.5h18') + path('m12 4 1 2 2 .3-1.5 1.4.4 2.1L12 8.8l-1.9 1 .4-2.1L9 6.3l2-.3Z'), ['leaderboard', 'podium', 'top']],
+  ['scorecard', rect(4, 3, 16, 18, 2) + path('M8 8h8M8 12h3M8 16h3') + path('M14 12h2M14 16h2'), ['score', 'results', 'kpi sheet']],
+  ['survey', rect(4, 3, 16, 18, 2) + rect(7.5, 7, 3, 3, 0.5) + path('M13 8.5h3.5') + rect(7.5, 13, 3, 3, 0.5) + path('M13 14.5h3.5') + polyline([[8, 8.5], [9, 9.5], [10.5, 7.5]]), ['poll', 'questionnaire', 'form']],
+  ['poll', rect(3, 3, 18, 18, 2) + path('M7 17v-4M12 17V7M17 17v-7'), ['vote', 'results', 'survey']],
+  ['population', circle(7, 7, 2.5) + circle(17, 7, 2.5) + circle(12, 14, 2.5) + path('M3 14a4 4 0 0 1 6.5-3M21 14a4 4 0 0 0-6.5-3M7.5 21a4.5 4.5 0 0 1 9 0'), ['demographics', 'census', 'people']],
+]);
+
+export const moreCommunicationIcons = defineIcons('communication', [
+  ['phone-call', path('M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.5 1.5A15.5 15.5 0 0 1 3.5 5.5 1.5 1.5 0 0 1 5 4Z') + path('M14.5 3.5a6 6 0 0 1 6 6M14.5 7a2.5 2.5 0 0 1 2.5 2.5'), ['calling', 'ringing', 'contact']],
+  ['phone-incoming', path('M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.5 1.5A15.5 15.5 0 0 1 3.5 5.5 1.5 1.5 0 0 1 5 4Z') + path('M20.5 3.5 15 9M15 5v4h4'), ['incoming call', 'receive call']],
+  ['phone-outgoing', path('M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.5 1.5A15.5 15.5 0 0 1 3.5 5.5 1.5 1.5 0 0 1 5 4Z') + path('M15 9l5.5-5.5M16.5 3.5h4v4'), ['outgoing call', 'dial']],
+  ['phone-missed', path('M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.5 1.5A15.5 15.5 0 0 1 3.5 5.5 1.5 1.5 0 0 1 5 4Z') + path('m15 3.5 5 5M20 3.5l-5 5'), ['missed call']],
+  ['phone-off', path('M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.5 1.5A15.5 15.5 0 0 1 3.5 5.5 1.5 1.5 0 0 1 5 4Z') + corner.slash, ['hang up', 'end call', 'no calls']],
+  ['video-call', rect(2.5, 6, 13, 12, 2) + path('m15.5 10.5 6-3.5v10l-6-3.5'), ['video', 'camera call', 'meeting']],
+  ['video-call-off', rect(2.5, 6, 13, 12, 2) + path('m15.5 10.5 6-3.5v10l-6-3.5') + corner.slash, ['camera off', 'video off']],
+  ['microphone', rect(9, 2.5, 6, 11.5, 3) + path('M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4M8.5 21.5h7'), ['mic', 'voice', 'record audio']],
+  ['microphone-off', rect(9, 2.5, 6, 11.5, 3) + path('M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4M8.5 21.5h7') + corner.slash, ['mute', 'mic off']],
+  ['headset', path('M4 14v-2a8 8 0 0 1 16 0v2') + rect(3, 13, 4, 6, 1.5) + rect(17, 13, 4, 6, 1.5) + path('M19 19a3 3 0 0 1-3 2.5h-3'), ['support', 'call center', 'headphones']],
+  ['voicemail', circle(6.5, 12, 4) + circle(17.5, 12, 4) + line(6.5, 16, 17.5, 16), ['voice message', 'recording']],
+  ['broadcast', circle(12, 12, 2) + path('M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8'), ['live', 'transmit', 'signal']],
+  ['satellite-dish', path('M4 10a10 10 0 0 0 10 10ZM9 15l4.5-4.5') + circle(14.5, 9.5, 1.5) + path('M15 4a5 5 0 0 1 5 5M15 1.5A7.5 7.5 0 0 1 22.5 9'), ['satellite', 'antenna', 'signal']],
+  ['walkie-talkie', rect(6, 7, 12, 14.5, 2) + path('M9 7V2.5M9 11.5h6M9 14.5h6M9 17.5h3'), ['radio', 'push to talk']],
+  ['translate', path('M3.5 5h8M7.5 3v2M9.5 5c-.4 3.5-2.6 6.2-5.5 7.5M5.5 8.5c.9 1.7 2.4 3 4.3 3.7') + path('M12 20.5 15.5 12l3.5 8.5M13.3 17.5h4.4') , ['language', 'interpret', 'multilingual']],
+  ['sign-language', path('M8 13V6a1.5 1.5 0 0 1 3 0v5M11 5a1.5 1.5 0 0 1 3 0v6M14 6.5a1.5 1.5 0 0 1 3 0V14a6.5 6.5 0 0 1-6.5 6.5A6 6 0 0 1 5 16l-1.5-3a1.5 1.5 0 0 1 2.6-1.5L8 14'), ['hand', 'asl', 'accessibility']],
+]);
+
+export const emailChatIcons = defineIcons('email-chat', [
+  ['mail-open', path('M3 10 12 3.5 21 10v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z') + path('m3 10 9 6 9-6'), ['read email', 'opened']],
+  ['mail-plus', envelope + corner.plus, ['compose', 'new email']],
+  ['mail-check', envelope + corner.check, ['email sent', 'verified email']],
+  ['mail-x', envelope + corner.x, ['email failed', 'unsubscribe']],
+  ['mail-search', envelope + corner.search, ['search mail']],
+  ['mail-star', envelope + corner.star, ['starred email', 'important mail']],
+  ['mail-lock', envelope + corner.lock, ['encrypted email', 'secure mail']],
+  ['mail-forward', envelope + path('M15 18.5h6M18.5 16l2.5 2.5-2.5 2.5'), ['forward email']],
+  ['mail-reply', path('M9 14 4 9l5-5') + path('M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5V20'), ['reply']],
+  ['mail-reply-all', path('M11 14 6 9l5-5M7 14 2 9l5-5') + path('M6 9h8.5a5.5 5.5 0 0 1 5.5 5.5V20'), ['reply all']],
+  ['mail-attachment', envelope + path('M17 21.5v-5a1.5 1.5 0 0 1 3 0V20'), ['attachment', 'email file']],
+  ['mailbox', path('M8 9.5a4 4 0 0 0-4 4V20h16v-6.5a4 4 0 0 0-4-4H8a4 4 0 0 1 4 4V20') + path('M14 9.5V3.5h3.5v2H14'), ['postbox', 'letterbox']],
+  ['outbox', path('M3.5 13.5h4.5l1.5 2.5h5l1.5-2.5h4.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19Z') + path('M12 11V3.5M8.5 7 12 3.5 15.5 7'), ['sent', 'outgoing']],
+  ['spam', polygon8() + path('M12 8v4.5') + dot(12, 15.5), ['junk', 'unwanted']],
+  ['drafts', path('M3 10 12 3.5 21 10v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z') + path('M9 12.5h6M9 15.5h4'), ['draft', 'unsent']],
+  ['newsletter', rect(3, 4, 18, 16, 2) + rect(6, 7.5, 5, 4, 0.5) + path('M13.5 8h4.5M13.5 11h4.5M6 14.5h12M6 17h8'), ['bulletin', 'subscription email']],
+  ['chat-bubble', bubble, ['message', 'comment', 'talk']],
+  ['chat-dots', bubble + dot(8, 11, 1.1) + dot(12, 11, 1.1) + dot(16, 11, 1.1), ['typing', 'message']],
+  ['chat-text', bubble + path('M7.5 9h9M7.5 12.5h6'), ['message', 'sms', 'text']],
+  ['chats', path('M15.5 8.5h4a1 1 0 0 1 1 1v8.5a1 1 0 0 1-1 1h-1v2.5L15.5 19h-5a1 1 0 0 1-1-1v-1.5') + path('M3.5 4h11a1 1 0 0 1 1 1v8.5a1 1 0 0 1-1 1h-7L4.5 17v-2.5h-1a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z'), ['conversations', 'messages', 'discussion']],
+  ['chat-round', path('M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z'), ['conversation', 'whatsapp style', 'messaging']],
+  ['chat-check', bubble + polyline([[9, 11], [11, 13], [15.5, 8.5]]), ['message read', 'resolved']],
+  ['chat-plus', bubble + path('M12 8v6M9 11h6'), ['new message', 'start chat']],
+  ['chat-question', bubble + path('M10 9a2 2 0 1 1 2.7 1.9c-.4.2-.7.6-.7 1.1') + dot(12, 14.3, 0.9), ['faq', 'ask', 'help chat']],
+  ['chat-alert', bubble + path('M12 8v3.5') + dot(12, 14, 0.9), ['urgent message', 'flagged']],
+  ['chat-off', bubble + corner.slash, ['comments disabled', 'muted chat']],
+  ['comment-square', path('M4 4h16v12H13l-4 4v-4H4Z'), ['comment', 'note', 'feedback']],
+  ['message-circle-heart', path('M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z') + path('M12 15s-3.5-2-3.5-4.3a1.8 1.8 0 0 1 3.5-.7 1.8 1.8 0 0 1 3.5.7C15.5 13 12 15 12 15Z'), ['love message', 'kudos']],
+  ['sms', rect(6, 2.5, 12, 19, 2) + path('M9 7.5h6M9 10.5h4') + path('M10.5 18.5h3'), ['text message', 'mobile message']],
+  ['mention', bubble + circle(12, 11, 1.8) + path('M13.8 11v.7a1.3 1.3 0 0 0 2.6 0V11a4.4 4.4 0 1 0-1.7 3.4'), ['tag someone', 'at']],
+  ['thread', path('M5 4v16M5 8h5a2 2 0 0 1 2 2v0M5 15h9a2 2 0 0 1 2 2v0') + rect(12, 8, 8, 4, 1) + rect(16, 15, 5, 4, 1), ['replies', 'conversation thread']],
+  ['send-plane', path('M21 3 3 10.5l7.5 3 3 7.5Z') + path('M21 3l-10.5 10.5'), ['send message', 'submit']],
+]);
+
+function polygon8() {
+  return '<path d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3Z"/>';
+}
+
+export const notificationIcons = defineIcons('notifications', [
+  ['bell-ring', bell + path('M3 9.5A9 9 0 0 1 5.5 4M21 9.5A9 9 0 0 0 18.5 4'), ['ringing', 'alert', 'alarm']],
+  ['bell-off', bell + corner.slash, ['mute', 'silent', 'notifications off']],
+  ['bell-plus', bell + path('M12 8.5v5M9.5 11h5'), ['subscribe', 'add reminder']],
+  ['bell-check', bell + polyline([[9.5, 11.5], [11.3, 13.3], [14.8, 9.8]]), ['notifications read', 'acknowledged']],
+  ['bell-dot', bell + solid('M18 2.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z'), ['unread', 'new notification']],
+  ['bell-z', bell + path('M10 9h4l-4 4h4'), ['snooze', 'do not disturb']],
+  ['notification-box', rect(3, 5, 15, 15, 2) + solid('M19 2.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z') + path('M6.5 11h8M6.5 14.5h5'), ['notification', 'badge', 'app alert']],
+  ['inbox-in', path('M3.5 13.5h4.5l1.5 2.5h5l1.5-2.5h4.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19Z') + path('M12 3.5V11M8.5 7.5 12 11l3.5-3.5'), ['receive', 'incoming']],
+  ['alarm-clock', circle(12, 13, 7.5) + path('M12 9v4l2.5 1.5M4 4 2.5 5.5M20 4l1.5 1.5M6.5 19.5 5 21M17.5 19.5 19 21'), ['wake up', 'reminder', 'timer']],
+  ['alarm-off', circle(12, 13, 7.5) + path('M4 4 2.5 5.5M20 4l1.5 1.5') + corner.slash, ['alarm disabled']],
+  ['megaphone-off', path('M4 9.5v5h3l7 4.5v-14L7 9.5Z') + corner.slash, ['muted announcement']],
+  ['announcement', path('M18.5 4v16M18.5 6 7 9.5H4.5v5H7L18.5 18') + path('M7.5 14.5 9 20h2.5L10.5 15'), ['news', 'broadcast', 'promotion']],
+  ['toast-message', rect(3, 13, 18, 7, 2) + path('M6.5 16.5h7') + rect(6, 4, 12, 5, 1.5), ['snackbar', 'popup', 'toast']],
+  ['banner', path('M3.5 4.5h17v6h-17Z') + path('M6 7.5h8') + path('M3.5 14h17M3.5 18h12'), ['top banner', 'header message']],
+  ['badge-count', rect(3, 7, 13, 13, 2) + circle(17.5, 6.5, 3.5) + path('M17 5.3l.8-.5V8'), ['counter', 'unread count']],
+  ['siren', path('M6.5 18.5V13a5.5 5.5 0 0 1 11 0v5.5M4.5 18.5h15v2h-15Z') + path('M12 2.5v2M4 6.5 5.5 8M20 6.5 18.5 8M2.5 13h2M19.5 13h2'), ['emergency', 'urgent', 'alarm']],
+]);
+
+export const supportIcons = defineIcons('support', [
+  ['lifebuoy', circle(12, 12, 9) + circle(12, 12, 4) + path('m5.6 5.6 3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6'), ['help', 'support', 'rescue']],
+  ['question-square', rect(3.5, 3.5, 17, 17, 3) + path('M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4') + dot(12, 16.8, 0.9), ['help', 'faq', 'unknown']],
+  ['knowledge-base', path('M4 4.5h6a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4ZM20 4.5h-6a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2h6Z') + path('M15 8.5h2.5M15 11.5h2.5'), ['docs', 'articles', 'help center']],
+  ['ticket-plus', path('M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6Z') + path('M12 9.5v5M9.5 12h5'), ['new ticket', 'raise request']],
+  ['ticket-check', path('M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6Z') + polyline([[9, 12], [11, 14], [15, 10]]), ['resolved ticket', 'closed']],
+  ['customer-service', circle(12, 9, 4) + path('M5 9a7 7 0 0 1 14 0v2.5M19 11.5v1.5a3 3 0 0 1-3 3h-2.5') + path('M5.5 21a6.5 6.5 0 0 1 13 0') + rect(3.5, 8, 2.5, 4, 1), ['agent', 'helpdesk', 'support rep']],
+  ['feedback', path('M4 4h16v12H13l-4 4v-4H4Z') + path('m12 7 .9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2L9 9.1l2-.3Z'), ['rate us', 'review', 'opinion']],
+  ['bug-report', rect(7, 7.5, 10, 12.5, 5) + path('M9.5 7.5a2.5 2.5 0 0 1 5 0M7 12H3.5M20.5 12H17M7 16.5H4M20 16.5h-3') + path('M12 11v3') + dot(12, 16.5, 0.9), ['report issue', 'problem']],
+  ['live-chat', path('M14 5H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h0v4l5-4h11a1 1 0 0 0 1-1v-5') + path('M7.5 11h5') + solid('M19 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z'), ['chat support', 'online help']],
+  ['help-circle-hands', circle(12, 8.5, 5) + path('M10.5 7.5a1.5 1.5 0 1 1 2 1.4c-.3.1-.5.4-.5.8') + dot(12, 11, 0.7) + path('M3 16.5 7.5 15l3 1.5h3.5a1.5 1.5 0 0 1 0 3H10M3 21h5l4.5-1.5 7-3.5a1.4 1.4 0 0 0-1.5-2.3L14 15.5'), ['assist', 'care', 'service']],
+  ['sla', circle(12, 13, 7.5) + path('M12 9v4l2.5 1.5M9.5 2.5h5M12 2.5v3'), ['response time', 'service level', 'deadline']],
+  ['escalate', path('M12 20.5V5M6 11l6-6 6 6') + path('M4 20.5h16'), ['priority up', 'raise']],
+  ['on-hold', circle(12, 12, 9) + path('M10 8.5v7M14 8.5v7'), ['paused', 'waiting']],
+]);
+
+export const calendarIcons = defineIcons('calendar', [
+  ['calendar-plus', cal + path('M12 12.5v5M9.5 15h5'), ['add event', 'schedule']],
+  ['calendar-minus', cal + line(9.5, 15, 14.5, 15), ['remove event']],
+  ['calendar-check', cal + polyline([[9, 15], [11, 17], [15, 13]]), ['confirmed', 'booked', 'done']],
+  ['calendar-x', cal + path('m9.5 12.5 5 5M14.5 12.5l-5 5'), ['cancelled', 'unavailable']],
+  ['calendar-clock', rect(3.5, 5, 12, 15.5, 2) + path('M3.5 10h12M8 3v4M13 3v4') + circle(17, 17, 4) + path('M17 15.3V17l1.2.9'), ['schedule', 'timing', 'appointment']],
+  ['calendar-days', cal + dot(8, 13.5, 0.9) + dot(12, 13.5, 0.9) + dot(16, 13.5, 0.9) + dot(8, 17, 0.9) + dot(12, 17, 0.9) + dot(16, 17, 0.9), ['month', 'dates', 'agenda']],
+  ['calendar-week', cal + path('M6.5 14.5h11'), ['week view', 'weekly']],
+  ['calendar-range', cal + path('M7 14h4M13 17h4'), ['date range', 'period']],
+  ['calendar-heart', cal + path('M12 18.5s-3-1.7-3-3.6a1.5 1.5 0 0 1 3-.6 1.5 1.5 0 0 1 3 .6c0 1.9-3 3.6-3 3.6Z'), ['anniversary', 'date night', 'special day']],
+  ['calendar-star', cal + path('m12 12.3.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3Z'), ['holiday', 'important date', 'event']],
+  ['calendar-user', cal + circle(12, 14, 1.8) + path('M8.8 19a3.2 3.2 0 0 1 6.4 0'), ['appointment', 'meeting with']],
+  ['calendar-search', rect(3.5, 5, 13, 15.5, 2) + path('M3.5 10h13M8 3v4M13 3v4') + corner.search, ['find date']],
+  ['calendar-sync', cal + path('M15 13.5a3 3 0 0 0-5.4-.5M9 17.5a3 3 0 0 0 5.4.5M9.5 11.5v1.5H11M14.5 19.5V18H13'), ['sync calendar', 'refresh schedule']],
+  ['calendar-today', cal + rect(9.5, 12.5, 5, 5, 1), ['today', 'current day']],
+  ['clock-alarm', circle(12, 12, 8.5) + path('M12 7.5V12h4'), ['time', 'hours']],
+  ['clock-history', path('M4 12a8 8 0 1 0 2.3-5.7L4 8.5M4 4v4.5h4.5') + path('M12 8v4l3 2'), ['history', 'recent', 'past']],
+  ['clock-check', path('M20.4 13.5A8.5 8.5 0 1 0 12 20.5') + path('M12 7.5V12l2.5 1.5') + corner.check, ['on time', 'punctual']],
+  ['clock-pause', path('M20.4 13.5A8.5 8.5 0 1 0 12 20.5') + path('M12 7.5V12l2.5 1.5') + path('M17 16.5v5M20 16.5v5'), ['paused time', 'break']],
+  ['stopwatch', circle(12, 13.5, 7.5) + path('M12 9.5v4l2.5 1.5M10 2.5h4M12 2.5V6M18.5 6.5 20 5'), ['timer', 'duration', 'lap']],
+  ['timer', circle(12, 13, 8) + path('M12 13V9M9.5 2.5h5') + path('M12 5v.01'), ['countdown', 'time limit']],
+  ['sunrise', path('M3 18h18M7 18a5 5 0 0 1 10 0M12 4v5M9 6.5 12 4l3 2.5M4.5 13l1.5.5M19.5 13l-1.5.5M7 9.5l1 1M17 9.5l-1 1'), ['morning', 'dawn']],
+  ['sunset', path('M3 18h18M7 18a5 5 0 0 1 10 0M12 9V4M9 6.5 12 9l3-2.5M4.5 13l1.5.5M19.5 13l-1.5.5M7 9.5l1 1M17 9.5l-1 1'), ['evening', 'dusk']],
+  ['hourglass-start', path('M6.5 3.5h11M6.5 20.5h11M7.5 3.5c0 4 4.5 5.5 4.5 8.5s-4.5 4.5-4.5 8.5M16.5 3.5c0 4-4.5 5.5-4.5 8.5s4.5 4.5 4.5 8.5') + solid('M8.5 5.5h7c-.5 2-2.5 3.5-3.5 4.5-1-1-3-2.5-3.5-4.5Z'), ['begin', 'waiting']],
+  ['hourglass-end', path('M6.5 3.5h11M6.5 20.5h11M7.5 3.5c0 4 4.5 5.5 4.5 8.5s-4.5 4.5-4.5 8.5M16.5 3.5c0 4-4.5 5.5-4.5 8.5s4.5 4.5 4.5 8.5') + solid('M8.5 19.5c.5-2 2.5-3.5 3.5-4.5 1 1 3 2.5 3.5 4.5Z'), ['time up', 'expired']],
+  ['schedule', rect(3, 4, 18, 16, 2) + path('M3 9h18M7 13h3M7 16.5h3M13.5 13h3.5M13.5 16.5h2'), ['timetable', 'planner', 'roster']],
+  ['agenda', rect(4, 3, 16, 18, 2) + path('M8 7.5h8M8 11.5h8M8 15.5h5') + path('M4 7.5h-1M4 12h-1M4 16.5h-1'), ['planner', 'diary', 'notebook']],
+  ['deadline', path('M5 21V3.5h11l-2 3.5 2 3.5H5') + circle(17.5, 17, 3.5) + path('M17.5 15.5V17l1 .7'), ['due date', 'cutoff']],
+]);

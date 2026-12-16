@@ -1,0 +1,157 @@
+/*
+ * Theme: Golden Horizon
+ * Premium, warm, elegant business dashboards.
+ * Primary #EAB308 · Hover #CA8A04 · Dark #A16207 · Accent #D97706 · Warm-slate neutrals
+ * Tokens only.
+ *
+ * Contrast note: white text on #EAB308 is about 2:1, so primary buttons use a
+ * deep brown foreground (about 9:1). Links and soft text use the darker golds
+ * so gold never sits as small text on white. Backgrounds stay neutral; gold is
+ * for buttons, active navigation, highlights, icons and badges.
+ */
+
+[data-theme='golden-horizon'] {
+  --color-neutral-50: #fafaf7;
+  --color-neutral-100: #f4f3ee;
+  --color-neutral-200: #e6e4dc;
+  --color-neutral-300: #d3d0c5;
+  --color-neutral-400: #a8a497;
+  --color-neutral-500: #7c786b;
+  --color-neutral-600: #5c594f;
+  --color-neutral-700: #47453d;
+  --color-neutral-800: #2d2b26;
+  --color-neutral-900: #1d1c18;
+  --color-neutral-950: #100f0c;
+
+  --color-primary: #eab308;
+  --color-primary-hover: #ca8a04;
+  --color-primary-active: #a16207;
+  --color-primary-soft: #fef3c7;
+  --color-primary-soft-fg: #854d0e;
+  --color-on-primary: #2a1d02;
+  --color-accent: #d97706;
+  --color-accent-hover: #b45309;
+  --color-accent-soft: #ffedd5;
+  --color-accent-soft-fg: #9a3412;
+  --color-on-accent: #2a1d02;
+  --color-link: #a16207;
+  --color-link-hover: #854d0e;
+  --color-ring: #a16207;
+
+  --color-secondary: var(--color-neutral-600);
+  --color-secondary-hover: var(--color-neutral-700);
+  --color-secondary-soft: var(--color-neutral-100);
+  --color-secondary-soft-fg: var(--color-neutral-700);
+  --color-on-secondary: #ffffff;
+  --color-light: var(--color-neutral-100);
+  --color-light-hover: var(--color-neutral-200);
+  --color-on-light: var(--color-neutral-900);
+  --color-dark: var(--color-neutral-900);
+  --color-dark-hover: var(--color-neutral-800);
+  --color-on-dark: var(--color-neutral-50);
+
+  --color-page: #fafaf7;
+  --color-surface: #ffffff;
+  --color-surface-muted: var(--color-neutral-100);
+  --color-surface-raised: #ffffff;
+  --color-surface-inverse: var(--color-neutral-900);
+  --color-on-surface-inverse: var(--color-neutral-50);
+  --color-border: var(--color-neutral-200);
+  --color-border-strong: var(--color-neutral-300);
+  --color-fg: var(--color-neutral-900);
+  --color-fg-muted: var(--color-neutral-600);
+  --color-fg-subtle: var(--color-neutral-500);
+
+  --color-sidebar: #ffffff;
+  --color-sidebar-fg: var(--color-neutral-700);
+  --color-sidebar-fg-muted: var(--color-neutral-500);
+  --color-sidebar-hover: var(--color-neutral-100);
+  --color-sidebar-active: #fef3c7;
+  --color-sidebar-active-fg: #854d0e;
+  --color-sidebar-border: var(--color-neutral-200);
+  --color-navbar: #ffffff;
+  --color-navbar-fg: var(--color-neutral-700);
+  --color-navbar-hover: var(--color-neutral-100);
+  --color-navbar-border: var(--color-neutral-200);
+
+  --color-chart-1: #eab308;
+  --color-chart-2: #d97706;
+  --color-chart-3: #0284c7;
+  --color-chart-4: #16a34a;
+  --color-chart-5: #a16207;
+  --color-chart-6: #7c3aed;
+  --color-chart-7: #7c786b;
+  --color-chart-8: #e11d48;
+
+  /* Status colors from the Golden Horizon palette. */
+  --color-warning: #d97706;
+  --color-warning-hover: #b45309;
+  --color-info: #0369a1;
+  --color-info-hover: #075985;
+  --color-info-soft: #e0f2fe;
+  --color-info-soft-fg: #075985;
+}
+
+[data-theme='golden-horizon'][data-mode='dark'] {
+  --color-primary: #facc15;
+  --color-primary-hover: #fde047;
+  --color-primary-active: #fef08a;
+  --color-primary-soft: rgb(250 204 21 / 0.14);
+  --color-primary-soft-fg: #fde68a;
+  --color-on-primary: #2a1d02;
+  --color-accent: #f59e0b;
+  --color-accent-hover: #fbbf24;
+  --color-accent-soft: rgb(245 158 11 / 0.16);
+  --color-accent-soft-fg: #fcd34d;
+  --color-on-accent: #2a1d02;
+  --color-link: #fcd34d;
+  --color-link-hover: #fde68a;
+  --color-ring: #facc15;
+
+  --color-secondary: var(--color-neutral-600);
+  --color-secondary-hover: var(--color-neutral-500);
+  --color-secondary-soft: var(--color-neutral-800);
+  --color-secondary-soft-fg: var(--color-neutral-300);
+  --color-light: var(--color-neutral-200);
+  --color-light-hover: var(--color-neutral-300);
+  --color-dark: var(--color-neutral-700);
+  --color-dark-hover: var(--color-neutral-600);
+
+  --color-page: #11100c;
+  --color-surface: var(--color-neutral-900);
+  --color-surface-muted: var(--color-neutral-800);
+  --color-surface-raised: var(--color-neutral-800);
+  --color-surface-inverse: var(--color-neutral-100);
+  --color-on-surface-inverse: var(--color-neutral-900);
+  --color-border: var(--color-neutral-800);
+  --color-border-strong: var(--color-neutral-700);
+  --color-fg: var(--color-neutral-100);
+  --color-fg-muted: var(--color-neutral-400);
+  --color-fg-subtle: var(--color-neutral-500);
+
+  --color-sidebar: var(--color-neutral-900);
+  --color-sidebar-fg: var(--color-neutral-300);
+  --color-sidebar-fg-muted: var(--color-neutral-500);
+  --color-sidebar-hover: var(--color-neutral-800);
+  --color-sidebar-active: rgb(250 204 21 / 0.14);
+  --color-sidebar-active-fg: #fde047;
+  --color-sidebar-border: var(--color-neutral-800);
+  --color-navbar: var(--color-neutral-900);
+  --color-navbar-fg: var(--color-neutral-300);
+  --color-navbar-hover: var(--color-neutral-800);
+  --color-navbar-border: var(--color-neutral-800);
+
+  --color-chart-1: #facc15;
+  --color-chart-2: #fb923c;
+  --color-chart-3: #38bdf8;
+  --color-chart-4: #4ade80;
+  --color-chart-5: #fcd34d;
+  --color-chart-6: #a78bfa;
+  --color-chart-7: #a8a497;
+  --color-chart-8: #fb7185;
+
+  --color-info: #38bdf8;
+  --color-info-hover: #7dd3fc;
+  --color-info-soft: rgb(56 189 248 / 0.16);
+  --color-info-soft-fg: #bae6fd;
+}

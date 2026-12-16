@@ -1,0 +1,15 @@
+/** Registry of component documentation pages, in display order. */
+import type { ComponentDoc } from '../types';
+import { buttonDocs } from './buttons';
+import { dataDocs } from './data';
+import { extraDocs } from './extras';
+import { feedbackDocs } from './feedback';
+import { formDocs } from './forms';
+import { navigationDocs } from './navigation';
+import { overlayDocs } from './overlays';
+
+export const COMPONENT_DOCS: ComponentDoc[] = [...buttonDocs, ...formDocs, ...feedbackDocs, ...overlayDocs, ...navigationDocs, ...dataDocs, ...extraDocs];
+
+export const COMPONENT_CATEGORIES = [...new Set(COMPONENT_DOCS.map((d) => d.category))];
+
+export const getComponentDoc = (slug: string) => COMPONENT_DOCS.find((d) => d.slug === slug);

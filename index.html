@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="ocean-blue" data-mode="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="CodeScrab Admin: a complete Tailwind CSS admin dashboard template." />
+    <title>CodeScrab Admin</title>
+    <script>
+      // Apply the stored theme before first paint to avoid a flash of the wrong
+      // theme. Mirrors src/themes/theme-manager.ts (same keys and fallbacks).
+      (function () {
+        var themes = ['ocean-blue', 'emerald-grove', 'violet-nova', 'amber-sunset', 'golden-horizon', 'crimson-pulse'];
+        var root = document.documentElement;
+        var get = function (k) {
+          try { return localStorage.getItem(k); } catch (e) { return null; }
+        };
+        var theme = get('codescrab:theme');
+        var mode = get('codescrab:mode');
+        if (themes.indexOf(theme) < 0) theme = 'ocean-blue';
+        if (mode !== 'light' && mode !== 'dark') mode = 'system';
+        var dark = mode === 'dark' || (mode === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+        root.setAttribute('data-theme', theme);
+        root.setAttribute('data-mode', dark ? 'dark' : 'light');
+        try {
+          var layout = JSON.parse(get('codescrab:layout') || '{}');
+          if (layout.direction === 'rtl') root.setAttribute('dir', 'rtl');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
