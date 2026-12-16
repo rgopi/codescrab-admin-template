@@ -97,7 +97,7 @@ export const moreSettingsIcons = defineIcons('settings', [
   ['hammer', path('M14.5 9.5 5 19a1.8 1.8 0 0 1-2.5-2.5L12 7M11.5 4.5l3.5-1.5 6 6-1.5 3.5L12 5Z'), ['build', 'construct', 'tool']],
   ['screwdriver', path('M3.5 20.5 9 15M9 15l2.5 2.5L20 9l-5-5-8.5 8.5Z') + path('M13 6l5 5'), ['tool', 'fix', 'repair']],
   ['toggle-settings', rect(2.5, 4, 19, 7, 3.5) + circle(15, 7.5, 2) + rect(2.5, 13, 19, 7, 3.5) + circle(9, 16.5, 2), ['switches', 'preferences', 'options']],
-  ['brightness', circle(12, 12, 4) + path('M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4'), ['light', 'display', 'sun']],
+  ['brightness', circle(12, 12, 4) + solid('M12 8a4 4 0 0 1 0 8Z') + path('M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1 1M17.4 17.4l1 1M5.6 18.4l1-1M17.4 6.6l1-1'), ['light', 'display', 'sun']],
   ['contrast', circle(12, 12, 9) + solid('M12 3a9 9 0 0 1 0 18Z'), ['theme', 'dark light', 'display']],
   ['language', path('M3.5 5.5h9M8 3.5v2M10.5 5.5c-.5 4-3 7-6.5 8.5M6 9.5c1 2 2.7 3.5 5 4.3') + path('M12.5 20.5 16.5 11l4 9.5M14 17h5'), ['translate', 'locale', 'i18n']],
   ['keyboard', rect(2.5, 5.5, 19, 13, 2) + path('M6 9.5h.01M9.5 9.5h.01M13 9.5h.01M16.5 9.5h.01M7 15h10M6 12.3h.01M18 12.3h.01M9.5 12.3h5'), ['typing', 'shortcuts', 'input']],

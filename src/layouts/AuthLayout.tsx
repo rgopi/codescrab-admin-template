@@ -10,7 +10,7 @@ import { ThemeSwitcher } from '@/components/theme/ThemeSwitcher';
  */
 export default function AuthLayout() {
   return (
-    <div className="grid min-h-screen bg-page lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+    <div className="grid min-h-screen grid-cols-[minmax(0,1fr)] bg-page lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <section className="relative hidden overflow-hidden bg-primary p-12 text-on-primary lg:flex lg:flex-col">
         <svg className="absolute -end-24 -bottom-24 size-[28rem] opacity-15" viewBox="0 0 200 200" aria-hidden="true">
           <circle cx="100" cy="100" r="98" fill="none" stroke="currentColor" strokeWidth="2" />

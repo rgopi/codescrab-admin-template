@@ -264,14 +264,14 @@ export const formDocs: ComponentDoc[] = [
         title: 'Sizes',
         render: () => (
           <div className="max-w-sm space-y-3">
-            <Input size="sm" placeholder="Small" />
-            <Input placeholder="Medium" />
-            <Input size="lg" placeholder="Large" />
+            <Input size="sm" placeholder="Small" aria-label="Small input" />
+            <Input placeholder="Medium" aria-label="Medium input" />
+            <Input size="lg" placeholder="Large" aria-label="Large input" />
           </div>
         ),
-        code: `<Input size="sm" placeholder="Small" />
-<Input placeholder="Medium" />
-<Input size="lg" placeholder="Large" />`,
+        code: `<Input size="sm" placeholder="Small" aria-label="Small input" />
+<Input placeholder="Medium" aria-label="Medium input" />
+<Input size="lg" placeholder="Large" aria-label="Large input" />`,
       },
       {
         title: 'Password and floating label',

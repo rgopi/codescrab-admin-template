@@ -60,7 +60,7 @@ export default function ProjectListPage() {
       {list.length === 0 ? (
         <EmptyState icon="briefcase" title="No projects found" description="Try another status or search." />
       ) : view === 'grid' ? (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2 xl:grid-cols-3">
           {list.map((p) => (
             <article key={p.id} className="flex flex-col rounded-card border border-border bg-surface p-5 transition-shadow hover:shadow-md">
               <div className="flex items-start gap-3">

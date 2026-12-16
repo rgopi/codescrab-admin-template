@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { controlClass, type ControlSize } from '@/components/forms/Input';
 import { useFieldControl } from '@/components/forms/Field';
 import { Portal } from '@/components/overlays/Portal';
@@ -578,11 +578,13 @@ export function TimeRangePicker({
 }) {
   const hhmm = (d: Date | null) => (d ? `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : undefined);
   const invalid = !!value.start && !!value.end && value.end <= value.start;
+  // The start field takes the surrounding <Field> id; the end field needs its own.
+  const endId = useId();
   return (
     <div className={cn('flex flex-wrap items-center gap-2', className)}>
       <TimePicker value={value.start} onChange={(start) => onChange({ ...value, start })} step={step} use12Hours={use12Hours} aria-label="Start time" className="min-w-36 flex-1" disabled={disabled} maxTime={hhmm(value.end)} />
       <span className="text-sm text-fg-muted">to</span>
-      <TimePicker value={value.end} onChange={(end) => onChange({ ...value, end })} step={step} use12Hours={use12Hours} aria-label="End time" className="min-w-36 flex-1" disabled={disabled} minTime={hhmm(value.start)} invalid={invalid} />
+      <TimePicker value={value.end} onChange={(end) => onChange({ ...value, end })} step={step} use12Hours={use12Hours} id={endId} aria-label="End time" className="min-w-36 flex-1" disabled={disabled} minTime={hhmm(value.start)} invalid={invalid} />
       {invalid && (
         <p className="w-full text-xs text-danger" role="alert">
           End time must be after the start time.

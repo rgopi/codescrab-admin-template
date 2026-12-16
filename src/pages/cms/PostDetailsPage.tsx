@@ -51,7 +51,7 @@ export default function PostDetailsPage() {
           </>
         }
       />
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <article className="min-w-0 overflow-hidden rounded-card border border-border bg-surface">
           <PostCover cover={post.cover} className="h-48 sm:h-64 [&_svg]:size-16" />
           <div className="mx-auto max-w-2xl p-5 sm:p-8">

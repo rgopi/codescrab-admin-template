@@ -248,7 +248,7 @@ export function ProductForm({ product }: { product?: Product }) {
           </Card>
 
           <Card title="Variants" subtitle="Sizes, colours or pack sizes. Press Enter after each one.">
-            <TagInput value={variants} onChange={setVariants} placeholder="For example S, M, L or Red, Blue" />
+            <TagInput value={variants} onChange={setVariants} placeholder="For example S, M, L or Red, Blue" aria-label="Variants" />
           </Card>
         </div>
 

@@ -181,9 +181,11 @@ export function ChartFrame({
 }) {
   const [ref, width] = useWidth<HTMLDivElement>();
   return (
-    <figure className={cn('w-full', className)}>
+    <figure className={cn('w-full min-w-0', className)}>
+      {/* The drawing is absolutely positioned so its pixel width never props up the
+          surrounding grid or flex column; the observer then sees the real width. */}
       <div ref={ref} className="relative w-full" style={{ height }}>
-        {children(width)}
+        <div className="absolute inset-0">{children(width)}</div>
       </div>
       {legend && <div className="mt-3">{legend}</div>}
       <figcaption className="sr-only">
@@ -191,7 +193,9 @@ export function ChartFrame({
         {description ? `. ${description}` : ''}
       </figcaption>
       {table && (
-        <table className="sr-only">
+        // Tables do not shrink to the 1px of sr-only, so the wrapper clips it.
+        <div className="sr-only">
+        <table>
           <caption>{title}</caption>
           <thead>
             <tr>
@@ -210,6 +214,7 @@ export function ChartFrame({
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </figure>
   );

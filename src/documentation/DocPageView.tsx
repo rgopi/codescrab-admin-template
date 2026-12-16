@@ -184,7 +184,7 @@ export function DocPageView({ slug, collection }: { slug: string; collection: Do
         <CodeBlock code={doc.importCode} language="tsx" title="Import" className={doc.source ? 'mb-3' : 'mb-10'} />
         {doc.source && (
           <p className="mb-10 flex items-center gap-1.5 text-xs text-fg-muted">
-            <Icon name="file-code" size={14} /> Source: <code className="font-mono text-fg">{doc.source}</code>
+            <Icon name="file-code" size={14} /> Source: <code className="min-w-0 break-all font-mono text-fg">{doc.source}</code>
           </p>
         )}
 

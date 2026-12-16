@@ -1469,6 +1469,42 @@ export const PAGES: PageEntry[] = [
     keywords: ['updates', 'changelog', 'upstream', 'flag-icons', 'commits', 'third party'],
     load: () => import('@/pages/legal/ThirdPartyUpdatesPage'),
   },
+  {
+    path: '/ui/charts',
+    title: 'Charts',
+    category: 'UI Elements',
+    description: 'Every chart type from the charts plugin on one page: line, area, bar, pie, radar, scatter, funnel, gauge and more.',
+    icon: 'chart-pie',
+    keywords: ['charts', 'graphs', 'line', 'bar', 'pie', 'analytics'],
+    load: () => import('@/pages/ui/ChartsPage'),
+  },
+  {
+    path: '/ui/forms',
+    title: 'Forms',
+    category: 'UI Elements',
+    description: 'Form layouts, validation, every input, choice and slider, pickers, uploads and a multi-step wizard.',
+    icon: 'check-square',
+    keywords: ['forms', 'inputs', 'validation', 'wizard', 'select', 'upload'],
+    load: () => import('@/pages/ui/FormsPage'),
+  },
+  {
+    path: '/system/theme-builder',
+    title: 'Theme builder',
+    category: 'Customize',
+    description: 'Change theme, primary colour, sidebar and navbar, corners, font and density live, then export or import JSON.',
+    icon: 'droplet',
+    keywords: ['theme', 'builder', 'colors', 'radius', 'font', 'density', 'export', 'json'],
+    load: () => import('@/pages/system/ThemeBuilderPage'),
+  },
+  {
+    path: '/documentation',
+    title: 'Documentation',
+    category: 'Customize',
+    description: 'Documentation hub: every explorer, short guides with code, and pointers into the README.',
+    icon: 'code',
+    keywords: ['docs', 'documentation', 'guide', 'help', 'readme'],
+    load: () => import('@/pages/system/DocumentationPage'),
+  },
 ];
 
 const byPath = new Map(PAGES.map((p) => [p.path, p]));

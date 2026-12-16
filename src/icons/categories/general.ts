@@ -149,7 +149,7 @@ export const shapeIcons = defineIcons('shapes', [
   ['burst', polygon(12, 12, 10, 12, -90, 7.5), ['badge', 'sale', 'starburst', 'seal']],
   ['oval', '<ellipse cx="12" cy="12" rx="9.5" ry="6.5"/>', ['ellipse', 'shape']],
   ['cylinder', '<ellipse cx="12" cy="6" rx="7" ry="2.5"/>' + path('M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6'), ['shape', 'tube', '3d']],
-  ['cube', path('M12 2.5 20.5 7v10L12 21.5 3.5 17V7Z') + path('M3.5 7 12 11.5 20.5 7M12 11.5v10'), ['box', '3d', 'package', 'model']],
+  ['cube', path('M4 8.5h11.5V20H4Z') + path('M4 8.5 8.5 4H20v11.5L15.5 20M15.5 8.5 20 4'), ['box', '3d', 'package', 'model']],
   ['cone', path('M12 3 19 18.5') + path('M12 3 5 18.5') + '<ellipse cx="12" cy="18.5" rx="7" ry="2.5"/>', ['shape', '3d']],
   ['sphere', circle(12, 12, 9) + '<ellipse cx="12" cy="12" rx="9" ry="3.5"/>', ['ball', '3d', 'globe']],
   ['pyramid', path('M12 2.5 21 18l-9 3.5L3 18Z') + path('M12 2.5v19'), ['3d', 'shape']],

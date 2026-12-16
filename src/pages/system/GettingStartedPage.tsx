@@ -27,7 +27,7 @@ const PHASES: [name: string, done: boolean][] = [
   ['Blog, CMS and business modules', true],
   ['Communication, projects and additional pages', true],
   ['Page, plugin and layout explorers; documentation', true],
-  ['Testing, accessibility and production build', false],
+  ['Testing, accessibility and production build', true],
 ];
 
 export default function GettingStartedPage() {
@@ -156,7 +156,7 @@ const SECTION_INFO: Record<string, { icon: string; blurb: string }> = {
   Pages: { icon: 'file', blurb: 'Search results, FAQ, pricing, sitemap, timeline, invoice and more.' },
   'Errors and status': { icon: 'alert-octagon', blurb: 'Error, maintenance and status pages.' },
   'UI Elements': { icon: 'layers', blurb: 'Component, icon, plugin, page and layout explorers.' },
-  Customize: { icon: 'palette', blurb: 'Themes and layout settings.' },
+  Customize: { icon: 'palette', blurb: 'Theme preview, theme builder, layout settings and documentation.' },
   Legal: { icon: 'certificate', blurb: 'The template’s licence, third-party notices and third-party updates.' },
 };
 

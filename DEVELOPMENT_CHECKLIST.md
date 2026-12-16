@@ -18,7 +18,7 @@ Legend: `[x]` done · `[~]` partly done · `[ ]` not started.
 | 9 | Blog, CMS, business management modules | Done |
 | 10 | Communication, project management, additional pages | Done |
 | 11 | Page, plugin and layout explorers; complete documentation | Done |
-| 12 | Testing, accessibility, responsive testing, performance, production build | Not started |
+| 12 | Testing, accessibility, responsive testing, performance, production build | Done |
 
 ## Phase 1 details
 
@@ -130,6 +130,20 @@ All plugins are original React + Tailwind code in `src/plugins/`, with no third-
 - [x] Every dashboard is registered in the page registry (menus, breadcrumbs, search) and lazy-loaded (about 5–7 kB each)
 - [x] Browser-checked all 15: no console errors or unknown icons, no sideways scrolling at 375 px, dark mode, charts and maps render; `npm run build` passes
 - [x] `tools/check-icons.py` lists unknown icon names in source files. It found and fixed broken `x` and `message` icon names in the tag input, image viewer and plugin docs
+
+## Phase 12 details (2026-12-16)
+
+- [x] Automated tests: 28 tests in `tests/` with Node's built-in runner (`npm test`), no new dependencies. Routes and menu links, icons (count, unique names and drawings, safe markup, names used in src), themes (token-only files, dark sets, WCAG contrast for 25 pairs), dependencies, flags, third-party versions, formatters
+- [x] Contrast fixes: shared success and info fills darker in light mode, dark danger text darker; Golden Horizon accent text, focus ring and info; Crimson Pulse dark primary and info
+- [ ] Six brand pairs in the original four themes stay below 4.5:1 (all at least 2.7:1); left unchanged pending the owner's decision, listed in `tests/themes.test.ts`
+- [x] Menu links that pointed at unbuilt pages now have real pages: Charts (`/ui/charts`), Forms (`/ui/forms`), Theme builder (`/system/theme-builder`, export and import JSON), Documentation (`/documentation`)
+- [x] 7 icons that duplicated another icon's drawing were redrawn (cube, apple-teacher, luggage, map-folded, brightness, package-npm, invoice-check)
+- [x] Browser sweep of 234 routes (all pages plus every component and plugin page): desktop light, 375 px dark, 375 px RTL. Each renders with an h1 and no console errors or sideways scroll
+- [x] Responsive fixes: charts no longer stick at 600 px on phones (chart frame), `.sr-only` pinned so hidden text cannot widen tables, auth layout, post details, project grid and review search
+- [x] Accessibility fixes: variants tag input, file inputs and dropzone labelled; time range picker duplicate id; theme builder import box; doc examples labelled. Skip link, focus rings, palette and form error focus checked by keyboard
+- [x] Performance: every page is its own lazy chunk; first load is React (98 kB gzip), icons (65 kB), app shell and CSS (22 kB)
+- [x] Clean install test: `npm ci`, `npm test`, `npm run build` and `npm run preview` (deep links served) in a fresh copy
+- [x] README: Testing section, theme builder, accessibility notes, troubleshooting
 
 ## Update after Phase 11 (2026-12-16)
 

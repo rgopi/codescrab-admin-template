@@ -16,7 +16,8 @@ test('no UI, chart, date picker, icon or map library in any dependency list', ()
 });
 
 test('the source imports no package other than React and React Router', () => {
-  const allowed = /^(react|react-dom|react-dom\/client|react\/jsx-runtime|react-router-dom)$/;
+  // react-dom/server renders component examples to HTML for the explorer's HTML tab.
+  const allowed = /^(react|react-dom|react-dom\/client|react-dom\/server|react\/jsx-runtime|react-router-dom)$/;
   const bad: string[] = [];
   const walk = (d: string) => {
     for (const e of readdirSync(d, { withFileTypes: true })) {

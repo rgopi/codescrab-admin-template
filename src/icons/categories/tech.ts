@@ -161,7 +161,7 @@ export const moreDevelopmentIcons = defineIcons('development', [
   ['function', path('M9.5 20c2 0 2.5-1.5 3-4l2-9.5c.5-2.5 1-4 3-4M8 10h9'), ['fx', 'formula', 'method']],
   ['variable', path('M8 4c-2.5 2-3.5 5-3.5 8s1 6 3.5 8M16 4c2.5 2 3.5 5 3.5 8s-1 6-3.5 8M9.5 9l5 6M14.5 9l-5 6'), ['var', 'parameter', 'x']],
   ['component', path('M12 2.5 15.5 6 12 9.5 8.5 6ZM12 14.5l3.5 3.5-3.5 3.5L8.5 18ZM6 8.5 9.5 12 6 15.5 2.5 12ZM18 8.5l3.5 3.5-3.5 3.5-3.5-3.5Z'), ['module', 'block', 'design system']],
-  ['package-npm', box8(), ['dependency', 'library', 'module']],
+  ['package-npm', rect(3.5, 7.5, 17, 13, 1.5) + path('M3.5 11h17M9 7.5 10.5 4h3L15 7.5') + path('m10 13.5-2 2 2 2M14 13.5l2 2-2 2'), ['dependency', 'library', 'module']],
   ['cpu', rect(5, 5, 14, 14, 2) + rect(9, 9, 6, 6, 1) + path('M9 2.5V5M15 2.5V5M9 19v2.5M15 19v2.5M2.5 9H5M2.5 15H5M19 9h2.5M19 15h2.5'), ['processor', 'chip', 'compute']],
   ['memory', rect(2.5, 7, 19, 10, 1.5) + path('M6 7v10M10 7v10M14 7v10M18 7v10M4.5 17v3M19.5 17v3'), ['ram', 'memory stick']],
   ['binary', rect(4, 4, 4, 7, 2) + path('M14 4h2v7M14 11h4M6 13v7M4 20h4') + rect(14, 13, 4, 7, 2), ['bits', '01', 'machine code']],

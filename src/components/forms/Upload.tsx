@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type DragEvent } from 'react';
 import { Icon } from '@/icons/Icon';
+import { useFieldControl } from './Field';
 import { cn } from '@/utilities/cn';
 import { formatBytes } from '@/utilities/format';
 
@@ -20,7 +21,10 @@ export function FileInput({
   buttonLabel?: string;
 }) {
   const [names, setNames] = useState<string[]>([]);
-  const id = useId();
+  // Inside a <Field>, use its id so the field label points at this input.
+  const fieldId = useFieldControl({}).id;
+  const autoId = useId();
+  const id = fieldId ?? autoId;
   return (
     <div className={cn('flex items-center overflow-hidden rounded-control border border-border-strong bg-surface text-sm', disabled && 'opacity-60', className)}>
       <label
@@ -167,6 +171,7 @@ export function Dropzone({ accept, maxSize = 5 * 1024 * 1024, maxFiles = 10, sim
         <input
           ref={inputRef}
           type="file"
+          aria-label="Choose files to upload"
           multiple={maxFiles > 1}
           accept={accept?.join(',')}
           className="sr-only"

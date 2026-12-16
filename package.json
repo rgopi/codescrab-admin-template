@@ -8,7 +8,9 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --import ./tests/setup/register.mjs --test tests/*.test.ts",
+    "contrast": "node --import ./tests/setup/register.mjs tests/setup/print-contrast.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

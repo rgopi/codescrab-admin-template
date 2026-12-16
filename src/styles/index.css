@@ -65,3 +65,13 @@
     display: none !important;
   }
 }
+
+/* Visually hidden text is absolutely positioned. Without an offset it sits at
+   its static position, which can be past the edge of a horizontally scrolling
+   table and widen the whole page on phones. Pin it to the start edge instead. */
+@layer utilities {
+  .sr-only {
+    top: 0;
+    inset-inline-start: 0;
+  }
+}

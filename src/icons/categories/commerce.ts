@@ -42,7 +42,7 @@ export const financeIcons = defineIcons('finance', [
   ['safe-deposit', rect(3, 3.5, 18, 17, 2) + rect(6.5, 7, 11, 10, 1) + circle(12, 12, 2) + path('M14 12h1.5'), ['locker', 'vault']],
   ['receipt-tax', path('M5.5 3h13v18l-2.2-1.5L14 21l-2-1.5L10 21l-2.3-1.5L5.5 21Z') + path('m9 14 6-6') + dot(9.5, 8.5, 1) + dot(14.5, 13.5, 1), ['tax', 'gst', 'invoice']],
   ['invoice', doc + path('M9 11.5h6M9 15h6M9 18h3'), ['bill', 'statement', 'document']],
-  ['invoice-check', doc + polyline([[9, 14], [11, 16], [15, 12]]), ['paid invoice', 'settled']],
+  ['invoice-check', doc + path('M9 9h3.5') + polyline([[9, 15], [11, 17], [15, 13]]), ['paid invoice', 'settled']],
   ['ledger', path('M5 3.5h12.5A1.5 1.5 0 0 1 19 5v14.5a1.5 1.5 0 0 1-1.5 1.5H5Z') + path('M8.5 3.5v17.5M11.5 8h4.5M11.5 11.5h4.5M11.5 15h3'), ['accounting', 'book', 'records']],
   ['balance-scale', path('M12 3.5v17M6 20.5h12M5 7.5h14M12 5.5V3.5') + path('m5 7.5-2.5 6a2.8 2.8 0 0 0 5 0Zm14 0-2.5 6a2.8 2.8 0 0 0 5 0Z'), ['law', 'justice', 'balance', 'compare']],
   ['chart-candlestick', path('M6 3.5v3M6 15.5v5M12 3.5v6M12 15.5v5M18 3.5v2M18 12.5v8') + rect(4.5, 6.5, 3, 9, 0.5) + rect(10.5, 9.5, 3, 6, 0.5) + rect(16.5, 5.5, 3, 7, 0.5), ['stock', 'trading', 'market']],

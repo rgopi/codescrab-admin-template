@@ -61,7 +61,7 @@ export default function ProductReviewsPage() {
         <StatCard label="Hidden" value={num(count('Hidden'))} icon="eye-off" tone="danger" />
       </div>
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <span className="overflow-x-auto">
+        <span className="max-w-full overflow-x-auto">
           <SegmentedControl
             label="Show"
             value={tab}
@@ -74,7 +74,7 @@ export default function ProductReviewsPage() {
             ]}
           />
         </span>
-        <Input aria-label="Search reviews" icon="search" placeholder="Search reviews" value={q} onChange={(e) => setQ(e.target.value)} className="min-w-0 flex-1 sm:max-w-xs" />
+        <Input aria-label="Search reviews" icon="search" placeholder="Search reviews" value={q} onChange={(e) => setQ(e.target.value)} className="w-full min-w-0 sm:w-auto sm:flex-1 sm:max-w-xs" />
         <Select aria-label="Rating" value={stars} onChange={(e) => setStars(e.target.value)} className="w-36">
           <option value="">All ratings</option>
           {[5, 4, 3, 2, 1].map((s) => (
