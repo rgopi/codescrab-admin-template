@@ -24,8 +24,8 @@
   --color-primary-soft: #dbeafe;
   --color-primary-soft-fg: #1d4ed8;
   --color-on-primary: #ffffff;
-  --color-accent: #0ea5e9;
-  --color-accent-hover: #0284c7;
+  --color-accent: #0b7caf;
+  --color-accent-hover: #0369a1;
   --color-accent-soft: #e0f2fe;
   --color-accent-soft-fg: #0369a1;
   --color-on-accent: #ffffff;
@@ -80,7 +80,7 @@
 }
 
 [data-theme='ocean-blue'][data-mode='dark'] {
-  --color-primary: #3b82f6;
+  --color-primary: #1b6df5;
   --color-primary-hover: #2563eb;
   --color-primary-active: #1d4ed8;
   --color-primary-soft: rgb(59 130 246 / 0.16);

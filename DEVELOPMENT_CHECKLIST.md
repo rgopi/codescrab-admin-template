@@ -135,7 +135,7 @@ All plugins are original React + Tailwind code in `src/plugins/`, with no third-
 
 - [x] Automated tests: 28 tests in `tests/` with Node's built-in runner (`npm test`), no new dependencies. Routes and menu links, icons (count, unique names and drawings, safe markup, names used in src), themes (token-only files, dark sets, WCAG contrast for 25 pairs), dependencies, flags, third-party versions, formatters
 - [x] Contrast fixes: shared success and info fills darker in light mode, dark danger text darker; Golden Horizon accent text, focus ring and info; Crimson Pulse dark primary and info
-- [ ] Six brand pairs in the original four themes stay below 4.5:1 (all at least 2.7:1); left unchanged pending the owner's decision, listed in `tests/themes.test.ts`
+- [x] Six brand pairs in the original four themes darkened slightly to reach 4.5:1 (owner approved): Ocean Blue accent `#0B7CAF` (light) and primary `#1B6DF5` (dark), Emerald Grove primary `#04855D` and accent `#0C8378` (light), Violet Nova primary `#8452F5` (dark), Amber Sunset accent `#CA4C0A` (light). All 312 pairs now pass
 - [x] Menu links that pointed at unbuilt pages now have real pages: Charts (`/ui/charts`), Forms (`/ui/forms`), Theme builder (`/system/theme-builder`, export and import JSON), Documentation (`/documentation`)
 - [x] 7 icons that duplicated another icon's drawing were redrawn (cube, apple-teacher, luggage, map-folded, brightness, package-npm, invoice-check)
 - [x] Browser sweep of 234 routes (all pages plus every component and plugin page): desktop light, 375 px dark, 375 px RTL. Each renders with an h1 and no console errors or sideways scroll

@@ -1,7 +1,7 @@
 /*
  * Theme: Emerald Grove
  * Calm, balanced, finance and operations.
- * Primary #059669 · Emerald #047857 · Teal #0D9488 · Stone neutrals
+ * Primary #04855D · Emerald #047857 · Teal #0D9488 · Stone neutrals
  * Tokens only.
  */
 
@@ -18,20 +18,20 @@
   --color-neutral-900: #1c1917;
   --color-neutral-950: #0c0a09;
 
-  --color-primary: #059669;
+  --color-primary: #04855d;
   --color-primary-hover: #047857;
   --color-primary-active: #065f46;
   --color-primary-soft: #d1fae5;
   --color-primary-soft-fg: #065f46;
   --color-on-primary: #ffffff;
-  --color-accent: #0d9488;
+  --color-accent: #0c8378;
   --color-accent-hover: #0f766e;
   --color-accent-soft: #ccfbf1;
   --color-accent-soft-fg: #115e59;
   --color-on-accent: #ffffff;
   --color-link: #047857;
   --color-link-hover: #065f46;
-  --color-ring: #059669;
+  --color-ring: #04855d;
 
   --color-secondary: var(--color-neutral-600);
   --color-secondary-hover: var(--color-neutral-700);

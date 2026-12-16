@@ -11,14 +11,9 @@ import { contrastReport } from './setup/contrast-report.ts';
  * text. They are kept exactly as specified until the project owner decides.
  * Each still reaches 3:1, the minimum for large or bold text.
  */
-const KNOWN_EXCEPTIONS = new Set([
-  'amber-sunset light on-accent/accent',
-  'emerald-grove light on-primary/primary',
-  'emerald-grove light on-accent/accent',
-  'ocean-blue light on-accent/accent',
-  'ocean-blue dark on-primary/primary',
-  'violet-nova dark on-primary/primary',
-]);
+// Every pair now meets WCAG AA. Add an entry here only for a deliberate,
+// documented exception; the test below makes sure it is still needed.
+const KNOWN_EXCEPTIONS = new Set<string>([]);
 
 test('six themes, each with a CSS file', () => {
   assert.equal(THEMES.length, 6);

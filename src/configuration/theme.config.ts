@@ -17,13 +17,13 @@ export const THEMES = [
     id: 'ocean-blue',
     name: 'Ocean Blue',
     description: 'Clean, trusted, modern SaaS and business interface.',
-    swatches: ['#2563EB', '#1D4ED8', '#0EA5E9', '#64748B'],
+    swatches: ['#2563EB', '#1D4ED8', '#0B7CAF', '#64748B'],
   },
   {
     id: 'emerald-grove',
     name: 'Emerald Grove',
     description: 'Calm, balanced, finance and operations.',
-    swatches: ['#059669', '#047857', '#0D9488', '#78716C'],
+    swatches: ['#04855D', '#047857', '#0C8378', '#78716C'],
   },
   {
     id: 'violet-nova',
@@ -35,7 +35,7 @@ export const THEMES = [
     id: 'amber-sunset',
     name: 'Amber Sunset',
     description: 'Energetic, approachable, commerce and content.',
-    swatches: ['#D97706', '#B45309', '#EA580C', '#807667'],
+    swatches: ['#D97706', '#B45309', '#CA4C0A', '#807667'],
   },
   {
     id: 'golden-horizon',
