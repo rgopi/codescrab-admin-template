@@ -1,0 +1,805 @@
+# CodeScrab Admin
+
+🚀 **Live Demo:** [https://admin-template.codescrab.com/](https://admin-template.codescrab.com/)
+
+---
+
+A complete, responsive admin dashboard template built with **React, TypeScript, Vite and Tailwind CSS only**. It uses no Bootstrap and no third-party UI, chart, date picker or icon libraries. Every component, plugin and icon is written for this template.
+
+See [DEVELOPMENT_CHECKLIST.md](DEVELOPMENT_CHECKLIST.md) for build progress, phase by phase.
+
+## Contents
+
+1. [Introduction](#1-introduction)
+2. [Features](#2-features)
+3. [Technology stack](#3-technology-stack)
+4. [Requirements](#4-requirements)
+5. [Installation](#5-installation)
+6. [Setup](#6-setup)
+7. [Development server](#7-development-server)
+8. [Production build](#8-production-build)
+9. [Folder structure](#9-folder-structure)
+10. [Tailwind configuration](#10-tailwind-configuration)
+11. [Theme customization](#11-theme-customization)
+12. [Dark mode](#12-dark-mode)
+13. [Layout configuration](#13-layout-configuration)
+14. [Sidebar configuration](#14-sidebar-configuration)
+15. [Icons](#15-icons)
+16. [Components](#16-components)
+17. [Forms](#17-forms)
+18. [Date picker](#18-date-picker)
+19. [Calendar](#19-calendar)
+20. [Tables](#20-tables)
+21. [Charts](#21-charts)
+22. [Plugins](#22-plugins)
+23. [Writing your own plugin](#23-writing-your-own-plugin)
+24. [Adding pages](#24-adding-pages)
+25. [Adding components](#25-adding-components)
+26. [Adding icons](#26-adding-icons)
+27. [Responsive design](#27-responsive-design)
+28. [Accessibility](#28-accessibility)
+29. [RTL](#29-rtl)
+30. [Troubleshooting](#30-troubleshooting)
+31. [Development guidelines](#31-development-guidelines)
+32. [Roadmap](#32-roadmap)
+33. [License](#33-license)
+
+## 1. Introduction
+
+CodeScrab Admin is a starting point for back-office apps: dashboards, stores, CMS, business tools, communication apps and project management. Every page runs on sample data with a small in-memory store, so you can click through real flows (add a product, raise an invoice, move a task). To go live, replace the store functions with calls to your API.
+
+The template has three built-in explorers, so you can find what is there without reading code:
+
+| Explorer | Where | What it shows |
+|---|---|---|
+| Page explorer | `/ui/pages` | Every page, with category, description, live preview at desktop, tablet and phone size, and a link |
+| Component explorer | `/ui/components` | Every component, with variants, a playground, TSX and HTML code, props, and a dark-mode preview |
+| Plugin explorer | `/ui/plugins` | Every plugin, with a live demo, options, API, usage and source path |
+| Icon explorer | `/ui/icons` | All icons, with search, categories, size and stroke controls, and copy or download |
+| Layout explorer | `/ui/layouts` | Every layout and sidebar setup, applied with one click |
+
+## 2. Features
+
+- **Six color themes**: Ocean Blue (default), Emerald Grove, Violet Nova, Amber Sunset, Golden Horizon and Crimson Pulse. Each has light and dark modes, and you can add an optional custom accent color.
+- **Light, dark and system modes.** The choice is saved and applied before first paint, so the page does not flash.
+- **Layouts**: vertical or horizontal menu, compact sidebar, sidebar and navbar colors, fixed or static bars, boxed width, RTL, plus the auth, blank and print layouts.
+- **150+ pages**:
+  - 15 dashboards
+  - authentication, users and account
+  - a 40-page e-commerce module
+  - blog and CMS
+  - business management
+  - email, chat, contacts, notifications, tickets, calendar and file manager
+  - project management with Kanban and a Gantt chart
+  - error and status pages, website pages and utility pages
+- **55+ components** and **29 plugins**. The plugins include a date picker, charts, data table, rich text editor, Kanban board, calendar, file manager, maps and flags.
+- **1,300+ original SVG icons**, including India and religion sets, plus 258 flags and India and world maps.
+- **Indian defaults**: ₹ in lakh and crore, GST (CGST, SGST, IGST), UPI, Indian states and the April to March financial year.
+- **Accessible**: keyboard support, focus management, ARIA roles and visible focus rings throughout.
+
+## 3. Technology stack
+
+| Part | Choice |
+|---|---|
+| Framework | React 19 with TypeScript |
+| Build tool | Vite 8 (`@vitejs/plugin-react`) |
+| Styling | Tailwind CSS 4 (`@tailwindcss/vite`), configured in CSS |
+| Routing | React Router 7 |
+| Everything else | Written for this template: components, plugins, icons, charts, state stores |
+
+Those three packages, React, React DOM and React Router, are the only runtime dependencies.
+
+## 4. Requirements
+
+- Node.js 20 or newer (tested with Node 26)
+- npm 10 or newer
+- A current browser: Chrome, Edge, Firefox or Safari (last two versions)
+
+## 5. Installation
+
+```bash
+git clone <your-repository-url> codescrab-admin
+cd codescrab-admin
+npm install
+```
+
+## 6. Setup
+
+Most setup is done in a few configuration files:
+
+| What | File |
+|---|---|
+| Default theme and mode | `src/configuration/theme.config.ts` |
+| Default layout | `src/configuration/layout.config.ts` (`DEFAULT_LAYOUT`) |
+| Menu | `src/configuration/navigation.ts` |
+| Pages and routes | `src/configuration/pages.ts` and `src/configuration/routes.tsx` |
+| Logo and favicon | `public/logo.png` (square PNG, 128 px or larger) |
+| App name | `index.html` `<title>` and `src/components/navigation/Logo.tsx` |
+
+Sample data lives next to each module, for example `src/pages/ecommerce/data.ts` and `src/pages/business/data.ts`. Each file exports a small store (`shop`, `biz`, `cms`…) and `use…` hooks; swap them for API calls when you connect a backend. The demo contact details use placeholders such as `gopi@yourdomain.com`, `https://yourdomain.com` and `+91 9876XXXXXX`.
+
+## 7. Development server
+
+```bash
+npm run dev            # http://localhost:5173 with hot reload
+npm run dev -- --port 3000
+npm run typecheck      # TypeScript only, no output files
+npm test               # automated checks, see "Testing" below
+npm run contrast       # list theme colour pairs below WCAG AA
+```
+
+### Testing
+
+`npm test` runs the suite in `tests/` with Node's built-in test runner, so it needs no extra packages. `tests/setup/register.mjs` lets Node load the app's TypeScript files (the `@/` alias and Vite-only `import.meta.glob` are handled there). The 28 tests check:
+
+| File | What it checks |
+|---|---|
+| `routes.test.ts` | Every page has a unique path, metadata and an existing component file; every menu link points to a real page; menu ids are unique |
+| `icons.test.ts` | 1,000+ icons with unique names and unique drawings; icon markup is safe static SVG; every icon name used in `src/` exists |
+| `themes.test.ts` | Six themes, token-only theme files, a dark set for each, and WCAG text contrast for 25 colour pairs in every theme and mode |
+| `dependencies.test.ts` | Only React, React DOM and React Router at run time; no UI, chart, date picker, icon or map library; no CSS outside the token files |
+| `data.test.ts` | Every flag file exists with its ID; third-party notices match installed versions; formatters and `cn()` |
+
+Before a release, also open the app at 375 px in dark mode and in RTL, and use it with the keyboard only.
+
+## 8. Production build
+
+```bash
+npm run build      # typecheck, then build into dist/
+npm run preview    # serve dist/ locally to test it
+```
+
+`dist/` is a static site. Upload it to any static host. Because the app uses browser routing, configure the host to serve `index.html` for unknown paths (on Netlify, add a `_redirects` file with `/* /index.html 200`; on nginx, use `try_files $uri /index.html;`).
+
+The build splits each page into its own chunk and keeps React and the icon library in long-lived chunks, so a visitor downloads only what a page needs.
+
+## 9. Folder structure
+
+```text
+public/
+  flags/          258 flag SVGs (4x3 and 1x1)
+  logo.png        brand mark and favicon
+tools/            build scripts (icon checker, map and flag converter)
+tests/            automated checks run by `npm test`
+src/
+  components/     reusable UI: buttons, forms, feedback, modals, overlays, navigation, cards, data, theme
+  configuration/  theme, layout, navigation, page registry and routes
+  documentation/  component and plugin docs that power the explorers
+  hooks/          useTheme, useLayout, useFloating, useFocusTrap, useDismiss, useNavigation
+  icons/          <Icon>, registry, drawing helpers and category files
+  layouts/        AppLayout, AuthLayout, LayoutProvider, sidebar, navbar, footer, customizer
+  pages/          one folder per module (dashboards, ecommerce, cms, business, apps, projects, status, site, utility, explorer...)
+  plugins/        custom plugins (datepicker, charts, datatable, editor, kanban, calendar, filemanager, maps...)
+  styles/         Tailwind entry (index.css) and animations
+  themes/         token contract, six theme files, theme runtime
+  utilities/      cn(), tone class maps, formatting (INR, dates, bytes)
+```
+
+## 10. Tailwind configuration
+
+Tailwind 4 is configured in CSS, so the project has no `tailwind.config.js`. The entry is `src/styles/index.css`:
+
+```css
+@import 'tailwindcss';
+@import '../themes/tokens.css';      /* @theme tokens: colors, radius, fonts, shadows, sizes */
+@import '../themes/ocean-blue.css';  /* one file per theme */
+
+/* dark: follows data-mode on <html> */
+@custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));
+```
+
+- `src/themes/tokens.css` declares every design token in `@theme`, so each one becomes a utility: `bg-primary`, `text-on-primary`, `bg-surface`, `text-fg-muted`, `border-border`, `rounded-card`, `shadow-card`, `bg-sidebar-active`, `fill-chart-1`…
+- Tailwind's default color palette is switched off, so only theme colors exist. A hard-coded `bg-blue-500` produces no CSS, and every screen follows the theme.
+- To add a token, declare it in `@theme` in `tokens.css` and give it a value in each theme file:
+
+```css
+/* tokens.css */
+@theme { --color-highlight: #fde68a; }
+
+/* ocean-blue.css */
+[data-theme='ocean-blue'] { --color-highlight: #bfdbfe; }
+[data-theme='ocean-blue'][data-mode='dark'] { --color-highlight: #1e3a8a; }
+```
+
+Then use `bg-highlight` anywhere.
+
+## 11. Theme customization
+
+| Theme | Primary | Character |
+|---|---|---|
+| Ocean Blue (default) | `#2563EB` | Clean, trusted, modern SaaS |
+| Emerald Grove | `#04855D` | Calm, finance and operations |
+| Violet Nova | `#7C3AED` | Creative, premium, analytics |
+| Amber Sunset | `#D97706` | Energetic, commerce and content |
+| Golden Horizon | `#EAB308` | Premium, warm, elegant business |
+| Crimson Pulse | `#DC2626` | Strong, confident, modern business |
+
+Change the theme from React:
+
+```tsx
+import { useTheme } from '@/hooks/useTheme';
+
+const { theme, setTheme, mode, setMode, resolvedMode, setAccent } = useTheme();
+setTheme('emerald-grove');
+setAccent('#0F766E');  // custom accent derived into the full primary scale; null removes it
+```
+
+Without React, set the attribute yourself: `<html data-theme="violet-nova">`.
+
+To **add a theme**:
+
+1. Copy `src/themes/ocean-blue.css` to `src/themes/my-theme.css`.
+2. Change the selector to `[data-theme='my-theme']` and edit the values, for both light and dark.
+3. Import the file in `src/styles/index.css`.
+4. Add the theme to the list in `src/configuration/theme.config.ts`. The switcher picks it up.
+
+The theme is stored in `localStorage` under `codescrab:theme` and synced across tabs. **Customize → Theme preview** shows every theme side by side.
+
+**Customize → Theme builder** (`/system/theme-builder`) changes the theme, mode, primary colour, sidebar and navbar colours, corner radius, font and density live, and shows the button-text contrast of a custom primary. It exports and imports the settings as JSON:
+
+```json
+{
+  "$schema": "codescrab-theme/1",
+  "theme": "ocean-blue",
+  "mode": "system",
+  "accent": null,
+  "sidebarColor": "default",
+  "navbarColor": "default",
+  "radius": "default",
+  "font": "inter",
+  "density": "default"
+}
+```
+
+Radius, font and density are kept in `codescrab:builder` and applied by `src/themes/builder-settings.ts` before the first paint. Run `npm run contrast` after you add or change a theme.
+
+## 12. Dark mode
+
+There are three modes: `light`, `dark` and `system` (follows the operating system, and updates live). The resolved mode is written to `<html data-mode="dark">`, and the `dark:` variant follows it.
+
+```tsx
+const { mode, setMode, resolvedMode } = useTheme();
+setMode('system');
+```
+
+```tsx
+<div className="bg-surface text-fg">Follows the theme in both modes, so it needs no dark: class</div>
+<img className="dark:opacity-80" src="..." alt="" />
+```
+
+Prefer theme tokens over `dark:` classes. Each theme already defines its own dark colors. A small script in `index.html` sets `data-theme` and `data-mode` before first paint, so the page never flashes the wrong colors. To change the default mode for new visitors, edit `src/configuration/theme.config.ts`.
+
+## 13. Layout configuration
+
+All layout options live in `src/configuration/layout.config.ts`:
+
+| Option | Values | Default |
+|---|---|---|
+| `layout` | `'vertical'` or `'horizontal'` | `'vertical'` |
+| `sidebarColor`, `navbarColor` | `'default'`, `'light'`, `'dark'`, `'brand'` | `'default'` |
+| `sidebarCompact` | icon-only sidebar on desktop | `false` |
+| `sidebarFixed`, `navbarFixed`, `footerFixed` | stay in view while scrolling | `true`, `true`, `false` |
+| `width` | `'fluid'` or `'boxed'` | `'fluid'` |
+| `direction` | `'ltr'` or `'rtl'` | `'ltr'` |
+
+Users can change these in the customizer (gear icon in the navbar), at **Customize → Layout settings**, or in the **Layout explorer** (`/ui/layouts`). The choice is saved in `localStorage`. From code:
+
+```tsx
+import { useLayout } from '@/hooks/useLayout';
+
+const { settings, update, reset } = useLayout();
+update({ layout: 'horizontal', navbarColor: 'dark' });
+update({ sidebarCompact: !settings.sidebarCompact });
+reset();
+```
+
+To change what new visitors see, edit `DEFAULT_LAYOUT`. The layout explorer shows the values for the current layout, ready to paste.
+
+Each page picks its shell in the page registry:
+
+- `layout: 'app'`: the default, with sidebar and navbar.
+- `'auth'`: the split screen used by sign-in.
+- `'blank'`: no chrome, used by error and status pages.
+
+## 14. Sidebar configuration
+
+The menu is data in `src/configuration/navigation.ts`, used by both the sidebar and the horizontal menu:
+
+```ts
+export const NAVIGATION: NavSection[] = [
+  {
+    id: 'apps',
+    title: 'Apps',
+    items: [
+      { id: 'chat', label: 'Chat', icon: 'chat', path: '/apps/chat' },
+      {
+        id: 'email',
+        label: 'Email',
+        icon: 'mail',
+        children: [
+          { id: 'email-inbox', label: 'Inbox', path: '/apps/email', badge: { text: '4', tone: 'danger' } },
+          { id: 'email-compose', label: 'Compose', path: '/apps/email/compose' },
+        ],
+      },
+    ],
+  },
+];
+```
+
+- `icon` is any icon name from the icon explorer.
+- `badge` takes a text and a tone.
+- `children` can nest.
+- `mega: true` shows the children as mega-menu columns in the horizontal layout.
+
+Menu items whose page is not registered are hidden automatically, so the menu never links to a missing page. The menu search, the active-item highlight and the breadcrumbs all come from this file.
+
+## 15. Icons
+
+The template ships its own library of **1,300+ original SVG icons** in 42 categories, all drawn on one 24 × 24 grid. Browse them at **UI kit → Icons** (`/ui/icons`). There you can search, filter by category, change the size, stroke and color, and copy the SVG or the React usage, or download the `.svg` file.
+
+```tsx
+import { Icon } from '@/icons/Icon';
+
+<Icon name="rupee" />                                                   // decorative, 20 px, currentColor
+<Icon name="shopping-cart" size={24} strokeWidth={1.5} />
+<Icon name="alert-circle" label="Warning" className="text-warning" />   // announced to screen readers
+```
+
+```ts
+import { iconToSvg } from '@/icons/Icon';
+const svg = iconToSvg('download', 24); // standalone <svg> markup for non-React code
+```
+
+How icons behave:
+
+- Icons take the current text color.
+- Without `label`, an icon is hidden from screen readers.
+- With `label`, it gets `role="img"` and a `<title>`.
+
+Special sets:
+
+- **India**: the ₹ symbol and finance glyphs (UPI, GST, PAN, KYC, EMI), national symbols, transport, postal and culture icons.
+- **Religion**: symbols for many traditions, each with a label, description, usage guidance and source. They are listed alphabetically, and the order implies no ranking.
+- **Flags and maps** are separate assets. See [Maps and flags](#maps-and-flags).
+
+## 16. Components
+
+The component explorer at **UI kit → Components** (`/ui/components`) covers every component. Each one comes with live examples, a playground, TSX and HTML code with copy, props, accessibility notes and a light or dark preview switch.
+
+| Group | Components |
+|---|---|
+| Buttons | Button, ButtonGroup, SegmentedControl, DropdownButton, SplitButton, FloatingActionButton |
+| Forms | Field, Input, PasswordInput, FloatingInput, Textarea, Select, InputGroup, Checkbox, Radio, ChoiceGroup, Switch, Range, FileInput, Dropzone, FormWizard, OtpInput, PasswordStrength, `useForm` and `rules` |
+| Feedback | Alert, Badge, Indicator, Progress, ProgressRing, Spinner, Skeleton, EmptyState, Toast (`useToast`) |
+| Overlays | Modal, ConfirmDialog, Drawer, Tooltip, Popover, Dropdown, ContextMenu |
+| Navigation | Tabs, Accordion, Pagination, Stepper, Breadcrumbs, PageHeader, Logo, theme controls, command palette |
+| Data display | Card, StatCard, Table, Avatar, AvatarGroup, Timeline, Rating, ListGroup, CodeBlock, CopyButton, Kbd |
+
+```tsx
+import { Button } from '@/components/buttons/Button';
+import { Card } from '@/components/cards/Card';
+import { Badge } from '@/components/feedback/Feedback';
+import { useToast } from '@/components/feedback/Toast';
+import { Modal } from '@/components/modals/Modal';
+
+function Example() {
+  const toast = useToast();
+  const [open, setOpen] = useState(false);
+  return (
+    <Card title="Orders" actions={<Badge tone="success">Live</Badge>}>
+      <Button icon="plus" onClick={() => setOpen(true)}>New order</Button>
+      <Modal open={open} onClose={() => setOpen(false)} title="New order"
+        footer={<Button onClick={() => { setOpen(false); toast.success('Order created'); }}>Save</Button>}>
+        ...
+      </Modal>
+    </Card>
+  );
+}
+```
+
+Shared props you will see across components:
+
+- `tone`: `'primary'`, `'secondary'`, `'success'`, `'warning'`, `'danger'`, `'info'` and others.
+- `variant`: `'solid'`, `'soft'`, `'outline'`, `'ghost'`.
+- `size`: `'xs'` to `'lg'`.
+- `icon`: any icon name.
+
+## 17. Forms
+
+Forms are built from `Field` (label, hint, error and required marker), the input components, and `useForm` for values and validation:
+
+```tsx
+import { useForm, rules } from '@/components/forms/validation';
+import { Field } from '@/components/forms/Field';
+import { Input } from '@/components/forms/Input';
+import { Button } from '@/components/buttons/Button';
+
+const SCHEMA = {
+  name: [rules.required('Enter your name.')],
+  email: [rules.required(), rules.email()],
+  phone: [rules.phoneIN()],
+  confirm: [rules.matches('password', 'Passwords do not match.')],
+};
+
+function SignupForm() {
+  const { bind, error, handleSubmit, submitting } = useForm({ name: '', email: '', phone: '', password: '', confirm: '' }, SCHEMA);
+  return (
+    <form onSubmit={handleSubmit(async (values) => { await save(values); })} noValidate>
+      <Field label="Name" required error={error('name')}><Input {...bind('name')} /></Field>
+      <Field label="Email" required error={error('email')}><Input type="email" {...bind('email')} /></Field>
+      <Field label="Mobile" optional error={error('phone')}><Input type="tel" placeholder="+91 9876XXXXXX" {...bind('phone')} /></Field>
+      <Button type="submit" loading={submitting}>Create account</Button>
+    </form>
+  );
+}
+```
+
+Built-in rules: `required`, `email`, `minLength`, `maxLength`, `pattern`, `min`, `max`, `url`, `phoneIN`, `matches` and `custom`. Define the schema outside the component so it is not recreated on every render. Errors show after a field is touched or after submit, and the first invalid field gets focus. **UI kit → Forms** (`/ui/forms`) has complete examples, including a multi-step wizard.
+
+## 18. Date picker
+
+```tsx
+import { DatePicker, DEFAULT_RANGE_PRESETS, type DateRange } from '@/plugins/datepicker/Pickers';
+
+const [date, setDate] = useState<Date | null>(null);
+const [range, setRange] = useState<DateRange>({ start: null, end: null });
+
+<DatePicker value={date} onChange={setDate} placeholder="dd/mm/yyyy" />
+<DatePicker value={date} onChange={setDate} showTime timeStep={15} />
+<DatePicker mode="range" value={range} onChange={setRange} presets={DEFAULT_RANGE_PRESETS} />
+<DatePicker value={date} onChange={setDate} min={new Date()} disabledDates={(d) => d.getDay() === 0} />
+```
+
+Modes:
+
+- `single`, with an optional time.
+- `multiple`.
+- `range`, with presets including the Indian financial year.
+- `week`.
+
+`MonthPicker`, `YearPicker`, `TimePicker` and `TimeRangePicker` are in the same file. All of them support typing a date, the keyboard (arrows, Page Up and Page Down, Home and End), `min` and `max`, disabled dates, locales and the `format` option (for example `"d MMM yyyy"`).
+
+## 19. Calendar
+
+`EventCalendar` has month, week, day and agenda views, drag to move, click to add, and "+N more" in month cells.
+
+```tsx
+import { EventCalendar, type CalendarEventItem } from '@/plugins/calendar/EventCalendar';
+
+const [events, setEvents] = useState<CalendarEventItem[]>([
+  { id: '1', title: 'Design review', start: new Date(2026, 11, 17, 11), end: new Date(2026, 11, 17, 12), tone: 'primary' },
+  { id: '2', title: 'Christmas', start: new Date(2026, 11, 25), end: new Date(2026, 11, 25), allDay: true, tone: 'danger' },
+]);
+
+<EventCalendar
+  events={events}
+  defaultView="month"
+  onEventClick={(e) => openEditor(e)}
+  onSlotClick={(start, allDay) => openEditor(undefined, start, allDay)}
+  onEventChange={(e) => setEvents((list) => list.map((x) => (x.id === e.id ? e : x)))}
+/>
+```
+
+`/apps/calendar` is a complete example with calendar lists and an event form. For a small month grid without events, use `Calendar` from `@/plugins/datepicker/Calendar`.
+
+## 20. Tables
+
+For simple tables, use the `Table` component. For anything with sorting, filtering or paging, use `DataTable`:
+
+```tsx
+import { DataTable, type DataColumn } from '@/plugins/datatable/DataTable';
+
+const columns: DataColumn<Order>[] = [
+  { key: 'number', header: 'Order', sortable: true },
+  { key: 'customer', header: 'Customer', filter: 'text', sortable: true },
+  { key: 'date', header: 'Date', sortable: true },
+  { key: 'status', header: 'Status', filter: 'select', cell: (o) => <Badge tone={TONE[o.status]}>{o.status}</Badge> },
+  { key: 'total', header: 'Total', align: 'end', sortable: true, cell: (o) => formatCurrency(o.total) },
+];
+
+<DataTable
+  data={orders}
+  columns={columns}
+  rowKey={(o) => o.id}
+  searchable
+  selectable
+  defaultPageSize={20}
+  exportFileName="orders"
+  onRowClick={(o) => navigate(`/ecommerce/orders/details?id=${o.id}`)}
+  bulkActions={(selected, clear) => <Button onClick={() => { ship(selected); clear(); }}>Mark shipped</Button>}
+/>
+```
+
+`DataTable` includes:
+
+- global search, and per-column text, select and range filters
+- multi-column sort with Shift-click
+- column show and hide
+- row selection and bulk actions
+- export to CSV or JSON, and print
+- an optional sticky header (`stickyHeader`)
+- sideways scrolling inside its card on narrow screens
+
+## 21. Charts
+
+The charts are SVG components that take their colors from the theme's chart palette (`--color-chart-1` to `--color-chart-8`). They follow dark mode and RTL, and they have tooltips, legends and a hidden data table for screen readers.
+
+```tsx
+import { LineChart, BarChart, PieChart } from '@/plugins/charts/Charts';
+
+<LineChart
+  title="Revenue"
+  labels={['Apr', 'May', 'Jun', 'Jul']}
+  series={[{ name: 'This year', data: [42, 51, 48, 63] }, { name: 'Last year', data: [35, 40, 44, 50] }]}
+  area
+  format={(v) => `₹${v} L`}
+/>
+<BarChart title="Orders by region" labels={['North', 'South', 'East', 'West']} series={[{ name: 'Orders', data: [120, 210, 90, 160] }]} horizontal />
+<PieChart title="Payment methods" data={[{ label: 'UPI', value: 58 }, { label: 'Cards', value: 24 }, { label: 'COD', value: 18 }]} innerRatio={0.6} />
+```
+
+Also available: `PolarAreaChart`, `RadarChart`, `ScatterChart` (with bubbles), `GaugeChart`, `FunnelChart` and `Sparkline`. **UI kit → Charts** (`/ui/charts`) shows them all with options.
+
+## 22. Plugins
+
+The plugin explorer at **UI kit → Plugins** (`/ui/plugins`) lists 29 plugins. Each one has a live demo, configuration options, API, usage and source code.
+
+| Category | Plugins |
+|---|---|
+| Date and time | DatePicker, MonthPicker, YearPicker, TimePicker, TimeRangePicker, Calendar |
+| Inputs | ColorPicker, Autocomplete (async), MultiSelect, TagInput |
+| Editors | RichTextEditor (sanitized HTML), CodeEditor |
+| Media | ImageCropper, ImageViewer, Gallery |
+| Boards and trees | `useDnd` drag and drop, KanbanBoard, TreeView, EventCalendar, FileManager |
+| Notifications and dialogs | NotificationCenter, `useDialogs` (confirm, prompt, alert), toast manager |
+| Charts | Line, area, bar, pie, donut, polar area, radar, scatter, bubble, gauge, funnel, sparkline |
+| Maps and flags | WorldMap, IndiaMap, VectorMap, Flag |
+| Data | DataTable |
+
+```tsx
+import { useDialogs } from '@/plugins/overlays/DialogManager';
+import { KanbanBoard } from '@/plugins/kanban/KanbanBoard';
+import { RichTextEditor } from '@/plugins/editor/RichTextEditor';
+
+const dialogs = useDialogs();
+if (await dialogs.confirm({ title: 'Delete 3 invoices?', confirmLabel: 'Delete' })) remove();
+
+<RichTextEditor value={html} onChange={setHtml} minHeight="16rem" />
+<KanbanBoard columns={columns} cards={cards} onChange={setCards} onCardClick={open} />
+```
+
+### Maps and flags
+
+Map shapes and flags come from public data, converted once into the template's own files:
+
+- **World**: Natural Earth, India point of view, so India's borders follow India's official map.
+- **India**: all 36 states and union territories, as on Survey of India maps.
+- **Flags**: 258 SVG flags in `public/flags/`, from flag-icons 7.8.0 plus the Canada flag fix of 16 Dec 2026 (commit `6ab5517`).
+
+Safari can draw detailed flags such as Spain, Portugal and Malta with glitches at sizes that are a multiple of 12 px (12, 24, 36). This is a Safari bug that the SVG files cannot fix. Use a nearby size such as 13 px or 20 px. Recent upstream changes and how each was handled are on the **Third-party updates** page (`/legal/updates`).
+
+Sources and licences are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). To rebuild the data, put the downloads in `.data-downloads/` and run `python -I tools/geo/build.py .data-downloads`.
+
+## 23. Writing your own plugin
+
+A plugin is a folder in `src/plugins/` with a React component or hook that uses theme tokens for its colors. Here is an example star-rating input:
+
+```tsx
+// src/plugins/rating/StarInput.tsx
+import { Icon } from '@/icons/Icon';
+import { cn } from '@/utilities/cn';
+
+export interface StarInputProps {
+  value: number;
+  onChange: (value: number) => void;
+  max?: number;
+  label?: string;
+}
+
+export function StarInput({ value, onChange, max = 5, label = 'Rating' }: StarInputProps) {
+  return (
+    <div role="radiogroup" aria-label={label} className="flex gap-1">
+      {Array.from({ length: max }, (_, i) => i + 1).map((n) => (
+        <button key={n} type="button" role="radio" aria-checked={value === n} aria-label={`${n} of ${max}`}
+          onClick={() => onChange(n)} className={cn('rounded-control p-0.5', n <= value ? 'text-warning' : 'text-fg-subtle')}>
+          <Icon name="star" className={n <= value ? 'fill-current' : undefined} />
+        </button>
+      ))}
+    </div>
+  );
+}
+```
+
+To list it in the plugin explorer, add a `ComponentDoc` to a file in `src/documentation/plugins/` and include it in `src/documentation/plugins/index.ts`:
+
+```tsx
+{
+  slug: 'star-input',
+  name: 'Star input',
+  category: 'Inputs',
+  icon: 'star',
+  description: 'Pick a rating with the mouse or keyboard.',
+  importCode: "import { StarInput } from '@/plugins/rating/StarInput';",
+  source: 'src/plugins/rating/StarInput.tsx',
+  examples: [{ title: 'Basic', render: () => <StarDemo />, code: '<StarInput value={v} onChange={setV} />' }],
+  props: [{ name: 'max', type: 'number', default: '5', description: 'Number of stars.' }],
+}
+```
+
+Plugin guidelines:
+
+- Use only theme tokens, never fixed colors.
+- Use logical properties (`ms-`, `ps-`, `start-`) so RTL works.
+- Support the keyboard.
+- Keep it free of outside libraries.
+- Use the shared hooks (`useFloating` for popovers, `useFocusTrap`, `useDismiss`) instead of writing your own.
+
+## 24. Adding pages
+
+1. Create the page component with a default export:
+
+```tsx
+// src/pages/reports/StockAgeingPage.tsx
+import { PageHeader } from '@/components/navigation/PageHeader';
+
+export default function StockAgeingPage() {
+  return (
+    <>
+      <PageHeader title="Stock ageing" description="How long stock has been sitting in each warehouse." breadcrumbs={[{ label: 'Reports' }, { label: 'Stock ageing' }]} />
+      ...
+    </>
+  );
+}
+```
+
+2. Register it in `src/configuration/pages.ts`. The route, lazy loading, page title, command palette search and page explorer entry are all created from this:
+
+```ts
+{
+  path: '/reports/stock-ageing',
+  title: 'Stock ageing',
+  category: 'Reports',
+  description: 'How long stock has been sitting in each warehouse.',
+  icon: 'package',
+  keywords: ['inventory', 'aging'],
+  load: () => import('@/pages/reports/StockAgeingPage'),
+},
+```
+
+3. Add it to the menu in `src/configuration/navigation.ts` (see [section 14](#14-sidebar-configuration)).
+
+Notes:
+
+- Use `layout: 'auth'` or `layout: 'blank'` for pages without the app shell.
+- Use `hidden: true` for detail pages that should not appear in menus or search.
+- For a detail view, read an id from the query string, for example `?id=…` with `useSearchParams`.
+
+## 25. Adding components
+
+1. Put the component in the matching folder of `src/components/`. Use theme tokens and the `cn()` helper, and pass through `className`:
+
+```tsx
+// src/components/data/Stat.tsx
+import { cn } from '@/utilities/cn';
+
+export function Stat({ label, value, className }: { label: string; value: string; className?: string }) {
+  return (
+    <div className={cn('rounded-card border border-border bg-surface p-4', className)}>
+      <p className="text-sm text-fg-muted">{label}</p>
+      <p className="mt-1 text-2xl font-semibold text-fg">{value}</p>
+    </div>
+  );
+}
+```
+
+2. Document it by adding a `ComponentDoc` in `src/documentation/components/*.tsx`. It appears in the component explorer automatically, with the HTML tab and the dark preview.
+
+## 26. Adding icons
+
+Add one line to a file in `src/icons/categories/`. Any exported array there is registered automatically:
+
+```ts
+import { circle, path } from '../registry/draw';
+import { defineIcons } from '../registry/types';
+
+export const myIcons = defineIcons('general', [
+  ['target-dot', circle(12, 12, 9) + path('M12 8v8M8 12h8'), ['aim', 'goal']],
+]);
+```
+
+Rules for new icons:
+
+- Use a unique kebab-case name.
+- Stay inside the 24 × 24 grid.
+- Draw with the 2 px stroke style.
+- Use `defineSymbols()` when an icon needs a label, a description and usage notes.
+
+To catch unknown icon names in your files, run `python -I tools/check-icons.py src/pages/my-folder/*.tsx`.
+
+## 27. Responsive design
+
+The layout is mobile-first with Tailwind breakpoints (`sm` 640 px, `md` 768 px, `lg` 1024 px, `xl` 1280 px, `2xl` 1536 px).
+
+| Screen | Behavior |
+|---|---|
+| Phones | The sidebar is a slide-in drawer; wide tables scroll inside their card; chat and mail show one panel at a time |
+| Tablets | The horizontal menu folds into the drawer; wide tables and the Gantt chart scroll sideways inside their card |
+| Desktops | Full sidebar or compact rail; boxed width caps content on very wide screens |
+
+Tips:
+
+- Inside grids, use `grid-cols-[minmax(0,1fr)_20rem]` rather than `1fr`, so long content cannot push the page wider than the screen.
+- Add `min-w-0` to flex children that hold truncated text.
+- Test pages at 375 px. Every page in the template is checked for sideways scrolling at that width.
+
+## 28. Accessibility
+
+The template targets WCAG 2.1 AA:
+
+- **Semantics**: landmarks (`header`, `nav`, `main`, `aside`), a skip link, and a heading order on every page.
+- **Keyboard**: everything works by keyboard. Menus, tabs, listboxes, date grids and the command palette follow the WAI-ARIA patterns (arrow keys, Home and End, Escape).
+- **Focus**: dialogs and drawers trap focus and return it to the trigger. Focus rings are always visible.
+- **Labels**: icon-only buttons have labels. Form errors are linked with `aria-describedby`, and the first invalid field gets focus.
+- **Announcements**: toasts and live regions announce changes, and charts include a data table for screen readers.
+- **Color**: every text and background token pair meets AA contrast (4.5:1, or 3:1 for large text and focus rings) in all six themes, light and dark. `npm test` fails if a change breaks this, and `npm run contrast` lists any pair below the minimum.
+- **Screen-reader text**: `.sr-only` is pinned to the start edge, so hidden labels inside scrolling tables never widen the page.
+- **Motion**: animations respect `prefers-reduced-motion`.
+
+When you build new UI, use the existing components. They already handle these details.
+
+## 29. RTL
+
+Switch direction in the customizer or from code: `update({ direction: 'rtl' })`. This sets `<html dir="rtl">`, and the whole UI mirrors, including the sidebar, drawers, menus, charts, the date picker and the Gantt chart.
+
+To keep it working in your own code:
+
+- Use logical utilities: `ms-*` and `me-*` instead of `ml-*` and `mr-*`, `ps-*` and `pe-*`, `start-*` and `end-*`, `text-start` and `text-end`, `border-s` and `border-e`.
+- For icons that point a direction, add `rtl:-scale-x-100`.
+- The component explorer's preview has an RTL switch for checking one example.
+
+## 30. Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `npm run dev` says the port is in use | Stop the other server, or run `npm run dev -- --port 5174` |
+| A color class like `bg-blue-500` does nothing | The default palette is off on purpose. Use a theme token such as `bg-primary` or `bg-info` |
+| An icon renders empty | Check the name in the icon explorer, or run `python -I tools/check-icons.py <file>` |
+| A new page shows "Page not found" | Add it to `src/configuration/pages.ts`, and give the component a default export |
+| A menu item does not appear | Its `path` must match a registered page exactly |
+| Dates are a day off | Avoid `toISOString().slice(0, 10)` for local dates. Use `isoDate()` from `src/pages/business/data.ts` or `formatDate()` |
+| The page scrolls sideways on phones | Look for `grid-cols-[1fr_…]`, a `grid` with no columns set, fixed widths or long words. Use `grid-cols-[minmax(0,1fr)]`, `min-w-0` and `truncate` or `break-words` |
+| Theme or layout looks wrong after an update | Clear the `codescrab:*` keys in localStorage, or click Reset in the customizer |
+| Deep links give 404 on the server | Configure the host to serve `index.html` for unknown paths (see [section 8](#8-production-build)) |
+
+## 31. Development guidelines
+
+- **TypeScript strict**: no `any`; `npm run typecheck` must pass, and unused code fails the build.
+- **Styling**: Tailwind utilities with theme tokens only, and logical properties for RTL. Do not write CSS for one-off styling.
+- **Components**: function components, props interfaces exported, `className` passed through, and sensible defaults.
+- **State**: local state first. Module stores (`useSyncExternalStore`) for data shared between pages.
+- **Pages**: one default export per file, registered in `pages.ts`, starting with `PageHeader`.
+- **Copy**: plain, short UI text in sentence case. Errors say what to do ("Enter a valid email address.").
+- **Demo data**: placeholders only (`@yourdomain.com`, `+91 9876XXXXXX`, "Your Company/Business Name"), with no real brands.
+- **Before you commit**: run `npm test` and `npm run build`, check the page at 375 px in dark mode and in RTL, and check that it works with the keyboard.
+
+## 32. Roadmap
+
+- Optional backend adapters (REST and GraphQL examples) to replace the sample stores.
+- Translation support (i18n) for interface text, alongside the existing RTL support.
+- More dashboard variants and page templates.
+
+See [DEVELOPMENT_CHECKLIST.md](DEVELOPMENT_CHECKLIST.md) for the status of each phase.
+
+## 33. License
+
+To be decided by the project owner. Until then, all rights in the template's own code are reserved by the owner.
+
+The app has three Legal pages:
+
+| Page | Path | Shows |
+| --- | --- | --- |
+| License | `/legal/license` | The template's licence status and a summary of every included licence |
+| Third-party notices | `/legal/third-party` | Copyright notices and full licence texts for libraries and data |
+| Third-party updates | `/legal/updates` | Upstream changes (last 12 hours, 24 hours, 7 days, all) and how each was handled |
+
+Their data is in `src/pages/legal/data.ts`. The same notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). When you pull an upstream change, add it to `UPDATES` and set `LAST_CHECKED` in that file.
