@@ -1,10 +1,10 @@
 /**
  * Lets Node's built-in test runner import the app's TypeScript modules:
  * maps the `@/` alias to src/, adds the missing `.ts` extension, and stubs
- * Vite-only `import.meta.glob`. Node strips the TypeScript types itself.
+ * Vite-only `import.meta.glob`, and loads JSON imports. Node strips the TypeScript types itself.
  */
 import { registerHooks } from 'node:module';
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve as resolvePath, dirname } from 'node:path';
 
@@ -27,6 +27,8 @@ registerHooks({
     return next(specifier, context);
   },
   load(url, context, next) {
+    // Vite imports JSON without `with { type: 'json' }`; Node needs the format set.
+    if (url.startsWith('file:') && url.endsWith('.json')) return { format: 'json', source: readFileSync(fileURLToPath(url), 'utf8'), shortCircuit: true };
     const result = next(url, context);
     if (url.startsWith('file:') && url.includes('/src/') && /\.ts$/.test(url) && result.source) {
       const text = String(result.source);

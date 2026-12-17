@@ -436,6 +436,18 @@ function SignupForm() {
 
 Built-in rules: `required`, `email`, `minLength`, `maxLength`, `pattern`, `min`, `max`, `url`, `phoneIN`, `matches` and `custom`. Define the schema outside the component so it is not recreated on every render. Errors show after a field is touched or after submit, and the first invalid field gets focus. **UI kit → Forms** (`/ui/forms`) has complete examples, including a multi-step wizard.
 
+### Searchable dropdown
+
+`SearchSelect` (`src/components/forms/searchSelect/`) is a searchable select for local JSON, a server API, or both (hybrid). It supports `startsWith`, `contains` and `endsWith` matching, single and multiple selection, debounced and cancellable server requests, infinite scroll, and loading, empty and error states with retry.
+
+```tsx
+<SearchSelect options={countries} searchMode="startsWith" />                   // local
+<SearchSelect api={{ url: '/api/customers' }} debounce={300} pageSize={20} />  // remote
+<SearchSelect dataSource="hybrid" options={popular} api={{ url: '/api/cities' }} />
+```
+
+The demos run against a mock API in `src/services/mockApi/` (JSON datasets, server-side filtering and pagination, simulated delays and errors). Remove `fetcher: mockFetch` to call a real server. The request and response contract, plus Core PHP, Laravel and Express backends that all return the same JSON, are in `docs/dynamic-search-dropdown-api.md` and `examples/search-api/`. Live demos: **Components → Searchable dropdown**.
+
 ## 18. Date picker
 
 ```tsx

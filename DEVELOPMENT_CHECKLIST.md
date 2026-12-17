@@ -140,6 +140,14 @@ All plugins are original React + Tailwind code in `src/plugins/`, with no third-
 - [x] Page `/ui/gallery` (UI kit → Image gallery) with Grid, Masonry and Lightbox tabs; plugin docs page `/ui/plugins/gallery` with playground; README section
 - [x] Checked in the browser: filters, lightbox keys (arrows, Escape, I), swipe, focus return, selection and delete, 375 px, dark mode and RTL
 
+## Searchable dropdown module (2026-12-17)
+
+- [x] `src/components/forms/searchSelect/`: `SearchSelect` UI, `useSearchResults` (debounce, cancellation, per-page cache, infinite scroll, hybrid merge without duplicates), `searchMatch` (startsWith, contains, endsWith; case-insensitive, trimmed, no regex), `providers` (`createApiProvider` for GET or POST, auth headers, parameter and response mapping, `SearchApiError`), shared `types`
+- [x] Local, remote and hybrid sources; single and multiple selection with removable tags; custom value, label and description fields; `renderOption`; loading, empty, minimum-length, disabled and error-with-retry states; keyboard (arrows, Home, End, Enter, Escape, Tab, Backspace)
+- [x] Mock API `src/services/mockApi/`: six JSON datasets (countries, states, cities, employees, customers, products) loaded on demand; server-side validation (400/404/422), filtering, pagination and simulated 401/429/500; `mockFetch` with realistic delays that honours AbortSignal; live request log for the demos
+- [x] Docs page `/ui/components/searchable-dropdown` with 10 working sections; `docs/dynamic-search-dropdown-api.md`; Core PHP, Laravel and Express backends in `examples/search-api/` returning the same JSON; Documentation hub guide; README section
+- [x] 4 new tests (search modes, symbols and spaces, mock API pagination and errors); checked in the browser: one request per typing burst, stale request cancelled, page 2 on scroll, hybrid dedupe, every error state, 375 px, dark mode
+
 ## Phase 12 details (2026-12-16)
 
 - [x] Automated tests: 28 tests in `tests/` with Node's built-in runner (`npm test`), no new dependencies. Routes and menu links, icons (count, unique names and drawings, safe markup, names used in src), themes (token-only files, dark sets, WCAG contrast for 25 pairs), dependencies, flags, third-party versions, formatters

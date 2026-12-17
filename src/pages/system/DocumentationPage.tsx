@@ -95,6 +95,25 @@ export const myIcons = defineIcons('general', [
   </Field>
 </form>`,
   },
+  {
+    id: 'search-api',
+    title: 'Connect a search API',
+    intro:
+      'SearchSelect searches local JSON, a server, or both. Servers receive search, page, limit and searchMode and answer with { success, data, pagination }. Full contract and Core PHP, Laravel and Express backends: docs/dynamic-search-dropdown-api.md and examples/search-api/.',
+    language: 'tsx',
+    code: `// GET /api/customers?search=go&page=1&limit=20&searchMode=contains
+// → { "success": true, "data": [...], "pagination": { "total": 150, "hasMore": true, ... } }
+
+<SearchSelect
+  api={{ url: '/api/customers', headers: () => ({ Authorization: \`Bearer \${token}\` }) }}
+  valueField="id"
+  labelField="name"
+  searchMode="startsWith"
+  minSearchLength={2}
+  debounce={300}
+  onChange={(id, customer) => setCustomer(customer)}
+/>`,
+  },
 ];
 
 /** Documentation hub: explorers, guides with code and pointers into the README. */

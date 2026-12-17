@@ -7,8 +7,9 @@ import { feedbackDocs } from './feedback';
 import { formDocs } from './forms';
 import { navigationDocs } from './navigation';
 import { overlayDocs } from './overlays';
+import { searchSelectDocs } from './searchSelect';
 
-export const COMPONENT_DOCS: ComponentDoc[] = [...buttonDocs, ...formDocs, ...feedbackDocs, ...overlayDocs, ...navigationDocs, ...dataDocs, ...extraDocs];
+export const COMPONENT_DOCS: ComponentDoc[] = [...buttonDocs, ...formDocs, ...searchSelectDocs, ...feedbackDocs, ...overlayDocs, ...navigationDocs, ...dataDocs, ...extraDocs];
 
 export const COMPONENT_CATEGORIES = [...new Set(COMPONENT_DOCS.map((d) => d.category))];
 
