@@ -1488,6 +1488,15 @@ export const PAGES: PageEntry[] = [
     load: () => import('@/pages/ui/FormsPage'),
   },
   {
+    path: '/ui/gallery',
+    title: 'Image gallery',
+    category: 'UI Elements',
+    description: 'Grid, masonry and lightbox galleries with category filters, selection, upload, lazy loading, zoom and keyboard support.',
+    icon: 'images',
+    keywords: ['gallery', 'images', 'photos', 'masonry', 'lightbox', 'grid', 'portfolio', 'album'],
+    load: () => import('@/pages/ui/GalleryPage'),
+  },
+  {
     path: '/system/theme-builder',
     title: 'Theme builder',
     category: 'Customize',

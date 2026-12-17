@@ -131,6 +131,15 @@ All plugins are original React + Tailwind code in `src/plugins/`, with no third-
 - [x] Browser-checked all 15: no console errors or unknown icons, no sideways scrolling at 375 px, dark mode, charts and maps render; `npm run build` passes
 - [x] `tools/check-icons.py` lists unknown icon names in source files. It found and fixed broken `x` and `message` icon names in the tag input, image viewer and plugin docs
 
+## Image gallery module (2026-12-17)
+
+- [x] `src/plugins/gallery/`: `ImageGallery` plus `GalleryGrid`, `GalleryMasonry` (shortest-column placement, no layout shift), `GalleryLightbox`, `GalleryFilter`, `GalleryToolbar`, `GalleryEmptyState`, `GalleryTile`; 18 original SVG demo pictures in 6 categories with thumbnails
+- [x] Options: layout, 1 to 5 columns, spacing, radius, tile shape, captions (overlay or below), filters, lightbox, selection mode with actions, upload, loading skeletons, empty state
+- [x] `ImageViewer`: details panel (I), browser full screen (F), solid backdrop, counter stays visible on phones, thumbnail strip scrolls to the current picture and no longer clips the first ones, zoom and rotate buttons hidden on phones (double-tap still zooms)
+- [x] `Gallery` kept as a short wrapper around `ImageGallery`
+- [x] Page `/ui/gallery` (UI kit → Image gallery) with Grid, Masonry and Lightbox tabs; plugin docs page `/ui/plugins/gallery` with playground; README section
+- [x] Checked in the browser: filters, lightbox keys (arrows, Escape, I), swipe, focus return, selection and delete, 375 px, dark mode and RTL
+
 ## Phase 12 details (2026-12-16)
 
 - [x] Automated tests: 28 tests in `tests/` with Node's built-in runner (`npm test`), no new dependencies. Routes and menu links, icons (count, unique names and drawings, safe markup, names used in src), themes (token-only files, dark sets, WCAG contrast for 25 pairs), dependencies, flags, third-party versions, formatters

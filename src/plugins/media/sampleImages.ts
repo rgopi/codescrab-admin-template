@@ -11,14 +11,18 @@ export interface MediaItem {
   alt: string;
   title?: string;
   caption?: string;
+  /** Longer text for the viewer and details panel. */
+  description?: string;
+  /** Extra labels shown in the details panel. */
+  tags?: string[];
   category?: string;
   width: number;
   height: number;
 }
 
-const svg = (w: number, h: number, body: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`)}`;
+export const svg = (w: number, h: number, body: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`)}`;
 
-function hills(w: number, h: number, sky: [string, string], land: string[], sun: string) {
+export function hills(w: number, h: number, sky: [string, string], land: string[], sun: string) {
   const layers = land
     .map((c, i) => {
       const base = h * (0.55 + i * 0.12);
@@ -30,13 +34,13 @@ function hills(w: number, h: number, sky: [string, string], land: string[], sun:
   return svg(w, h, `<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#s)"/><circle cx="${w * 0.72}" cy="${h * 0.32}" r="${h * 0.1}" fill="${sun}"/>${layers}`);
 }
 
-function sea(w: number, h: number, sky: [string, string], water: string, boat: boolean) {
+export function sea(w: number, h: number, sky: [string, string], water: string, boat: boolean) {
   const waves = Array.from({ length: 6 }, (_, i) => `<path d="M0 ${h * 0.62 + i * h * 0.06} q ${w / 16} -${h * 0.02} ${w / 8} 0 t ${w / 8} 0 t ${w / 8} 0 t ${w / 8} 0 t ${w / 8} 0 t ${w / 8} 0 t ${w / 8} 0 t ${w / 8} 0" fill="none" stroke="#fff" stroke-opacity="${0.35 - i * 0.04}" stroke-width="3"/>`).join('');
   const b = boat ? `<path d="M${w * 0.3} ${h * 0.6} h ${w * 0.12} l -${w * 0.02} ${h * 0.04} h -${w * 0.08} Z" fill="#1f2937"/><path d="M${w * 0.36} ${h * 0.6} V ${h * 0.44} L ${w * 0.41} ${h * 0.58} Z" fill="#f8fafc"/>` : '';
   return svg(w, h, `<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#s)"/><circle cx="${w * 0.5}" cy="${h * 0.56}" r="${h * 0.12}" fill="#fde68a"/><rect y="${h * 0.58}" width="${w}" height="${h * 0.42}" fill="${water}"/>${waves}${b}`);
 }
 
-function city(w: number, h: number, sky: [string, string], tone: string) {
+export function city(w: number, h: number, sky: [string, string], tone: string) {
   let x = 0;
   let i = 0;
   let blocks = '';
@@ -51,7 +55,7 @@ function city(w: number, h: number, sky: [string, string], tone: string) {
   return svg(w, h, `<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#s)"/><circle cx="${w * 0.2}" cy="${h * 0.2}" r="${h * 0.05}" fill="#f8fafc"/>${blocks}`);
 }
 
-function pattern(w: number, h: number, a: string, b: string) {
+export function pattern(w: number, h: number, a: string, b: string) {
   const cells = Array.from({ length: 48 }, (_, i) => {
     const cx = (i % 8) * (w / 8) + w / 16;
     const cy = Math.floor(i / 8) * (h / 6) + h / 12;

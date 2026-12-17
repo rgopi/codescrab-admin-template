@@ -72,7 +72,7 @@ The template has three built-in explorers, so you can find what is there without
   - email, chat, contacts, notifications, tickets, calendar and file manager
   - project management with Kanban and a Gantt chart
   - error and status pages, website pages and utility pages
-- **55+ components** and **29 plugins**. The plugins include a date picker, charts, data table, rich text editor, Kanban board, calendar, file manager, maps and flags.
+- **55+ components** and **29 plugins**. The plugins include a date picker, charts, data table, rich text editor, Kanban board, calendar, file manager, an image gallery with lightbox, maps and flags.
 - **1,300+ original SVG icons**, including India and religion sets, plus 258 flags and India and world maps.
 - **Indian defaults**: ₹ in lakh and crore, GST (CGST, SGST, IGST), UPI, Indian states and the April to March financial year.
 - **Accessible**: keyboard support, focus management, ARIA roles and visible focus rings throughout.
@@ -549,7 +549,7 @@ The plugin explorer at **UI kit → Plugins** (`/ui/plugins`) lists 29 plugins. 
 | Date and time | DatePicker, MonthPicker, YearPicker, TimePicker, TimeRangePicker, Calendar |
 | Inputs | ColorPicker, Autocomplete (async), MultiSelect, TagInput |
 | Editors | RichTextEditor (sanitized HTML), CodeEditor |
-| Media | ImageCropper, ImageViewer, Gallery |
+| Media | ImageCropper, ImageViewer, ImageGallery (grid, masonry, lightbox) |
 | Boards and trees | `useDnd` drag and drop, KanbanBoard, TreeView, EventCalendar, FileManager |
 | Notifications and dialogs | NotificationCenter, `useDialogs` (confirm, prompt, alert), toast manager |
 | Charts | Line, area, bar, pie, donut, polar area, radar, scatter, bubble, gauge, funnel, sparkline |
@@ -567,6 +567,40 @@ if (await dialogs.confirm({ title: 'Delete 3 invoices?', confirmLabel: 'Delete' 
 <RichTextEditor value={html} onChange={setHtml} minHeight="16rem" />
 <KanbanBoard columns={columns} cards={cards} onChange={setCards} onCardClick={open} />
 ```
+
+### Image gallery
+
+**UI kit → Image gallery** (`/ui/gallery`) shows three variations built from one component, each in its own tab:
+
+- **Grid gallery**: equal tiles in 2 to 5 columns and a choice of tile shapes, with category filters, captions, a loading skeleton and an empty state. A second demo adds selection mode (select, select all, delete) and image upload.
+- **Masonry gallery**: each picture keeps its own shape. Pictures go into the shortest column in order, and their width and height reserve the space, so nothing jumps while they load.
+- **Lightbox gallery**: a featured picture with thumbnails that opens the full lightbox. It has previous and next buttons, a counter, zoom, swipe, thumbnails, download, full screen and a details panel.
+
+Lightbox keys: ← and → move between pictures, Esc closes, + and − zoom (0 resets), I shows details, F switches to full screen and R rotates. On phones, swipe to move and double-tap to zoom.
+
+```tsx
+import { ImageGallery } from '@/plugins/gallery/ImageGallery';
+
+<ImageGallery images={photos} layout="grid" columns={4} showFilters showCaptions enableLightbox />
+<ImageGallery images={photos} layout="masonry" columns={3} spacing="lg" radius="lg" />
+<ImageGallery images={photos} selectable onUpload={addFiles} selectionActions={(ids, clear) => <DeleteButton ids={ids} onDone={clear} />} />
+```
+
+| Option | Values | Default |
+|---|---|---|
+| `layout` | `'grid'`, `'masonry'` | `'grid'` |
+| `columns` | 1 to 5 (fewer on small screens) | 4 |
+| `spacing` | `'none'`, `'sm'`, `'md'`, `'lg'` | `'md'` |
+| `radius` | `'none'`, `'sm'`, `'md'` (theme card radius), `'lg'`, `'full'` | `'md'` |
+| `aspect` (grid) | `'square'`, `'4/3'`, `'3/2'`, `'16/9'`, `'3/4'` | `'4/3'` |
+| `showCaptions` | `true`, `false`, `'overlay'`, `'below'` | `true` |
+| `showFilters`, `defaultCategory` | boolean, category name | `false`, `'All'` |
+| `enableLightbox`, `lightbox` | boolean; `{ thumbnails, loop, download, details, fullscreen }` | `true` |
+| `selectable`, `onSelectionChange`, `selectionActions` | selection mode and the buttons shown while pictures are selected | off |
+| `onUpload` | `(files: File[]) => void`; adds an Upload button | none |
+| `loading`, `skeletonCount`, `emptyState` | loading skeletons and a custom empty state | off |
+
+Each image is `{ id, src, thumb?, alt, title?, description?, category?, tags?, width, height }`. Tiles show `thumb` and the lightbox shows `src`. `width` and `height` are the picture's real size and are used to reserve space. The building blocks (`GalleryGrid`, `GalleryMasonry`, `GalleryLightbox`, `GalleryFilter`, `GalleryToolbar`, `GalleryEmptyState`) are in `src/plugins/gallery/` for custom layouts. The demo pictures in `galleryImages.ts` are original SVG illustrations drawn in code, so they work offline and include no third-party photos. Replace them with your own URLs. No extra dependency is needed.
 
 ### Maps and flags
 

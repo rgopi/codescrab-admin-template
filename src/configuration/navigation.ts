@@ -333,6 +333,7 @@ export const NAVIGATION: NavSection[] = [
       { id: 'plugins', label: 'Plugins', icon: 'plug', path: '/ui/plugins' },
       { id: 'charts', label: 'Charts', icon: 'chart-pie', path: '/ui/charts' },
       { id: 'forms', label: 'Forms', icon: 'check-square', path: '/ui/forms' },
+      { id: 'image-gallery', label: 'Image gallery', icon: 'images', path: '/ui/gallery' },
       { id: 'icons', label: 'Icons', icon: 'grid', path: '/ui/icons' },
       { id: 'page-explorer', label: 'Page explorer', icon: 'layers', path: '/ui/pages' },
       { id: 'layout-explorer', label: 'Layout explorer', icon: 'layout-columns', path: '/ui/layouts' },
