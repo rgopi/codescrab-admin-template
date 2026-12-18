@@ -1,5 +1,6 @@
 node_modules
 dist
+codescrab
 dist-ssr
 *.local
 .vite
