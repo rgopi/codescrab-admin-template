@@ -294,7 +294,7 @@ function ThemeSample({ themeId, name, mode }: { themeId: ThemeId; name: string; 
             Email
             <input
               type="email"
-              placeholder="you@yourdomain.com"
+              placeholder="gopi@yourdomain.com"
               className="mt-1 block w-full rounded-control border border-border-strong bg-surface px-2.5 py-1.5 text-sm text-fg placeholder:text-fg-subtle focus:border-primary focus:ring-2 focus:ring-ring/25 focus:outline-none"
             />
           </label>

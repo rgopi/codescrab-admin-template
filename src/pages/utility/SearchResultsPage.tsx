@@ -1,6 +1,7 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Avatar } from '@/components/data/Display';
+import { Highlight } from '@/components/data/Highlight';
 import { Badge, EmptyState } from '@/components/feedback/Feedback';
 import { Input } from '@/components/forms/Input';
 import { PageHeader } from '@/components/navigation/PageHeader';
@@ -22,13 +23,6 @@ interface Hit {
   person?: string;
 }
 const KIND_ICON: Record<Kind, string> = { Pages: 'file', Products: 'package', Orders: 'shopping-bag', Customers: 'user', Posts: 'file-text', People: 'users' };
-
-/** Wraps each match of the query in <mark>. */
-function Highlight({ text, q }: { text: string; q: string }): ReactNode {
-  if (!q) return text;
-  const parts = text.split(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'ig'));
-  return parts.map((p, i) => (p.toLowerCase() === q.toLowerCase() ? <mark key={i} className="rounded-sm bg-warning/30 text-fg">{p}</mark> : p));
-}
 
 export default function SearchResultsPage() {
   const [params, setParams] = useSearchParams();
@@ -59,7 +53,7 @@ export default function SearchResultsPage() {
 
   return (
     <>
-      <PageHeader title="Search results" description={q ? `${hits.length} results for “${q}”` : 'Search pages, products, orders, customers, posts and people.'} breadcrumbs={[{ label: 'Pages' }, { label: 'Search results' }]} />
+      <PageHeader title="App search" description={q ? `${hits.length} results for “${q}”` : 'Search pages, products, orders, customers, posts and people.'} breadcrumbs={[{ label: 'Pages' }, { label: 'Search' }, { label: 'App search' }]} />
       <form
         role="search"
         className="mb-6 max-w-xl"
@@ -107,10 +101,10 @@ export default function SearchResultsPage() {
                     )}
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-medium text-fg">
-                        <Highlight text={h.title} q={q} />
+                        <Highlight text={h.title} words={[q]} />
                       </span>
                       <span className="block truncate text-sm text-fg-muted">
-                        <Highlight text={h.sub} q={q} />
+                        <Highlight text={h.sub} words={[q]} />
                       </span>
                     </span>
                     <Badge size="sm" tone="secondary" variant="outline" className="shrink-0">{h.kind}</Badge>

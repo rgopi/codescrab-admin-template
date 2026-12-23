@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Breadcrumbs } from '@/components/navigation/PageHeader';
 import { Accordion } from '@/components/navigation/Accordion';
-import { Pagination } from '@/components/navigation/Pagination';
+import { pageCount, Pagination, PaginationBar } from '@/components/navigation/Pagination';
+import recordsJson from '@/services/mockApi/data/records.json';
 import { Stepper } from '@/components/navigation/Stepper';
 import { Tabs, type TabItem } from '@/components/navigation/Tabs';
 import { Button } from '@/components/buttons/Button';
@@ -39,6 +40,43 @@ function PaginationDemo() {
       <Pagination page={page} total={20} onChange={setPage} />
       <Pagination page={page} total={20} onChange={setPage} variant="rounded" size="sm" showEdges />
       <Pagination page={p2} total={8} onChange={setP2} variant="simple" />
+    </div>
+  );
+}
+
+const PEOPLE = (recordsJson as { id: number; name: string; city: string }[]).slice(0, 87);
+
+function PaginationSizes() {
+  const [page, setPage] = useState(3);
+  return (
+    <div className="w-full space-y-5">
+      {(['sm', 'md', 'lg'] as const).map((s) => <Pagination key={s} label={`Size ${s}`} page={page} total={8} onChange={setPage} size={s} variant="outline" />)}
+    </div>
+  );
+}
+
+function PaginationAlign() {
+  const [page, setPage] = useState(1);
+  return (
+    <div className="w-full space-y-5">
+      {(['start', 'center', 'end'] as const).map((a) => <Pagination key={a} label={`Aligned to ${a}`} page={page} total={5} onChange={setPage} align={a} />)}
+      <Pagination label="Compact" page={page} total={5} onChange={setPage} variant="compact" align="center" />
+    </div>
+  );
+}
+
+function PaginationData() {
+  const [page, setPage] = useState(1);
+  const [size, setSize] = useState(5);
+  const current = Math.min(page, pageCount(PEOPLE.length, size));
+  return (
+    <div className="w-full">
+      <ul className="mb-4 divide-y divide-border rounded-card border border-border">
+        {PEOPLE.slice((current - 1) * size, current * size).map((p) => (
+          <li key={p.id} className="flex justify-between px-4 py-2.5 text-sm"><span className="text-fg">{p.name}</span><span className="text-fg-muted">{p.city}</span></li>
+        ))}
+      </ul>
+      <PaginationBar label="People" records={PEOPLE.length} page={current} onChange={setPage} pageSize={size} pageSizes={[5, 10, 20]} onPageSizeChange={(n) => { setSize(n); setPage(1); }} responsive />
     </div>
   );
 }
@@ -119,8 +157,8 @@ export const navigationDocs: ComponentDoc[] = [
     name: 'Pagination',
     category: 'Navigation',
     icon: 'chevron-right',
-    description: 'Numbered pages with ellipses, first/last buttons, rounded and simple styles.',
-    importCode: "import { Pagination } from '@/components/navigation/Pagination';",
+    description: 'Numbered pages with ellipses, first and last buttons, five styles, three sizes, and a bar with a page-size picker.',
+    importCode: "import { Pagination, PaginationBar } from '@/components/navigation/Pagination';",
     keywords: ['pager', 'pages'],
     examples: [
       {
@@ -132,12 +170,32 @@ export const navigationDocs: ComponentDoc[] = [
 <Pagination page={page} total={20} onChange={setPage} variant="rounded" size="sm" showEdges />
 <Pagination page={page} total={8} onChange={setPage} variant="simple" />`,
       },
+      { title: 'Sizes', description: 'The arrows are disabled on the first and last page.', render: () => <PaginationSizes />, code: `<Pagination page={page} total={8} onChange={setPage} size="lg" variant="outline" />` },
+      { title: 'Alignment and compact', render: () => <PaginationAlign />, code: `<Pagination page={page} total={5} onChange={setPage} align="center" />
+<Pagination page={page} total={5} onChange={setPage} variant="compact" />` },
+      {
+        title: 'Working list with a page-size picker',
+        description: '87 fictional people. On narrow screens the numbers become "3 / 20".',
+        render: () => <PaginationData />,
+        code: `<PaginationBar
+  records={people.length}
+  page={page}
+  onChange={setPage}
+  pageSize={size}
+  pageSizes={[5, 10, 20]}
+  onPageSizeChange={(n) => { setSize(n); setPage(1); }}
+  responsive
+/>`,
+      },
     ],
     props: [
       { name: 'page / total / onChange', type: 'number / number / (page) => void', description: 'Current page (from 1) and page count.' },
       { name: 'siblings', type: 'number', default: '1', description: 'Pages shown on each side of the current one.' },
-      { name: 'variant', type: "'default' | 'rounded' | 'simple'", default: "'default'", description: 'Style.' },
-      { name: 'size', type: "'sm' | 'md'", default: "'md'", description: 'Button size.' },
+      { name: 'variant', type: "'default' | 'rounded' | 'outline' | 'simple' | 'compact'", default: "'default'", description: 'Style.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Button size.' },
+      { name: 'align', type: "'start' | 'center' | 'end'", default: "'start'", description: 'Position in the container.' },
+      { name: 'responsive', type: 'boolean', description: 'Short form below the sm breakpoint.' },
+      { name: 'label', type: 'string', default: "'Pagination'", description: 'Accessible name. Set it when a page has several.' },
       { name: 'showEdges', type: 'boolean', description: 'First and last page buttons.' },
     ],
   },

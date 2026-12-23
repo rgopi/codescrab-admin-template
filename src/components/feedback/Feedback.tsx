@@ -139,6 +139,8 @@ export interface ProgressProps {
   tone?: Tone;
   size?: 'xs' | 'sm' | 'md' | 'lg';
   label?: string;
+  /** Keep the label for screen readers only, when the text is already next to the bar. */
+  hideLabel?: boolean;
   showValue?: boolean;
   striped?: boolean;
   animated?: boolean;
@@ -150,13 +152,13 @@ export interface ProgressProps {
 const BAR_H = { xs: 'h-1', sm: 'h-1.5', md: 'h-2.5', lg: 'h-4' };
 
 /** Linear progress bar (determinate, striped, animated or indeterminate). */
-export function Progress({ value, max = 100, tone = 'primary', size = 'md', label, showValue, striped, animated, indeterminate, className }: ProgressProps) {
+export function Progress({ value, max = 100, tone = 'primary', size = 'md', label, hideLabel, showValue, striped, animated, indeterminate, className }: ProgressProps) {
   const pct = Math.max(0, Math.min(100, (value / max) * 100));
   return (
     <div className={className}>
-      {(label || showValue) && (
+      {((label && !hideLabel) || showValue) && (
         <div className="mb-1.5 flex justify-between text-sm">
-          {label && <span className="font-medium text-fg">{label}</span>}
+          {label && !hideLabel && <span className="font-medium text-fg">{label}</span>}
           {showValue && !indeterminate && <span className="text-fg-muted">{Math.round(pct)}%</span>}
         </div>
       )}

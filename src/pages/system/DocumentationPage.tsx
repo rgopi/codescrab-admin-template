@@ -114,6 +114,38 @@ export const myIcons = defineIcons('general', [
   onChange={(id, customer) => setCustomer(customer)}
 />`,
   },
+  {
+    id: 'table-api',
+    title: 'Connect a table to an API',
+    intro: 'Search, filters, sorting and pages run on your server. The live version is under Tables, API data tables. Full contract: docs/data-table-api.md.',
+    language: 'tsx',
+    code: `// GET /api/customers?page=1&per_page=25&sort=name&direction=asc&status=active
+// → { "data": [...], "meta": { "current_page": 1, "per_page": 25, "total": 200, "last_page": 8 }, "links": {...} }
+
+const table = useServerTable<Customer>({ url: '/api/customers', pageSize: 25, filters: { status: '' } });
+
+<Input value={table.search} onChange={(e) => table.setSearch(e.target.value)} />
+<ServerTable table={table} columns={columns} rowKey={(r) => r.id} caption="Customers" />`,
+  },
+  {
+    id: 'demo-data',
+    title: 'Replace the sample data',
+    intro: 'Sample pages keep their data in small stores and JSON files. README.md section 33 lists the file and the data structure of each page.',
+    language: 'ts',
+    code: `src/pages/business/data.ts       // tasks, teams, people
+src/pages/apps/todo.ts           // to-do lists
+src/pages/apps/chatScript.ts     // chat widget answers
+src/pages/search/results.json    // web search results
+src/pages/feedback/reviews.json  // reviews
+src/services/mockApi/            // 200 table records and the mock API`,
+  },
+  {
+    id: 'map-provider',
+    title: 'Use a map provider',
+    intro: 'The built-in maps need no key. To embed a street map, set this variable in .env.local. Everything that starts with VITE_ is public, so never put a secret in it.',
+    language: 'bash',
+    code: `VITE_MAP_EMBED_URL="https://maps.yourdomain.com/embed?lat={lat}&lon={lon}"`,
+  },
 ];
 
 /** Documentation hub: explorers, guides with code and pointers into the README. */
@@ -132,7 +164,7 @@ export default function DocumentationPage() {
       <PageHeader
         title="Documentation"
         description="Where to find everything, and short guides for the tasks you will do most. The full reference is README.md in the project root."
-        breadcrumbs={[{ label: 'Customize' }, { label: 'Documentation' }]}
+        breadcrumbs={[{ label: 'Documentation' }]}
       />
 
       <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -184,9 +216,9 @@ export default function DocumentationPage() {
       </section>
 
       <Card title="Reference in README.md" className="mt-8">
-        <p className="text-sm text-fg-muted">README.md has 33 sections. The ones people open most:</p>
+        <p className="text-sm text-fg-muted">README.md has 34 sections. The ones people open most:</p>
         <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-sm text-fg sm:grid-cols-2 lg:grid-cols-3">
-          {['5. Installation', '8. Production build', '9. Folder structure', '11. Theme customization', '13. Layout configuration', '15. Icons', '17. Forms', '20. Tables', '21. Charts', '23. Writing your own plugin', '28. Accessibility', '29. RTL', '30. Troubleshooting', '33. License'].map((s) => (
+          {['5. Installation', '8. Production build', '9. Folder structure', '11. Theme customization', '13. Layout configuration', '15. Icons', '17. Forms', '20. Tables', '21. Charts', '23. Writing your own plugin', '28. Accessibility', '29. RTL', '30. Troubleshooting', '33. Sample pages and their data', '34. License'].map((s) => (
             <li key={s} className="flex items-center gap-2"><Icon name="file-text" size={14} className="text-fg-subtle" />{s}</li>
           ))}
         </ul>

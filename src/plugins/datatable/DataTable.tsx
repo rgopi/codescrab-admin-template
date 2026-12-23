@@ -3,11 +3,12 @@ import { Button } from '@/components/buttons/Button';
 import { Checkbox } from '@/components/forms/Choice';
 import { Input, Select } from '@/components/forms/Input';
 import { Pagination } from '@/components/navigation/Pagination';
-import { Dropdown } from '@/components/overlays/Menu';
 import { Popover } from '@/components/overlays/Tooltip';
 import { Icon } from '@/icons/Icon';
 import { cn } from '@/utilities/cn';
-import { downloadFile, printRows, toCsv, toJson, type ExportColumn } from './exporters';
+import { ExportMenu } from './ExportMenu';
+import type { ExportColumn } from './exporters';
+import { FilterChips, rangeText, type FilterChip } from './FilterChips';
 
 export type FilterKind = 'text' | 'select' | 'range';
 
@@ -28,7 +29,7 @@ export interface DataColumn<T> {
   hideable?: boolean;
   /** Hidden at first. */
   defaultHidden?: boolean;
-  /** Include in CSV/JSON/print. Default true. */
+  /** Include in exports and print. Default true. */
   exportable?: boolean;
   className?: string;
   /** Text-wrapping width, e.g. "16rem". */
@@ -78,7 +79,8 @@ function compare(a: unknown, b: unknown) {
 /**
  * Data table plugin: global search, per-column filters, multi-column sort
  * (Shift+click), pagination with page size, column visibility, row
- * selection with bulk actions, CSV/JSON export and print.
+ * selection with bulk actions, chips for the active filters, and CSV, JSON,
+ * Excel or print output of the selected rows or of every filtered row.
  */
 export function DataTable<T>({
   data,
@@ -124,8 +126,8 @@ export function DataTable<T>({
         const v = valueOf(c, row);
         if (typeof f === 'string') return f === '' || (c.filter === 'select' ? text(v) === f : text(v).toLowerCase().includes(f.toLowerCase()));
         const n = v instanceof Date ? v.getTime() : Number(v);
-        const min = f.min ? (v instanceof Date ? new Date(f.min).getTime() : Number(f.min)) : -Infinity;
-        const max = f.max ? (v instanceof Date ? new Date(f.max).getTime() + 86399999 : Number(f.max)) : Infinity;
+        const min = f.min ? (v instanceof Date ? new Date(`${f.min}T00:00:00`).getTime() : Number(f.min)) : -Infinity;
+        const max = f.max ? (v instanceof Date ? new Date(`${f.max}T23:59:59.999`).getTime() : Number(f.max)) : Infinity;
         return n >= min && n <= max;
       });
     });
@@ -163,8 +165,19 @@ export function DataTable<T>({
     });
 
   const exportCols: ExportColumn<T>[] = visibleCols.filter((c) => c.exportable !== false).map((c) => ({ header: c.header, value: (r: T) => valueOf(c, r) }));
-  const exportRows = selectedRows.length ? sorted.filter((r) => selected.has(rowKey(r))) : sorted;
-  const scope = selectedRows.length ? `${selectedRows.length} selected` : `${sorted.length} rows`;
+  const clearFilters = () => {
+    setFilters({});
+    setQuery('');
+  };
+  const chips: FilterChip[] = [
+    ...(query.trim() ? [{ key: '', label: 'Search', value: query.trim(), onRemove: () => setQuery('') }] : []),
+    ...columns.flatMap((c) => {
+      const f = filters[c.key];
+      const isDate = typeof f === 'object' && data.some((r) => valueOf(c, r) instanceof Date);
+      const value = !f ? '' : typeof f === 'string' ? f : rangeText(f.min, f.max, isDate ? (v) => text(new Date(`${v}T00:00:00`)) : undefined);
+      return value ? [{ key: c.key, label: c.header, value, onRemove: () => setFilters(({ [c.key]: _removed, ...rest }) => rest) }] : [];
+    }),
+  ];
   const clearSelection = () => setSelected(new Set());
 
   return (
@@ -187,18 +200,6 @@ export function DataTable<T>({
             {hasFilters && (
               <Button size="sm" variant={showFilters || activeFilters ? 'soft' : 'outline'} icon="filter" aria-expanded={showFilters} onClick={() => setShowFilters((s) => !s)}>
                 Filters{activeFilters ? ` (${activeFilters})` : ''}
-              </Button>
-            )}
-            {(activeFilters > 0 || query) && (
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => {
-                  setFilters({});
-                  setQuery('');
-                }}
-              >
-                Reset
               </Button>
             )}
           </div>
@@ -234,20 +235,7 @@ export function DataTable<T>({
             </Button>
           </Popover>
           <Button size="sm" variant="outline" iconOnly icon={dense ? 'layout-rows' : 'list'} aria-label={dense ? 'Comfortable rows' : 'Compact rows'} aria-pressed={dense} onClick={() => setDense((d) => !d)} />
-          <Dropdown
-            placement="bottom-end"
-            items={[
-              { id: 'csv', label: `Export CSV (${scope})`, icon: 'file-csv', onSelect: () => downloadFile(`${exportFileName}.csv`, toCsv(exportRows, exportCols), 'text/csv;charset=utf-8') },
-              { id: 'json', label: `Export JSON (${scope})`, icon: 'file-json', onSelect: () => downloadFile(`${exportFileName}.json`, toJson(exportRows, exportCols), 'application/json') },
-              { type: 'divider', id: 'd' },
-              { id: 'print', label: `Print (${scope})`, icon: 'printer', onSelect: () => printRows(title, exportRows, exportCols) },
-            ]}
-            trigger={(p) => (
-              <Button size="sm" variant="outline" icon="download" aria-label="Export" {...p}>
-                <span className="max-sm:hidden">Export</span>
-              </Button>
-            )}
-          />
+          <ExportMenu fileName={exportFileName} title={title} columns={exportCols} total={sorted.length} getRows={() => sorted} filtered={chips.length > 0} selected={selectable ? selectedRows : undefined} />
         </div>
       </div>
 
@@ -261,6 +249,8 @@ export function DataTable<T>({
             ))}
         </div>
       )}
+
+      <FilterChips chips={chips} onClearAll={clearFilters} className="border-b border-border px-3 py-2.5" />
 
       {/* Table */}
       <div className={cn('overflow-x-auto', stickyHeader && 'max-h-[32rem]')}>
@@ -406,6 +396,7 @@ function ColumnFilter<T>({ column, data, value, onChange }: { column: DataColumn
   if (column.filter === 'range') {
     const v = (value as { min?: string; max?: string }) ?? {};
     const isDate = data.some((r) => valueOf(column, r) instanceof Date);
+    const wrong = !!v.min && !!v.max && (isDate ? v.min > v.max : Number(v.min) > Number(v.max));
     return (
       <fieldset>
         <legend className="mb-1 text-xs font-medium text-fg-muted">{column.header}</legend>
@@ -414,6 +405,7 @@ function ColumnFilter<T>({ column, data, value, onChange }: { column: DataColumn
           <span className="text-fg-subtle">–</span>
           <Input size="sm" type={isDate ? 'date' : 'number'} aria-label={`${column.header} to`} placeholder="Max" value={v.max ?? ''} onChange={(e) => onChange({ ...v, max: e.target.value })} />
         </div>
+        {wrong && <p role="alert" className="mt-1 text-xs text-danger-soft-fg">The first value must not be higher than the second.</p>}
       </fieldset>
     );
   }

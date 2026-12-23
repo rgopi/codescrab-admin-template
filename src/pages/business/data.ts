@@ -11,6 +11,8 @@ const pick = <T,>(a: readonly T[]) => a[Math.floor(rnd() * a.length)]!;
 const int = (a: number, b: number) => Math.floor(a + rnd() * (b - a + 1));
 const TODAY = new Date(2026, 11, 16);
 export const day = (offset: number) => new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() + offset);
+/** Days between the demo's "today" and a yyyy-mm-dd date; the inverse of isoDate(day(n)). */
+export const dayOffset = (iso: string) => Math.round((+new Date(`${iso}T00:00:00`) - +TODAY) / 86_400_000);
 /** yyyy-mm-dd in local time (toISOString would shift the day in IST). */
 export const isoDate = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -162,9 +164,13 @@ export interface Task {
   dueIn: number;
   estimate: number;
   labels: string[];
+  description?: string;
+  /** Last change in ms; saveTask() sets it. */
+  updatedAt?: number;
 }
 const VERBS = ['Draft', 'Review', 'Finalise', 'Set up', 'Test', 'Design', 'Plan', 'Order', 'Ship', 'Document'];
 const THINGS = ['vendor shortlist', 'packaging mock-ups', 'budget sheet', 'launch checklist', 'API integration', 'homepage banner', 'pricing table', 'QA test plan', 'client presentation', 'courier contract', 'photo shoot', 'invoice template'];
+const NOTES = ['Share the first version with the team before the weekly review.', 'Check the numbers with Finance and note every change.', 'Use the approved template and keep the old copy for reference.', 'Confirm dates with the vendor, then update the project plan.', 'Collect feedback from two people outside the team.'];
 const initialTasks: Task[] = Array.from({ length: 42 }, (_, i) => {
   const p = initialProjects[i % initialProjects.length]!;
   const status: TaskStatus = p.status === 'Completed' ? 'done' : pick(['todo', 'todo', 'doing', 'doing', 'review', 'done'] as const);
@@ -178,6 +184,9 @@ const initialTasks: Task[] = Array.from({ length: 42 }, (_, i) => {
     dueIn: status === 'done' ? -int(1, 30) : int(-4, 30),
     estimate: int(1, 16),
     labels: [pick(['Design', 'Dev', 'Ops', 'Finance', 'Content'])],
+    description: `${NOTES[i % NOTES.length]} Part of ${p.name}.`,
+    // Spread over the past days, in an order unrelated to the list.
+    updatedAt: +TODAY - ((i * 17) % 42) * 5 * 3600_000,
   };
 });
 
@@ -268,7 +277,7 @@ const upsert = <T extends { id: string }>(list: T[], item: T) => (list.some((x) 
 export const biz = {
   saveProject: (p: Project) => set({ projects: upsert(state.projects, p) }),
   removeProject: (id: string) => set({ projects: state.projects.filter((p) => p.id !== id), tasks: state.tasks.filter((t) => t.projectId !== id) }),
-  saveTask: (t: Task) => set({ tasks: upsert(state.tasks, t) }),
+  saveTask: (t: Task) => set({ tasks: upsert(state.tasks, { ...t, updatedAt: Date.now() }) }),
   setTasks: (tasks: Task[]) => set({ tasks }),
   removeTasks: (ids: string[]) => set({ tasks: state.tasks.filter((t) => !ids.includes(t.id)) }),
   saveDoc: (d: BillingDoc) => set({ docs: upsert(state.docs, d) }),

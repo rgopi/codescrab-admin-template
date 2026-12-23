@@ -5,7 +5,7 @@ import { Card } from '@/components/cards/Card';
 import { Checkbox, ChoiceGroup, Radio, Range, Switch } from '@/components/forms/Choice';
 import { Field } from '@/components/forms/Field';
 import { FormWizard } from '@/components/forms/FormWizard';
-import { FloatingInput, Input, InputGroup, PasswordInput, Select, Textarea } from '@/components/forms/Input';
+import { FloatingInput, FloatingPasswordInput, FloatingSelect, FloatingTextarea, Input, InputGroup, PasswordInput, Select, Textarea } from '@/components/forms/Input';
 import { PasswordStrength } from '@/components/forms/PasswordStrength';
 import { Dropzone, FileInput } from '@/components/forms/Upload';
 import { rules, useForm } from '@/components/forms/validation';
@@ -29,6 +29,40 @@ const contactSchema = {
   message: [rules.required('Write a message.'), rules.minLength(20)],
   terms: [rules.required('Accept the terms to continue.')],
 };
+
+const floatingSchema = {
+  name: [rules.required('Enter your name.')],
+  email: [rules.required('Enter your email address.'), rules.email()],
+  password: [rules.required('Choose a password.'), rules.minLength(8)],
+  guests: [rules.required('Enter a number.'), rules.min(1), rules.max(20)],
+  date: [rules.required('Choose a date.')],
+  room: [rules.required('Choose a room.')],
+};
+
+function FloatingLabels() {
+  const toast = useToast();
+  const form = useForm({ name: '', email: '', password: '', guests: '', date: '', room: '', notes: '' }, floatingSchema);
+  const submit = form.handleSubmit(() => {
+    toast.success('The form is valid', 'Demo only, nothing was sent.');
+    form.reset();
+  });
+  return (
+    <form noValidate onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
+      <Field required error={form.error('name')}><FloatingInput label="Full name" autoComplete="name" {...form.bind('name')} /></Field>
+      <Field required error={form.error('email')} hint="For the confirmation."><FloatingInput label="Email" type="email" autoComplete="email" placeholder="gopi@yourdomain.com" {...form.bind('email')} /></Field>
+      <Field required error={form.error('password')} hint="At least 8 characters."><FloatingPasswordInput label="Password" autoComplete="new-password" {...form.bind('password')} /></Field>
+      <Field required error={form.error('guests')}><FloatingInput label="Guests" type="number" min={1} max={20} {...form.bind('guests')} /></Field>
+      <Field required error={form.error('date')}><FloatingInput label="Date" type="date" {...form.bind('date')} /></Field>
+      <Field required error={form.error('room')}><FloatingSelect label="Room" options={['Garden', 'Terrace', 'Hall'].map((r) => ({ value: r, label: r }))} {...form.bind('room')} /></Field>
+      <Field className="sm:col-span-2" hint="Optional."><FloatingTextarea label="Notes" rows={3} {...form.bind('notes')} /></Field>
+      <FloatingInput label="Booking number" defaultValue="BK-1048" disabled />
+      <div className="flex items-center gap-2">
+        <Button type="submit">Check the form</Button>
+        <Button variant="ghost" tone="secondary" onClick={() => form.reset()}>Clear</Button>
+      </div>
+    </form>
+  );
+}
 
 function ValidatedForm() {
   const toast = useToast();
@@ -252,6 +286,7 @@ export default function FormsPage() {
           </Card>
         </div>
         <Card title="Inputs, choices, switches and sliders"><Controls /></Card>
+        <Card title="Floating labels" subtitle="The label starts inside the field and moves up on focus or when there is a value."><FloatingLabels /></Card>
         <Card title="Pickers and smart inputs" subtitle="Date, time, colour, multi-select, autocomplete and tags from the inputs and date picker plugins."><AdvancedInputs /></Card>
         <Card title="File upload"><Uploads /></Card>
         <Card title="Form wizard" subtitle="Each step validates before you can move on."><Wizard /></Card>

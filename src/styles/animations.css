@@ -8,6 +8,10 @@
   --animate-slide-up: cs-slide-up 220ms ease-out;
   --animate-stripes: cs-stripes 1s linear infinite;
   --animate-indeterminate: cs-indeterminate 1.4s ease-in-out infinite;
+  --animate-bar: cs-bar 1s ease-in-out infinite;
+  --animate-ripple: cs-ripple 1.6s ease-out infinite;
+  --animate-tile: cs-tile 1.3s ease-in-out infinite;
+  --animate-flip: cs-flip 1.6s ease-in-out infinite;
 
   @keyframes cs-fade-in {
     from { opacity: 0; }
@@ -28,6 +32,23 @@
   @keyframes cs-indeterminate {
     0% { left: -35%; }
     100% { left: 100%; }
+  }
+  @keyframes cs-bar {
+    0%, 100% { transform: scaleY(0.35); }
+    50% { transform: scaleY(1); }
+  }
+  @keyframes cs-ripple {
+    from { transform: scale(0.2); opacity: 0.8; }
+    to { transform: scale(1); opacity: 0; }
+  }
+  @keyframes cs-tile {
+    0%, 70%, 100% { transform: scale(1); opacity: 1; }
+    35% { transform: scale(0.3); opacity: 0.4; }
+  }
+  @keyframes cs-flip {
+    0% { transform: perspective(8rem) rotateX(0) rotateY(0); }
+    50% { transform: perspective(8rem) rotateX(180deg) rotateY(0); }
+    100% { transform: perspective(8rem) rotateX(180deg) rotateY(180deg); }
   }
 }
 

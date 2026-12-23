@@ -60,7 +60,7 @@ export default function LoginPage() {
 
       <form noValidate onSubmit={submit} className="grid gap-4">
         <Field label="Email" required error={form.error('email')}>
-          <Input {...form.bind('email')} type="email" icon="mail" autoComplete="username" placeholder="you@yourdomain.com" autoFocus />
+          <Input {...form.bind('email')} type="email" icon="mail" autoComplete="username" placeholder="gopi@yourdomain.com" autoFocus />
         </Field>
         <Field label="Password" required error={form.error('password')}>
           <PasswordInput {...form.bind('password')} icon="lock" autoComplete="current-password" disabled={attempts >= 3} />

@@ -131,6 +131,27 @@ All plugins are original React + Tailwind code in `src/plugins/`, with no third-
 - [x] Browser-checked all 15: no console errors or unknown icons, no sideways scrolling at 375 px, dark mode, charts and maps render; `npm run build` passes
 - [x] `tools/check-icons.py` lists unknown icon names in source files. It found and fixed broken `x` and `message` icon names in the tag input, image viewer and plugin docs
 
+## Chat menu, table exports and email identity (2026-12-24)
+
+- [x] Chat: options menu in the open conversation and on each row of the list: search with highlights and previous/next, export (JSON, TXT, CSV), mute, mark as read or unread, clear with confirmation, close
+- [x] Tables: `ExportMenu` (CSV, JSON, Excel, print) for selected rows or all filtered results; `toXlsx` writes real workbooks without a library
+- [x] `FilterChips` with **Clear all filters** in `DataTable` and on the API data tables page; date ranges use local days
+- [x] `ServerTable` row selection that survives paging; `useServerTable` has `fetchAll`, and a filter change and its return to page 1 are one request
+- [x] Mock API: `name`, `amount_min`, `amount_max`
+- [x] The signed-in demo person uses `gopi@yourdomain.com` everywhere, also in the placeholders for "your email"
+- [x] Tests in `tests/export-and-chat.test.ts`; no new dependencies
+
+## Template expansion (2026-12-24)
+
+- [x] New pages: widgets, to-do list, chat widget, search home and web results, ratings and reviews, profile layouts (6 designs), spinners and loaders, maps, API data tables, utilities (9 topics), four landing pages
+- [x] Improved pages: task manager (board, list and compact views, filters, details), chat (search, images, emoji, day separators), pricing (compact list, phone comparison, scrolling table), teams, forms (floating labels), app search
+- [x] New components: `Ribbon`, `RatingChoice`, `RatingSummary`, `ReviewCard`, `Highlight`, `SiteNavbar`, `Collapse`, `LoadingOverlay`, `PaginationBar`, `FloatingPasswordInput`, `FloatingTextarea`, `FloatingSelect`
+- [x] New plugins: `Carousel`, `MediaPlayer`, `Tour`, `ChatWidget`, `ServerTable` with `useServerTable`, `MapEmbed`; map markers with popups and routes
+- [x] Mock API `/api/records` with 200 records (`tools/make-records.py`); contract in `docs/data-table-api.md`
+- [x] Sidebar regrouped by purpose; duplicate links removed, every old route kept
+- [x] No new dependencies
+- [x] Tests in `tests/expansion.test.ts`: records, API paging, sorting, filters and errors, task filters, to-do moves, search, menu documentation links
+
 ## Image gallery module (2026-12-17)
 
 - [x] `src/plugins/gallery/`: `ImageGallery` plus `GalleryGrid`, `GalleryMasonry` (shortest-column placement, no layout shift), `GalleryLightbox`, `GalleryFilter`, `GalleryToolbar`, `GalleryEmptyState`, `GalleryTile`; 18 original SVG demo pictures in 6 categories with thumbnails

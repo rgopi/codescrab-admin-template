@@ -1,5 +1,6 @@
 /**
  * A fetch() stand-in that routes /api/:resource to the mock search backend
+ * (and /api/records to the paginated list behind the data table demo)
  * with a realistic network delay. Abort signals are honoured, so request
  * cancellation behaves as with a real server. Every request is logged for
  * the demos (sent, finished, cancelled).
@@ -43,7 +44,7 @@ export function clearMockRequestLog() {
 export const mockLatency = { min: 350, max: 750 };
 
 export const mockFetch: typeof fetch = (input, init = {}) => {
-  const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url, window.location.origin);
+  const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url, globalThis.location?.origin ?? 'http://localhost');
   const method = (init.method ?? 'GET').toUpperCase();
   const signal = init.signal ?? undefined;
   const id = ++seq;
@@ -80,9 +81,15 @@ export const mockFetch: typeof fetch = (input, init = {}) => {
           }
         }
         // The datasets load on the first request, so pages that never search do not download them.
-        const { handleSearch } = await import('./searchHandler');
-        if (signal?.aborted) return;
-        result ??= handleSearch(m[1]!, input, headers);
+        if (m[1] === 'records') {
+          const { handleRecords } = await import('./recordsHandler');
+          if (signal?.aborted) return;
+          result ??= handleRecords(input);
+        } else {
+          const { handleSearch } = await import('./searchHandler');
+          if (signal?.aborted) return;
+          result ??= handleSearch(m[1]!, input, headers);
+        }
       }
       update(id, { status: 'done', httpStatus: result.status, ms: Math.round(performance.now() - started) });
       resolve(new Response(JSON.stringify(result.body), { status: result.status, headers: { 'Content-Type': 'application/json' } }));

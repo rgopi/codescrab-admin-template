@@ -26,7 +26,7 @@ export function MailLayout({ title, description, folder, children, actions }: { 
   const count = (f: Folder) => mails.filter((m) => inFolder(m, f)).length;
   return (
     <>
-      <PageHeader title={title} description={description} breadcrumbs={[{ label: 'Apps' }, { label: 'Email', to: '/apps/email' }, ...(title === 'Inbox' ? [] : [{ label: title }])]} actions={actions} />
+      <PageHeader title={title} description={description} breadcrumbs={[{ label: 'Applications' }, { label: 'Email', to: '/apps/email' }, ...(title === 'Inbox' ? [] : [{ label: title }])]} actions={actions} />
       <div className="grid gap-6 lg:grid-cols-[14rem_minmax(0,1fr)]">
         <aside className="space-y-4">
           <Link to="/apps/email/compose" className={buttonClass({ block: true })}>

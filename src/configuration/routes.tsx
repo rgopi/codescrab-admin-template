@@ -3,6 +3,7 @@
  * Pages are grouped under their layout shell and lazy-loaded.
  */
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-dom';
+import { Spinner } from '@/components/feedback/Spinner';
 import AppLayout from '@/layouts/AppLayout';
 import AuthLayout from '@/layouts/AuthLayout';
 import NotFoundPage from '@/pages/system/NotFoundPage';
@@ -20,6 +21,12 @@ const routesFor = (layout: PageLayout): RouteObject[] =>
 export const router = createBrowserRouter([
   {
     errorElement: <RouteError />,
+    // Shown while the first page loads.
+    hydrateFallbackElement: (
+      <div className="grid min-h-screen place-items-center text-primary">
+        <Spinner size="lg" />
+      </div>
+    ),
     children: [
       { path: '/', element: <Navigate to={HOME_PATH} replace /> },
       { element: <AppLayout />, children: routesFor('app') },

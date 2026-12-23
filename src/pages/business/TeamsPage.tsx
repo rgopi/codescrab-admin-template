@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Button } from '@/components/buttons/Button';
+import { Link } from 'react-router-dom';
+import { Button, buttonClass } from '@/components/buttons/Button';
 import { Card } from '@/components/cards/Card';
 import { Avatar } from '@/components/data/Display';
 import { Badge } from '@/components/feedback/Feedback';
@@ -43,8 +44,13 @@ export default function TeamsPage() {
       <PageHeader
         title="Teams"
         description="Cross-functional groups and who is in them."
-        breadcrumbs={[{ label: 'Business' }, { label: 'Teams' }]}
-        actions={<Button icon="plus" onClick={() => { setErr(''); setEdit(blank); }}>New team</Button>}
+        breadcrumbs={[{ label: 'Applications' }, { label: 'Team and profiles' }, { label: 'Teams' }]}
+        actions={
+          <>
+            <Link to="/users/profiles" className={buttonClass({ variant: 'outline', tone: 'secondary' })}>Profile layouts</Link>
+            <Button icon="plus" onClick={() => { setErr(''); setEdit(blank); }}>New team</Button>
+          </>
+        }
       />
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {teams.map((t) => (
@@ -79,7 +85,7 @@ export default function TeamsPage() {
               {t.members.map(byId).map((m) => (
                 <li key={m.id} className="flex items-center gap-2 text-sm">
                   <Avatar name={m.name} size="xs" />
-                  <span className="min-w-0 flex-1 truncate text-fg">{m.name}</span>
+                  <Link to={`/users/profiles?style=social&person=${m.id}`} className="min-w-0 flex-1 truncate text-fg hover:text-link hover:underline">{m.name}</Link>
                   <span className="truncate text-xs text-fg-muted">{m.title}</span>
                 </li>
               ))}

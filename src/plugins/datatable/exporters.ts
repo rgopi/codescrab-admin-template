@@ -11,7 +11,7 @@ const cellText = (v: unknown) => (v instanceof Date ? v.toISOString() : v === nu
 export function toCsv<T>(rows: T[], columns: ExportColumn<T>[]): string {
   const esc = (raw: unknown) => {
     let s = cellText(raw);
-    if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+    if (typeof raw !== 'number' && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
     return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   return [columns.map((c) => esc(c.header)).join(','), ...rows.map((r) => columns.map((c) => esc(c.value(r))).join(','))].join('\r\n');
@@ -25,9 +25,9 @@ export function toJson<T>(rows: T[], columns: ExportColumn<T>[]): string {
   );
 }
 
-export function downloadFile(name: string, content: string, type: string) {
+export function downloadFile(name: string, content: string | Uint8Array<ArrayBuffer>, type: string) {
   // The BOM lets Excel open UTF-8 CSV (₹, Indian names) correctly.
-  const blob = new Blob([type.startsWith('text/csv') ? '﻿' + content : content], { type });
+  const blob = new Blob([typeof content === 'string' && type.startsWith('text/csv') ? '﻿' + content : content], { type });
   const url = URL.createObjectURL(blob);
   const a = Object.assign(document.createElement('a'), { href: url, download: name });
   document.body.appendChild(a);

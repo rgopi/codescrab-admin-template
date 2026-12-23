@@ -112,7 +112,7 @@ export default function TicketsPage() {
 
   return (
     <>
-      <PageHeader title="Support tickets" description="Customer questions, with priorities and reply-time targets." breadcrumbs={[{ label: 'Apps' }, { label: 'Support tickets' }]} actions={<Button icon="plus" onClick={() => { setErrors({}); setCreating(true); }}>New ticket</Button>} />
+      <PageHeader title="Support tickets" description="Customer questions, with priorities and reply-time targets." breadcrumbs={[{ label: 'Applications' }, { label: 'Support tickets' }]} actions={<Button icon="plus" onClick={() => { setErrors({}); setCreating(true); }}>New ticket</Button>} />
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatCard label="Open" value={String(tickets.filter((t) => t.status === 'Open').length)} icon="inbox" tone="primary" />
         <StatCard label="Waiting on customer" value={String(tickets.filter((t) => t.status === 'Pending').length)} icon="clock" tone="warning" />

@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react';
 import { Button } from '@/components/buttons/Button';
 import { SegmentedControl } from '@/components/buttons/ButtonGroup';
 import { Alert, Badge, EmptyState, Indicator, Progress, ProgressRing, Skeleton } from '@/components/feedback/Feedback';
-import { Spinner } from '@/components/feedback/Spinner';
+import { LoadingOverlay, Spinner, SPINNER_VARIANTS } from '@/components/feedback/Spinner';
 import { useToast, type ToastPosition } from '@/components/feedback/Toast';
 import { Icon } from '@/icons/Icon';
 import { TONES } from '@/utilities/tones';
+import { useDemoLoading } from '@/hooks/useDemoLoading';
 import { jsxProps, type ComponentDoc } from '../types';
 
 function ToastDemo() {
@@ -103,6 +104,21 @@ function SkeletonDemo() {
 
 const alertDefaults = { tone: 'info', variant: 'soft', title: 'Heads up', dismissible: false };
 const badgeDefaults = { tone: 'primary', variant: 'soft', size: 'md', shape: 'pill', dot: false, label: 'Badge' };
+
+function OverlayDemo() {
+  const [loading, reload] = useDemoLoading(1500);
+  return (
+    <div className="w-full max-w-md space-y-3">
+      <LoadingOverlay show={loading} label="Loading the report">
+        <div className="rounded-card border border-border bg-surface p-5">
+          <p className="font-medium text-fg">Weekly report</p>
+          <p className="mt-1 text-sm text-fg-muted">1,842 orders, 6.1% more than last week.</p>
+        </div>
+      </LoadingOverlay>
+      <Button size="sm" variant="outline" tone="secondary" onClick={reload}>Load again</Button>
+    </div>
+  );
+}
 
 export const feedbackDocs: ComponentDoc[] = [
   {
@@ -308,6 +324,7 @@ export const feedbackDocs: ComponentDoc[] = [
       { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg'", default: "'md'", description: 'Bar height.' },
       { name: 'striped / animated / indeterminate', type: 'boolean', description: 'Bar styles.' },
       { name: 'label / showValue', type: 'string / boolean', description: 'Text above the bar.' },
+      { name: 'hideLabel', type: 'boolean', description: 'Keep the label for screen readers only.' },
     ],
   },
   {
@@ -315,8 +332,8 @@ export const feedbackDocs: ComponentDoc[] = [
     name: 'Spinner',
     category: 'Feedback',
     icon: 'refresh',
-    description: 'Loading indicators: ring or dots, five sizes, any tone.',
-    importCode: "import { Spinner } from '@/components/feedback/Spinner';",
+    description: 'Loading indicators in nine shapes, five sizes and any tone, plus an overlay for cards and pages.',
+    importCode: "import { LoadingOverlay, Spinner } from '@/components/feedback/Spinner';",
     keywords: ['loader', 'loading'],
     examples: [
       {
@@ -335,10 +352,31 @@ export const feedbackDocs: ComponentDoc[] = [
 <Spinner size="xl" />
 <Spinner variant="dots" tone="success" size="lg" />`,
       },
+      {
+        title: 'Shapes',
+        render: () => (
+          <div className="flex flex-wrap items-end gap-8">
+            {SPINNER_VARIANTS.map((v) => (
+              <span key={v} className="flex flex-col items-center gap-3 text-xs text-fg-muted"><span className="grid h-10 place-items-center"><Spinner variant={v} size="lg" tone="primary" label="" /></span>{v}</span>
+            ))}
+          </div>
+        ),
+        code: `<Spinner variant="dual" />
+<Spinner variant="bars" />
+<Spinner variant="grid" />`,
+      },
+      {
+        title: 'Loading a card',
+        description: 'The content stays in place and cannot be used until loading ends.',
+        render: () => <OverlayDemo />,
+        code: `<LoadingOverlay show={loading} label="Loading the report">
+  <Card title="Report">…</Card>
+</LoadingOverlay>`,
+      },
     ],
     props: [
       { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'", default: "'md'", description: 'Size.' },
-      { name: 'variant', type: "'ring' | 'dots'", default: "'ring'", description: 'Style.' },
+      { name: 'variant', type: "'ring' | 'dual' | 'dashed' | 'dots' | 'bounce' | 'pulse' | 'bars' | 'grid' | 'square'", default: "'ring'", description: 'Style.' },
       { name: 'tone', type: 'Tone', description: 'Color; defaults to the current text color.' },
       { name: 'label', type: 'string', default: "'Loading'", description: 'Screen reader text.' },
     ],

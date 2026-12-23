@@ -53,7 +53,7 @@ export default function FileManagerPage() {
 
   return (
     <>
-      <PageHeader title="File manager" description="Upload, organise and share your files." breadcrumbs={[{ label: 'Apps' }, { label: 'File manager' }]} />
+      <PageHeader title="File manager" description="Upload, organise and share your files." breadcrumbs={[{ label: 'Applications' }, { label: 'File manager' }]} />
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_18rem]">
         <FileManager files={files} onChange={setFiles} rootLabel="My files" height={600} className="w-full min-w-0" onOpen={(x) => toast.info(`Opening ${x.name}`, 'Connect your storage to preview files.')} />
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-1 xl:content-start">

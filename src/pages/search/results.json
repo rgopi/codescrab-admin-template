@@ -1,0 +1,382 @@
+[
+  {
+    "id": 1,
+    "type": "web",
+    "title": "Dashboard design basics",
+    "url": "yourdomain.com/guides/dashboard-design-basics",
+    "category": "Guide",
+    "description": "Pick a few numbers that matter, group them by question and leave space between cards. A short guide to readable dashboards."
+  },
+  {
+    "id": 2,
+    "type": "news",
+    "title": "Template release adds chat and task pages",
+    "url": "news.yourdomain.com/release-chat-tasks",
+    "category": "Product",
+    "description": "The latest sample release adds a task manager, a to-do list and two chat layouts to the dashboard.",
+    "date": "2026-12-14"
+  },
+  {
+    "id": 3,
+    "type": "image",
+    "title": "Hills at sunrise",
+    "url": "images.yourdomain.com/hills-dawn",
+    "category": "Nature",
+    "description": "Illustration of rolling hills in a trekking and travel set.",
+    "image": "hills-dawn"
+  },
+  {
+    "id": 4,
+    "type": "video",
+    "title": "Build a dashboard in ten minutes",
+    "url": "video.yourdomain.com/build-a-dashboard",
+    "category": "Tutorial",
+    "description": "A screen recording that starts with an empty page and ends with a working dashboard.",
+    "duration": "10:24",
+    "image": "city-day"
+  },
+  {
+    "id": 5,
+    "type": "web",
+    "title": "How to choose a chart type",
+    "url": "yourdomain.com/guides/choose-a-chart",
+    "category": "Guide",
+    "description": "Lines for change over time, bars for comparison, and tables when exact values matter. Includes a simple dashboard example."
+  },
+  {
+    "id": 6,
+    "type": "news",
+    "title": "Survey: teams prefer fewer dashboard widgets",
+    "url": "news.yourdomain.com/fewer-widgets",
+    "category": "Research",
+    "description": "A fictional survey of 400 teams found that people open a dashboard more often when it has fewer cards.",
+    "date": "2026-12-11"
+  },
+  {
+    "id": 7,
+    "type": "image",
+    "title": "Boat on a calm sea",
+    "url": "images.yourdomain.com/sea-noon",
+    "category": "Travel",
+    "description": "Illustration of a small boat for a travel page.",
+    "image": "sea-noon"
+  },
+  {
+    "id": 8,
+    "type": "video",
+    "title": "Pagination and filters, step by step",
+    "url": "video.yourdomain.com/pagination-filters",
+    "category": "Tutorial",
+    "description": "Connect a data table to a sample API with search, filters and pagination.",
+    "duration": "14:05",
+    "image": "pattern-dots"
+  },
+  {
+    "id": 9,
+    "type": "web",
+    "title": "Dashboard templates for small teams",
+    "url": "yourdomain.com/templates/dashboard-small-teams",
+    "category": "Templates",
+    "description": "Ready-made dashboard layouts for sales, support and finance teams, with notes on when to use each one."
+  },
+  {
+    "id": 10,
+    "type": "news",
+    "title": "Design meetup announces its spring schedule",
+    "url": "news.yourdomain.com/design-meetup",
+    "category": "Events",
+    "description": "Talks on colour, forms and tables are planned for the sample design meetup in Bengaluru.",
+    "date": "2026-12-08"
+  },
+  {
+    "id": 11,
+    "type": "image",
+    "title": "City skyline at night",
+    "url": "images.yourdomain.com/city-night",
+    "category": "City",
+    "description": "Night skyline for a dashboard login page.",
+    "image": "city-night"
+  },
+  {
+    "id": 12,
+    "type": "video",
+    "title": "Task board walkthrough",
+    "url": "video.yourdomain.com/task-board",
+    "category": "Product tour",
+    "description": "Create, move and complete tasks on the project board.",
+    "duration": "4:38",
+    "image": "hills-green"
+  },
+  {
+    "id": 13,
+    "type": "web",
+    "title": "Keyboard shortcuts for admin panels",
+    "url": "yourdomain.com/guides/admin-keyboard-shortcuts",
+    "category": "Guide",
+    "description": "Common shortcuts for search, navigation and forms, and how to document them for your users."
+  },
+  {
+    "id": 14,
+    "type": "news",
+    "title": "Sample store reports record festival orders",
+    "url": "news.yourdomain.com/festival-orders",
+    "category": "Business",
+    "description": "Demo figures show a busy festival week for an imaginary online store.",
+    "date": "2026-11-20"
+  },
+  {
+    "id": 15,
+    "type": "image",
+    "title": "Green tea hills",
+    "url": "images.yourdomain.com/hills-green",
+    "category": "Nature",
+    "description": "Tea garden illustration for a travel or coffee website.",
+    "image": "hills-green"
+  },
+  {
+    "id": 16,
+    "type": "video",
+    "title": "Brewing filter coffee",
+    "url": "video.yourdomain.com/filter-coffee",
+    "category": "Food",
+    "description": "A quiet video about making filter coffee at home.",
+    "duration": "6:12",
+    "image": "pattern-warm"
+  },
+  {
+    "id": 17,
+    "type": "web",
+    "title": "Accessible colour contrast explained",
+    "url": "yourdomain.com/guides/colour-contrast",
+    "category": "Accessibility",
+    "description": "What the AA contrast ratio means, how to measure it and how to fix common problems in light and dark themes."
+  },
+  {
+    "id": 18,
+    "type": "news",
+    "title": "New guide explains API pagination",
+    "url": "news.yourdomain.com/api-pagination-guide",
+    "category": "Product",
+    "description": "The documentation team published a guide to paginated API responses with sample data.",
+    "date": "2026-12-02"
+  },
+  {
+    "id": 19,
+    "type": "image",
+    "title": "Blue and pink dot pattern",
+    "url": "images.yourdomain.com/pattern-dots",
+    "category": "Pattern",
+    "description": "Abstract pattern for dashboard cards.",
+    "image": "pattern-dots"
+  },
+  {
+    "id": 20,
+    "type": "video",
+    "title": "A weekend travel diary",
+    "url": "video.yourdomain.com/travel-diary",
+    "category": "Travel",
+    "description": "Two days of trekking and markets, told in short clips.",
+    "duration": "8:47",
+    "image": "hills-dawn"
+  },
+  {
+    "id": 21,
+    "type": "web",
+    "title": "Dark mode checklist for web apps",
+    "url": "yourdomain.com/guides/dark-mode-checklist",
+    "category": "Design",
+    "description": "Surfaces, borders, shadows and charts to review before you ship dark mode in a dashboard or website."
+  },
+  {
+    "id": 22,
+    "type": "news",
+    "title": "Coffee growers trial a new packaging format",
+    "url": "news.yourdomain.com/coffee-packaging",
+    "category": "Food",
+    "description": "A made-up story about growers testing paper packs for filter coffee.",
+    "date": "2026-11-27"
+  },
+  {
+    "id": 23,
+    "type": "image",
+    "title": "Purple dusk at the beach",
+    "url": "images.yourdomain.com/sea-dusk",
+    "category": "Travel",
+    "description": "Wide sunset picture for a travel banner.",
+    "image": "sea-dusk"
+  },
+  {
+    "id": 24,
+    "type": "video",
+    "title": "Accessible forms in practice",
+    "url": "video.yourdomain.com/accessible-forms",
+    "category": "Tutorial",
+    "description": "Labels, hints and error messages tested with a keyboard and a screen reader.",
+    "duration": "12:30",
+    "image": "sea-noon"
+  },
+  {
+    "id": 25,
+    "type": "web",
+    "title": "Writing helpful empty states",
+    "url": "yourdomain.com/guides/empty-states",
+    "category": "Design",
+    "description": "Tell people what belongs here and offer one clear action. Examples for lists, search results and inboxes."
+  },
+  {
+    "id": 26,
+    "type": "news",
+    "title": "Trekking season opens in the hills",
+    "url": "news.yourdomain.com/trekking-season",
+    "category": "Travel",
+    "description": "Fictional park officials share travel advice for the new trekking season.",
+    "date": "2026-11-15"
+  },
+  {
+    "id": 27,
+    "type": "image",
+    "title": "Business district by day",
+    "url": "images.yourdomain.com/city-day",
+    "category": "City",
+    "description": "Daylight skyline for a business or project page.",
+    "image": "city-day"
+  },
+  {
+    "id": 28,
+    "type": "web",
+    "title": "Form validation patterns",
+    "url": "yourdomain.com/guides/form-validation",
+    "category": "Forms",
+    "description": "When to validate, where to place messages, and how to keep errors readable for screen reader users."
+  },
+  {
+    "id": 29,
+    "type": "news",
+    "title": "Workshop teaches accessible form design",
+    "url": "news.yourdomain.com/form-workshop",
+    "category": "Events",
+    "description": "The free sample workshop covers labels, error messages and keyboard use in forms.",
+    "date": "2026-12-05"
+  },
+  {
+    "id": 30,
+    "type": "image",
+    "title": "Warm festival lights pattern",
+    "url": "images.yourdomain.com/pattern-warm",
+    "category": "Pattern",
+    "description": "Festival pattern for pricing and landing pages.",
+    "image": "pattern-warm"
+  },
+  {
+    "id": 31,
+    "type": "web",
+    "title": "Table design for large data sets",
+    "url": "yourdomain.com/guides/table-design",
+    "category": "Data",
+    "description": "Sorting, filters, pagination and column priorities for tables with thousands of records."
+  },
+  {
+    "id": 32,
+    "type": "web",
+    "title": "Server-side pagination in plain words",
+    "url": "yourdomain.com/guides/server-side-pagination",
+    "category": "Data",
+    "description": "Why large tables ask the server for one page at a time, with sample request parameters and JSON responses."
+  },
+  {
+    "id": 33,
+    "type": "web",
+    "title": "REST API naming conventions",
+    "url": "yourdomain.com/guides/rest-api-naming",
+    "category": "API",
+    "description": "Nouns for resources, plural paths and predictable query parameters. A one-page reference for API teams."
+  },
+  {
+    "id": 34,
+    "type": "web",
+    "title": "Invoice format for Indian businesses",
+    "url": "yourdomain.com/help/invoice-format",
+    "category": "Billing",
+    "description": "Fields commonly shown on a GST invoice and how to lay them out for print."
+  },
+  {
+    "id": 35,
+    "type": "web",
+    "title": "Pricing page examples",
+    "url": "yourdomain.com/templates/pricing-page",
+    "category": "Templates",
+    "description": "Card, table and list layouts for a pricing page, and how to show monthly and yearly plans."
+  },
+  {
+    "id": 36,
+    "type": "web",
+    "title": "Project management for small teams",
+    "url": "yourdomain.com/guides/project-management",
+    "category": "Business",
+    "description": "Boards, lists and weekly reviews: a light process for teams of three to ten people."
+  },
+  {
+    "id": 37,
+    "type": "web",
+    "title": "Task priorities that people follow",
+    "url": "yourdomain.com/guides/task-priorities",
+    "category": "Business",
+    "description": "Four priority levels are enough. How to set due dates and keep a task board tidy."
+  },
+  {
+    "id": 38,
+    "type": "web",
+    "title": "Customer support reply templates",
+    "url": "yourdomain.com/templates/support-replies",
+    "category": "Support",
+    "description": "Friendly templates for delays, refunds and returns that your support team can adapt."
+  },
+  {
+    "id": 39,
+    "type": "web",
+    "title": "Responsive layout with a 12-column grid",
+    "url": "yourdomain.com/guides/responsive-grid",
+    "category": "Design",
+    "description": "How columns, gutters and breakpoints work together, with examples for phone, tablet and desktop."
+  },
+  {
+    "id": 40,
+    "type": "web",
+    "title": "Icons: when to add a label",
+    "url": "yourdomain.com/guides/icons-and-labels",
+    "category": "Design",
+    "description": "Most icons need text beside them. See which ones people recognise without a label."
+  },
+  {
+    "id": 41,
+    "type": "web",
+    "title": "Travel plan for a weekend in Mysuru",
+    "url": "yourdomain.com/travel/mysuru-weekend",
+    "category": "Travel",
+    "description": "A two-day travel plan with a market walk, a palace visit and time for filter coffee."
+  },
+  {
+    "id": 42,
+    "type": "web",
+    "title": "Filter coffee at home",
+    "url": "yourdomain.com/food/filter-coffee",
+    "category": "Food",
+    "description": "Grind, ratio and brewing time for South Indian filter coffee, with common mistakes to avoid."
+  },
+  {
+    "id": 43,
+    "type": "web",
+    "title": "Monsoon trekking checklist",
+    "url": "yourdomain.com/travel/monsoon-trek",
+    "category": "Travel",
+    "description": "Rain covers, grip, dry bags and safety steps for a monsoon trek in the Western Ghats."
+  },
+  {
+    "id": 44,
+    "type": "web",
+    "title": "Home office setup on a budget",
+    "url": "yourdomain.com/home/office-setup",
+    "category": "Home",
+    "description": "Chair, light and cable tips for a comfortable home office without spending much."
+  }
+]

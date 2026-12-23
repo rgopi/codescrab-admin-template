@@ -12,6 +12,21 @@ export interface MapMarker {
   tone?: 'primary' | 'success' | 'warning' | 'danger' | 'info';
   /** Radius in px at zoom 1. Default 5. */
   size?: number;
+  /** Opens in a popup when the marker is clicked, or focused and Enter pressed. */
+  popup?: ReactNode;
+  /** Rings that pulse around the marker. Default true. */
+  pulse?: boolean;
+}
+
+/** A line across the map, such as a delivery route. Points are in map units, like markers. */
+export interface MapRoute {
+  id: string;
+  label: string;
+  points: [number, number][];
+  tone?: MapMarker['tone'];
+  dashed?: boolean;
+  /** Curve between points (flights) instead of straight lines (roads). */
+  curved?: boolean;
 }
 
 export interface VectorMapProps {
@@ -32,6 +47,8 @@ export interface VectorMapProps {
   /** Extra tooltip content. */
   renderTooltip?: (region: MapRegion, value: number | undefined) => ReactNode;
   markers?: MapMarker[];
+  /** Lines drawn under the markers. */
+  routes?: MapRoute[];
   /** Show the zoom buttons and allow drag to pan. Default true. */
   zoomable?: boolean;
   /** Zoom to this region id. */
@@ -43,14 +60,27 @@ export interface VectorMapProps {
 }
 
 const MARKER: Record<NonNullable<MapMarker['tone']>, string> = { primary: 'fill-primary', success: 'fill-success', warning: 'fill-warning', danger: 'fill-danger', info: 'fill-info' };
+const ROUTE: Record<NonNullable<MapMarker['tone']>, string> = { primary: 'stroke-primary', success: 'stroke-success', warning: 'stroke-warning', danger: 'stroke-danger', info: 'stroke-info' };
+/** SVG path through the points; curved legs bulge sideways by a fifth of their length. */
+export function routePath(points: [number, number][], curved?: boolean) {
+  return points
+    .map(([x, y], i) => {
+      if (!i) return `M${x},${y}`;
+      if (!curved) return `L${x},${y}`;
+      const [px, py] = points[i - 1]!;
+      return `Q${(px + x) / 2 + (y - py) * 0.2},${(py + y) / 2 - Math.abs(x - px) * 0.2} ${x},${y}`;
+    })
+    .join('');
+}
 const fillFor = (step: number, steps: number) => `color-mix(in oklab, var(--color-primary) ${Math.round(18 + (step / Math.max(1, steps - 1)) * 82)}%, var(--color-surface))`;
 
 /** Interactive SVG map: choropleth colours with a legend, hover tooltip, selection, markers, zoom and pan, and keyboard navigation between regions. */
-export function VectorMap({ regions, viewBox, label, values, steps = 5, scale = 'quantile', formatValue = (v) => v.toLocaleString('en-IN'), selected = [], onSelect, renderTooltip, markers, zoomable = true, focus, legend = true, showLabels, className }: VectorMapProps) {
+export function VectorMap({ regions, viewBox, label, values, steps = 5, scale = 'quantile', formatValue = (v) => v.toLocaleString('en-IN'), selected = [], onSelect, renderTooltip, markers, routes, zoomable = true, focus, legend = true, showLabels, className }: VectorMapProps) {
   const [vw, vh] = viewBox.split(' ').slice(2).map(Number) as [number, number];
   const [view, setView] = useState({ x: 0, y: 0, w: vw, h: vh });
   const [hover, setHover] = useState<{ id: string; cx: number; cy: number } | null>(null);
   const [active, setActive] = useState<string | null>(null);
+  const [openMarker, setOpenMarker] = useState<string | null>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const drag = useRef<{ px: number; py: number; vx: number; vy: number; moved: boolean } | null>(null);
@@ -140,13 +170,28 @@ export function VectorMap({ regions, viewBox, label, values, steps = 5, scale = 
     }
   };
 
+  const popup = markers?.find((m) => m.id === openMarker && m.popup);
+  // Position inside the map box, in percent, so the popup follows zoom and pan.
+  const popupAt = popup && { left: ((popup.x - view.x) / view.w) * 100, top: ((popup.y - view.y) / view.h) * 100 };
+  const popupVisible = popupAt && popupAt.left >= 0 && popupAt.left <= 100 && popupAt.top >= 0 && popupAt.top <= 100;
+
   const hovered = hover ? byId.get(hover.id) : undefined;
   const focusedId = active ?? sorted[0]?.id;
   const sw = 0.6 / zoom;
   const labelFor = (r: MapRegion) => (typeof showLabels === 'function' ? showLabels(r) : showLabels ? r.id.replace(/^IN-/, '') : undefined);
 
   return (
-    <div ref={wrap} className={cn('relative', className)}>
+    <div
+      ref={wrap}
+      className={cn('relative', className)}
+      onKeyDown={(e) => {
+        if (e.key !== 'Escape' || !openMarker) return;
+        e.stopPropagation();
+        wrap.current?.querySelector<SVGGElement>(`[data-marker="${CSS.escape(openMarker)}"]`)?.focus();
+        setOpenMarker(null);
+      }}
+    >
+      <div className="relative">
       <svg
         ref={svg}
         viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
@@ -215,15 +260,64 @@ export function VectorMap({ regions, viewBox, label, values, steps = 5, scale = 
               </text>
             ) : null;
           })}
+        {routes?.map((rt) => (
+          <path
+            key={rt.id}
+            role="img"
+            aria-label={rt.label}
+            d={routePath(rt.points, rt.curved)}
+            className={cn(ROUTE[rt.tone ?? 'primary'], 'fill-none')}
+            style={{ strokeWidth: 2.2 / zoom, strokeDasharray: rt.dashed ? `${6 / zoom} ${4 / zoom}` : undefined, strokeLinecap: 'round', strokeLinejoin: 'round' }}
+          >
+            <title>{rt.label}</title>
+          </path>
+        ))}
         {markers?.map((m) => (
-          <g key={m.id} role="img" aria-label={m.label}>
-            <circle cx={m.x} cy={m.y} r={((m.size ?? 5) * 2.2) / zoom} className={cn(MARKER[m.tone ?? 'danger'], 'animate-ping opacity-30')} style={{ transformOrigin: `${m.x}px ${m.y}px` }} />
+          <g
+            key={m.id}
+            data-marker={m.id}
+            role={m.popup ? 'button' : 'img'}
+            aria-label={m.label}
+            aria-expanded={m.popup ? openMarker === m.id : undefined}
+            tabIndex={m.popup ? 0 : undefined}
+            className={cn(m.popup && 'cursor-pointer outline-none [&:focus-visible>circle:last-of-type]:stroke-fg')}
+            onClick={m.popup ? () => !drag.current?.moved && setOpenMarker((o) => (o === m.id ? null : m.id)) : undefined}
+            onKeyDown={
+              m.popup
+                ? (e) => {
+                    if (e.key !== 'Enter' && e.key !== ' ') return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setOpenMarker((o) => (o === m.id ? null : m.id));
+                  }
+                : undefined
+            }
+          >
+            {m.pulse !== false && <circle cx={m.x} cy={m.y} r={((m.size ?? 5) * 2.2) / zoom} className={cn(MARKER[m.tone ?? 'danger'], 'animate-ping opacity-30')} style={{ transformOrigin: `${m.x}px ${m.y}px` }} />}
             <circle cx={m.x} cy={m.y} r={(m.size ?? 5) / zoom} className={cn(MARKER[m.tone ?? 'danger'], 'stroke-surface')} style={{ strokeWidth: 1.5 / zoom }}>
               <title>{m.label}</title>
             </circle>
           </g>
         ))}
       </svg>
+      {popup && popupVisible && (
+        <div
+          role="dialog"
+          aria-label={popup.label}
+          className={cn(
+            'absolute z-20 w-max max-w-[min(14rem,70vw)] rounded-card border border-border bg-surface-raised p-3 pe-9 text-sm text-fg shadow-popover',
+            popupAt.top > 50 ? '-translate-y-[calc(100%+0.75rem)]' : 'translate-y-3',
+            popupAt.left > 66 ? '-translate-x-full' : popupAt.left > 33 && '-translate-x-1/2',
+          )}
+          style={{ left: `${popupAt.left}%`, top: `${popupAt.top}%` }}
+        >
+          {popup.popup}
+          <button type="button" aria-label="Close" onClick={() => setOpenMarker(null)} className="absolute end-1.5 top-1.5 grid size-6 place-items-center rounded-md text-fg-subtle hover:bg-surface-muted hover:text-fg">
+            <Icon name="close" size={14} />
+          </button>
+        </div>
+      )}
+      </div>
 
       {hovered && hover && (
         <div

@@ -29,10 +29,14 @@ export interface NavSection {
 const leaf = (base: string, entries: [slug: string, label: string][]): NavItem[] =>
   entries.map(([slug, label]) => ({ id: `${base}/${slug}`, label, path: `${base}/${slug}` }));
 
+/** Links to documentation pages, such as /ui/components/alert. */
+const docs = (group: string, base: string, entries: [slug: string, label: string][]): NavItem[] =>
+  entries.map(([slug, label]) => ({ id: `${group}/${slug}`, label, path: `${base}/${slug}` }));
+
 export const NAVIGATION: NavSection[] = [
   {
     id: 'main',
-    title: 'Main',
+    title: 'Dashboards',
     items: [
       { id: 'getting-started', label: 'Getting started', icon: 'home', path: '/getting-started' },
       {
@@ -58,11 +62,12 @@ export const NAVIGATION: NavSection[] = [
           ['support', 'Support'],
         ]),
       },
+      { id: 'widgets', label: 'Widgets', icon: 'layers', path: '/dashboards/widgets' },
     ],
   },
   {
     id: 'apps',
-    title: 'Apps',
+    title: 'Applications',
     items: [
       {
         id: 'email',
@@ -74,7 +79,17 @@ export const NAVIGATION: NavSection[] = [
           { id: 'email-details', label: 'Email details', path: '/apps/email/details' },
         ],
       },
-      { id: 'chat', label: 'Chat', icon: 'chat', path: '/apps/chat' },
+      {
+        id: 'chat',
+        label: 'Chat',
+        icon: 'chat',
+        children: [
+          { id: 'chat-full', label: 'Full page', path: '/apps/chat' },
+          { id: 'chat-widget', label: 'Floating widget', path: '/apps/chat-widget' },
+        ],
+      },
+      { id: 'task-manager', label: 'Task manager', icon: 'clipboard', path: '/business/tasks' },
+      { id: 'todo', label: 'To-do list', icon: 'check-square', path: '/apps/todo' },
       { id: 'calendar', label: 'Calendar', icon: 'calendar', path: '/apps/calendar' },
       { id: 'contacts', label: 'Contacts', icon: 'users', path: '/apps/contacts' },
       { id: 'file-manager', label: 'File manager', icon: 'folder', path: '/apps/file-manager' },
@@ -94,6 +109,16 @@ export const NAVIGATION: NavSection[] = [
           ['team-calendar', 'Team calendar'],
           ['timeline', 'Project timeline'],
         ]),
+      },
+      {
+        id: 'team',
+        label: 'Team and profiles',
+        icon: 'user-circle',
+        children: [
+          { id: 'team-teams', label: 'Teams', path: '/business/teams' },
+          { id: 'team-profiles', label: 'Profile layouts', path: '/users/profiles' },
+          { id: 'team-directory', label: 'User directory', path: '/users/directory' },
+        ],
       },
     ],
   },
@@ -160,7 +185,6 @@ export const NAVIGATION: NavSection[] = [
               ['promotions', 'Promotions'],
               ['campaigns', 'Campaigns'],
               ['gift-cards', 'Gift cards'],
-              ['reviews', 'Product reviews'],
             ]),
           },
           {
@@ -188,9 +212,7 @@ export const NAVIGATION: NavSection[] = [
           ['companies', 'Companies'],
           ['departments', 'Departments'],
           ['employees', 'Employees'],
-          ['teams', 'Teams'],
           ['projects', 'Projects'],
-          ['tasks', 'Tasks'],
           ['meetings', 'Meetings'],
           ['events', 'Events'],
           ['clients', 'Clients'],
@@ -235,7 +257,6 @@ export const NAVIGATION: NavSection[] = [
           ['details', 'User details'],
           ['groups', 'User groups'],
           ['roles', 'Roles and permissions'],
-          ['directory', 'User directory'],
         ]),
       },
       {
@@ -260,9 +281,37 @@ export const NAVIGATION: NavSection[] = [
     id: 'pages',
     title: 'Pages',
     items: [
+      { id: 'pricing', label: 'Pricing', icon: 'tag', path: '/pages/pricing' },
+      {
+        id: 'search',
+        label: 'Search',
+        icon: 'search',
+        children: [
+          { id: 'search-home', label: 'Search home', path: '/search' },
+          { id: 'search-web', label: 'Web results', path: '/search/results' },
+          { id: 'search-app', label: 'App search', path: '/pages/search' },
+        ],
+      },
+      {
+        id: 'landing',
+        label: 'Landing pages',
+        icon: 'rocket',
+        children: [
+          ...leaf('/landing', [
+            ['saas', 'SaaS'],
+            ['agency', 'Agency'],
+            ['app', 'Mobile app'],
+            ['contact', 'Contact and leads'],
+          ]),
+          ...leaf('/status', [
+            ['coming-soon', 'Coming soon'],
+            ['maintenance', 'Maintenance'],
+          ]),
+        ],
+      },
       {
         id: 'pages-all',
-        label: 'Pages',
+        label: 'More pages',
         icon: 'file',
         mega: true,
         children: [
@@ -285,19 +334,13 @@ export const NAVIGATION: NavSection[] = [
           },
           {
             id: 'pages-errors',
-            label: 'Errors and status',
-            children: [
-              ...leaf('/errors', [
-                ['404', '404 Not found'],
-                ['500', '500 Server error'],
-                ['403', '403 Forbidden'],
-                ['401', '401 Unauthorized'],
-              ]),
-              ...leaf('/status', [
-                ['coming-soon', 'Coming soon'],
-                ['maintenance', 'Maintenance'],
-              ]),
-            ],
+            label: 'Errors',
+            children: leaf('/errors', [
+              ['404', '404 Not found'],
+              ['500', '500 Server error'],
+              ['403', '403 Forbidden'],
+              ['401', '401 Unauthorized'],
+            ]),
           },
           {
             id: 'pages-utility',
@@ -306,7 +349,6 @@ export const NAVIGATION: NavSection[] = [
               ['blank', 'Empty page'],
               ['timeline', 'Timeline'],
               ['activity', 'Activity feed'],
-              ['search', 'Search results'],
               ['invoice', 'Invoice print'],
               ['sitemap', 'Sitemap'],
             ]),
@@ -315,7 +357,6 @@ export const NAVIGATION: NavSection[] = [
             id: 'pages-site',
             label: 'Website',
             children: leaf('/pages', [
-              ['pricing', 'Pricing'],
               ['faq', 'FAQ'],
               ['contact', 'Contact us'],
               ['about', 'About us'],
@@ -327,16 +368,101 @@ export const NAVIGATION: NavSection[] = [
   },
   {
     id: 'ui',
-    title: 'UI kit',
+    title: 'Components',
     items: [
-      { id: 'components', label: 'Components', icon: 'shapes', path: '/ui/components' },
-      { id: 'plugins', label: 'Plugins', icon: 'plug', path: '/ui/plugins' },
+      {
+        id: 'ui-elements',
+        label: 'UI elements',
+        icon: 'shapes',
+        children: docs('ui', '/ui/components', [
+          ['alert', 'Alerts'],
+          ['badge', 'Badges'],
+          ['breadcrumbs', 'Breadcrumbs'],
+          ['button', 'Buttons'],
+          ['button-group', 'Button group'],
+          ['card', 'Cards'],
+          ['dropdown-menu', 'Dropdowns'],
+          ['images', 'Images and figures'],
+          ['links', 'Links and interactions'],
+          ['list-group', 'List group'],
+          ['nav', 'Navs'],
+          ['tabs', 'Tabs'],
+          ['object-fit', 'Object fit'],
+          ['pagination', 'Pagination'],
+          ['popover', 'Popovers'],
+          ['progress', 'Progress'],
+          ['spinner', 'Spinners'],
+          ['toast', 'Toasts'],
+          ['tooltip', 'Tooltips'],
+          ['typography', 'Typography'],
+        ]),
+      },
+      {
+        id: 'advanced-ui',
+        label: 'Advanced UI',
+        icon: 'sparkles',
+        children: [
+          { id: 'advanced/accordion', label: 'Accordion', path: '/ui/components/accordion' },
+          { id: 'advanced/collapse', label: 'Collapse', path: '/ui/components/collapse' },
+          { id: 'advanced/carousel', label: 'Carousel', path: '/ui/plugins/carousel' },
+          { id: 'advanced/draggable-cards', label: 'Draggable cards', path: '/ui/plugins/draggable-cards' },
+          { id: 'advanced/drag-and-drop', label: 'Sortable lists', path: '/ui/plugins/drag-and-drop' },
+          { id: 'advanced/media-player', label: 'Media player', path: '/ui/plugins/media-player' },
+          { id: 'advanced/modal', label: 'Modals', path: '/ui/components/modal' },
+          { id: 'advanced/navbar', label: 'Navbar', path: '/ui/components/navbar' },
+          { id: 'advanced/drawer', label: 'Offcanvas', path: '/ui/components/drawer' },
+          { id: 'advanced/skeleton', label: 'Placeholders', path: '/ui/components/skeleton' },
+          { id: 'advanced/rating', label: 'Ratings', path: '/ui/components/rating' },
+          { id: 'advanced/ribbon', label: 'Ribbons', path: '/ui/components/ribbon' },
+          { id: 'advanced/tour', label: 'Guided tour', path: '/ui/plugins/tour' },
+          { id: 'advanced/tree-view', label: 'Tree view', path: '/ui/plugins/tree-view' },
+        ],
+      },
+      { id: 'forms', label: 'Forms', icon: 'type', path: '/ui/forms' },
+      {
+        id: 'tables',
+        label: 'Tables',
+        icon: 'table',
+        children: [
+          { id: 'tables-basic', label: 'Basic tables', path: '/ui/components/table' },
+          { id: 'tables-data', label: 'Data table', path: '/ui/plugins/data-table' },
+          { id: 'tables-api', label: 'API data tables', path: '/ui/data-tables' },
+        ],
+      },
+      { id: 'maps', label: 'Maps', icon: 'map', path: '/ui/maps' },
       { id: 'charts', label: 'Charts', icon: 'chart-pie', path: '/ui/charts' },
-      { id: 'forms', label: 'Forms', icon: 'check-square', path: '/ui/forms' },
-      { id: 'image-gallery', label: 'Image gallery', icon: 'images', path: '/ui/gallery' },
+      {
+        id: 'utilities',
+        label: 'Utilities',
+        icon: 'ruler',
+        children: [
+          { id: 'utilities-all', label: 'All utilities', path: '/ui/utilities' },
+          { id: 'utilities-avatars', label: 'Avatars', path: '/ui/components/avatar' },
+          ...docs('utilities', '/ui/utilities', [
+            ['borders', 'Borders'],
+            ['breakpoints', 'Breakpoints'],
+            ['colors', 'Colors'],
+            ['columns', 'Columns'],
+            ['flex', 'Flex'],
+            ['gutters', 'Gutters'],
+            ['helpers', 'Helpers'],
+            ['position', 'Position'],
+            ['additional-content', 'Additional content'],
+          ]),
+        ],
+      },
       { id: 'icons', label: 'Icons', icon: 'grid', path: '/ui/icons' },
-      { id: 'page-explorer', label: 'Page explorer', icon: 'layers', path: '/ui/pages' },
-      { id: 'layout-explorer', label: 'Layout explorer', icon: 'layout-columns', path: '/ui/layouts' },
+      { id: 'components', label: 'All components', icon: 'box', path: '/ui/components' },
+      { id: 'plugins', label: 'All plugins', icon: 'plug', path: '/ui/plugins' },
+    ],
+  },
+  {
+    id: 'feedback',
+    title: 'Feedback and content',
+    items: [
+      { id: 'reviews', label: 'Ratings and reviews', icon: 'star', path: '/pages/reviews' },
+      { id: 'loaders', label: 'Spinners and loaders', icon: 'loader', path: '/ui/loaders' },
+      { id: 'image-gallery', label: 'Image gallery', icon: 'images', path: '/ui/gallery' },
     ],
   },
   {
@@ -346,9 +472,15 @@ export const NAVIGATION: NavSection[] = [
       { id: 'theme-preview', label: 'Theme preview', icon: 'palette', path: '/system/theme-preview' },
       { id: 'theme-builder', label: 'Theme builder', icon: 'droplet', path: '/system/theme-builder' },
       { id: 'layout-settings', label: 'Layout settings', icon: 'sliders', path: '/settings/layout' },
-      { id: 'customize-layouts', label: 'Layout explorer', icon: 'layout-sidebar', path: '/ui/layouts' },
-      { id: 'customize-pages', label: 'Page explorer', icon: 'sitemap', path: '/ui/pages' },
+    ],
+  },
+  {
+    id: 'docs',
+    title: 'Documentation',
+    items: [
       { id: 'documentation', label: 'Documentation', icon: 'code', path: '/documentation' },
+      { id: 'page-explorer', label: 'Page explorer', icon: 'sitemap', path: '/ui/pages' },
+      { id: 'layout-explorer', label: 'Layout explorer', icon: 'layout-columns', path: '/ui/layouts' },
     ],
   },
   {

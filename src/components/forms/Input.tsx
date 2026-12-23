@@ -1,4 +1,4 @@
-import { forwardRef, useState, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { forwardRef, useId, useState, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import { Icon } from '@/icons/Icon';
 import { cn } from '@/utilities/cn';
 import { useFieldControl } from './Field';
@@ -176,33 +176,148 @@ export function InputGroup({ before, after, children, className }: { before?: Re
   );
 }
 
-/** Input whose label sits inside and floats up on focus or when filled. */
-export const FloatingInput = forwardRef<HTMLInputElement, Omit<InputProps, 'placeholder' | 'size'> & { label: string }>(function FloatingInput(
-  { label, invalid, className, id: idProp, ...rest },
-  ref,
-) {
+/** Label position shared by the floating controls: inside at rest, small at the top when focused or filled. */
+const floatLabel = (invalid: boolean, rest: string) =>
+  cn(
+    'pointer-events-none absolute start-3 max-w-[calc(100%-1.5rem)] origin-[0] truncate text-sm text-fg-muted transition-all rtl:origin-right',
+    rest,
+    invalid ? 'peer-focus:text-danger-soft-fg' : 'peer-focus:text-link',
+  );
+const FLOATED = 'top-4 -translate-y-1/2 scale-85';
+const FLOAT_ON_INPUT = 'peer-focus:top-4 peer-focus:scale-85 peer-[:not(:placeholder-shown)]:top-4 peer-[:not(:placeholder-shown)]:scale-85';
+/** The placeholder stays hidden until focus, so it never sits under the label. */
+const FLOAT_PLACEHOLDER = 'placeholder:opacity-0 focus:placeholder:opacity-100';
+/** Browsers always draw a format hint (dd/mm/yyyy) or a swatch in these, so the label stays up. */
+const ALWAYS_FLOATED = ['date', 'time', 'datetime-local', 'month', 'week', 'color', 'file'];
+
+const Required = ({ show }: { show?: boolean }) =>
+  show ? (
+    <span className="text-danger" aria-hidden="true">
+      {' '}
+      *
+    </span>
+  ) : null;
+
+export interface FloatingInputProps extends Omit<InputProps, 'size' | 'icon'> {
+  label: string;
+}
+
+/**
+ * Input whose label sits inside and floats up on focus or when filled. Put it
+ * in a <Field> without a label to add helper text, errors and the required mark.
+ */
+export const FloatingInput = forwardRef<HTMLInputElement, FloatingInputProps>(function FloatingInput({ label, invalid, className, id: idProp, end, placeholder = ' ', type = 'text', ...rest }, ref) {
+  const autoId = useId();
   const { invalid: isInvalid, id, ...aria } = useFieldControl({ ...rest, id: idProp, invalid });
-  const inputId = id ?? `float-${label.replace(/\W+/g, '-').toLowerCase()}`;
+  const inputId = id ?? autoId;
   return (
     <div className={cn('relative', className)}>
       <input
         ref={ref}
         id={inputId}
-        placeholder=" "
+        type={type}
+        placeholder={placeholder}
         {...rest}
         {...aria}
-        className={cn(controlClass(isInvalid), 'peer h-14 px-3 pt-5 pb-1.5 text-sm')}
+        className={cn(controlClass(isInvalid), 'peer h-14 px-3 pt-5 pb-1.5 text-sm', FLOAT_PLACEHOLDER, end && 'pe-10')}
       />
+      <label htmlFor={inputId} className={floatLabel(isInvalid, ALWAYS_FLOATED.includes(type) ? FLOATED : cn('top-1/2 -translate-y-1/2', FLOAT_ON_INPUT))}>
+        {label}
+        <Required show={aria.required} />
+      </label>
+      {end && <span className="absolute end-1.5 top-1/2 flex -translate-y-1/2 items-center">{end}</span>}
+    </div>
+  );
+});
+
+/** Floating-label password input with a show/hide toggle. */
+export const FloatingPasswordInput = forwardRef<HTMLInputElement, Omit<FloatingInputProps, 'type' | 'end'>>(function FloatingPasswordInput(props, ref) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <FloatingInput
+      ref={ref}
+      autoComplete="current-password"
+      {...props}
+      type={visible ? 'text' : 'password'}
+      end={
+        <button
+          type="button"
+          onClick={() => setVisible((v) => !v)}
+          disabled={props.disabled}
+          aria-label={visible ? 'Hide password' : 'Show password'}
+          aria-pressed={visible}
+          className="grid size-7 place-items-center rounded-md text-fg-subtle hover:bg-surface-muted hover:text-fg"
+        >
+          <Icon name={visible ? 'eye-off' : 'eye'} size={17} />
+        </button>
+      }
+    />
+  );
+});
+
+export interface FloatingTextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  label: string;
+  invalid?: boolean;
+}
+
+/** Textarea with a floating label. The label keeps its own strip, so scrolled text never runs under it. */
+export const FloatingTextarea = forwardRef<HTMLTextAreaElement, FloatingTextareaProps>(function FloatingTextarea({ label, invalid, className, id: idProp, placeholder = ' ', rows = 4, ...rest }, ref) {
+  const autoId = useId();
+  const { invalid: isInvalid, id, ...aria } = useFieldControl({ ...rest, id: idProp, invalid });
+  const inputId = id ?? autoId;
+  return (
+    <div className={cn('relative', className)}>
+      <textarea
+        ref={ref}
+        id={inputId}
+        rows={rows}
+        placeholder={placeholder}
+        {...rest}
+        {...aria}
+        className={cn(controlClass(isInvalid), 'peer block resize-y px-3 pt-7 pb-2 text-sm', FLOAT_PLACEHOLDER)}
+      />
+      <span aria-hidden="true" className="pointer-events-none absolute inset-x-3 top-px h-6 bg-surface peer-read-only:hidden peer-disabled:hidden" />
+      <label htmlFor={inputId} className={floatLabel(isInvalid, cn('top-6 -translate-y-1/2', FLOAT_ON_INPUT))}>
+        {label}
+        <Required show={aria.required} />
+      </label>
+    </div>
+  );
+});
+
+export interface FloatingSelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size' | 'multiple'> {
+  label: string;
+  invalid?: boolean;
+  options?: { value: string; label: string; disabled?: boolean }[];
+}
+
+/** Native select with a floating label. It starts empty; the label floats once a choice is made. */
+export const FloatingSelect = forwardRef<HTMLSelectElement, FloatingSelectProps>(function FloatingSelect({ label, invalid, className, id: idProp, options, children, ...rest }, ref) {
+  const autoId = useId();
+  const { invalid: isInvalid, id, ...aria } = useFieldControl({ ...rest, id: idProp, invalid });
+  const inputId = id ?? autoId;
+  return (
+    <div className={cn('relative', className)}>
+      <select ref={ref} id={inputId} {...rest} {...aria} className={cn(controlClass(isInvalid), 'peer h-14 appearance-none px-3 pt-5 pb-1.5 pe-9 text-sm')}>
+        <option value="" aria-label="Nothing chosen" />
+        {options?.map((o) => (
+          <option key={o.value} value={o.value} disabled={o.disabled}>
+            {o.label}
+          </option>
+        ))}
+        {children}
+      </select>
       <label
         htmlFor={inputId}
-        className={cn(
-          'pointer-events-none absolute start-3 top-1/2 origin-[0] -translate-y-1/2 text-sm text-fg-subtle transition-all rtl:origin-right',
-          'peer-focus:top-4 peer-focus:scale-85 peer-[:not(:placeholder-shown)]:top-4 peer-[:not(:placeholder-shown)]:scale-85',
-          isInvalid ? 'peer-focus:text-danger-soft-fg' : 'peer-focus:text-link',
+        className={floatLabel(
+          isInvalid,
+          "top-1/2 -translate-y-1/2 peer-focus:top-4 peer-focus:scale-85 peer-has-[option:checked:not([value=''])]:top-4 peer-has-[option:checked:not([value=''])]:scale-85",
         )}
       >
         {label}
+        <Required show={aria.required} />
       </label>
+      <Icon name="chevron-down" size={16} className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-fg-subtle" />
     </div>
   );
 });

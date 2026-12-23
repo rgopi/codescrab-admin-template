@@ -99,14 +99,14 @@ export const tablePluginDocs: ComponentDoc[] = [
     name: 'Data table',
     category: 'Data',
     icon: 'table',
-    description: 'Full data grid: global search, column filters (text, select, number and date ranges), multi-column sorting, pagination, column visibility, density, row selection with bulk actions, CSV/JSON export and print.',
+    description: 'Full data grid: global search, column filters (text, select, number and date ranges), multi-column sorting, pagination, column visibility, density, chips for the active filters, row selection with bulk actions, and CSV, JSON, Excel or print output.',
     importCode: "import { DataTable, type DataColumn } from '@/plugins/datatable/DataTable';",
     source: 'src/plugins/datatable/DataTable.tsx',
-    keywords: ['datatable', 'grid', 'filters', 'sorting', 'pagination', 'export csv', 'json', 'print', 'column visibility'],
+    keywords: ['datatable', 'grid', 'filters', 'sorting', 'pagination', 'export csv', 'json', 'excel', 'xlsx', 'filter chips', 'print', 'column visibility'],
     examples: [
       {
         title: 'Orders table',
-        description: 'Try Filters, Shift+click two headers to sort by both, hide columns, select rows, then export or print only the selected rows.',
+        description: 'Try Filters, Shift+click two headers to sort by both, hide columns, select rows, then export the selected rows or all filtered results.',
         render: () => <OrdersDemo />,
         noHtml: true,
         code: `const columns: DataColumn<Order>[] = [
@@ -136,7 +136,7 @@ export const tablePluginDocs: ComponentDoc[] = [
       { name: 'pageSizes / defaultPageSize', type: 'number[] / number', default: '[10,25,50,100] / 10', description: 'Rows-per-page choices.' },
       { name: 'defaultSort', type: "{ key, dir: 'asc' | 'desc' }[]", description: 'Initial sort, one or more columns.' },
       { name: 'selectable / bulkActions / onSelectionChange', type: 'boolean / (rows, clear) => ReactNode / (rows) => void', description: 'Row checkboxes and the toolbar shown while rows are selected.' },
-      { name: 'exportFileName', type: 'string', default: "'export'", description: 'File name for CSV and JSON.' },
+      { name: 'exportFileName', type: 'string', default: "'export'", description: 'File name for CSV, JSON and Excel, without the extension.' },
       { name: 'toolbar', type: 'ReactNode', description: 'Extra toolbar buttons.' },
       { name: 'striped / stickyHeader / onRowClick / emptyMessage', type: '…', description: 'Presentation and row click.' },
     ],
@@ -148,6 +148,8 @@ export const tablePluginDocs: ComponentDoc[] = [
       { name: 'DataColumn.sortable / align / width', type: '…', description: 'Sorting, alignment and wrapping width.' },
       { name: 'DataColumn.hideable / defaultHidden / exportable', type: 'boolean', description: 'Column visibility and export.' },
       { name: 'toCsv / toJson / printRows / downloadFile', type: 'from exporters.ts', description: 'Use the exporters on any list. CSV guards against spreadsheet formula injection and includes a UTF-8 BOM for Excel.' },
+      { name: 'toXlsx', type: '(rows, columns, sheetName) => Uint8Array', description: 'From xlsx.ts. A real .xlsx file with a frozen header, filter buttons and typed numbers and dates.' },
+      { name: 'ExportMenu / FilterChips', type: 'components', description: 'The export button and the active-filter chips, for tables of your own.' },
     ],
     a11y: [
       'Real <table> markup with a caption that announces the row count and current sort.',

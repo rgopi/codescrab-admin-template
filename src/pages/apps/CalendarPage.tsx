@@ -78,7 +78,7 @@ export default function CalendarPage() {
 
   return (
     <>
-      <PageHeader title="Calendar" description="Your meetings, reminders and team events." breadcrumbs={[{ label: 'Apps' }, { label: 'Calendar' }]} actions={<Button icon="plus" onClick={() => edit()}>New event</Button>} />
+      <PageHeader title="Calendar" description="Your meetings, reminders and team events." breadcrumbs={[{ label: 'Applications' }, { label: 'Calendar' }]} actions={<Button icon="plus" onClick={() => edit()}>New event</Button>} />
       <div className="grid gap-6 xl:grid-cols-[16rem_minmax(0,1fr)]">
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-1 xl:content-start">
           <Card title="My calendars">

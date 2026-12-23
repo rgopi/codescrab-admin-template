@@ -76,3 +76,14 @@ export function Accordion({ items, multiple = false, defaultOpen = [], variant =
     </div>
   );
 }
+
+/** Shows or hides its children with an animated height. Pair it with a button that has aria-expanded and aria-controls. */
+export function Collapse({ open, id, children, className }: { open: boolean; id?: string; children: ReactNode; className?: string }) {
+  return (
+    <div id={id} className={cn('grid transition-[grid-template-rows] duration-200 ease-out', open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]', className)}>
+      <div className="overflow-hidden" inert={!open}>
+        {children}
+      </div>
+    </div>
+  );
+}

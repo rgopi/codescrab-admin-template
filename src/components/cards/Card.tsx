@@ -48,12 +48,12 @@ export function Card({ title, subtitle, actions, footer, media, variant = 'defau
     >
       {media}
       {(title || actions) && (
-        <div className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
-          <div className="min-w-0">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-5 py-4">
+          <div className="min-w-0 flex-[1_1_9rem]">
             {title && <h3 className="font-semibold text-fg">{title}</h3>}
             {subtitle && <p className="mt-0.5 text-sm text-fg-muted">{subtitle}</p>}
           </div>
-          {actions && <div className="flex shrink-0 items-center gap-1">{actions}</div>}
+          {actions && <div className="flex max-w-full shrink-0 items-center gap-1">{actions}</div>}
         </div>
       )}
       {children !== undefined && <div className={cn('flex-1', !flush && 'p-5')}>{children}</div>}
@@ -65,7 +65,7 @@ export function Card({ title, subtitle, actions, footer, media, variant = 'defau
 export interface StatCardProps {
   label: ReactNode;
   value: ReactNode;
-  /** Percentage change; positive is shown as up. */
+  /** Percentage change; positive is shown as up, zero as no change. */
   change?: number;
   /** Text after the change, or on its own when there is no change. Default "vs last month". */
   changeLabel?: ReactNode;
@@ -95,8 +95,8 @@ export function StatCard({ label, value, change, changeLabel, icon, tone = 'prim
       {chart && <div className="mt-3">{chart}</div>}
       {change !== undefined && (
         <p className="mt-3 flex items-center gap-1.5 text-xs">
-          <span className={cn('inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 font-semibold', up ? 'bg-success-soft text-success-soft-fg' : 'bg-danger-soft text-danger-soft-fg')}>
-            <Icon name={up ? 'trending-up' : 'trending-down'} size={13} />
+          <span className={cn('inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 font-semibold', change === 0 ? 'bg-surface-muted text-fg-muted' : up ? 'bg-success-soft text-success-soft-fg' : 'bg-danger-soft text-danger-soft-fg')}>
+            <Icon name={change === 0 ? 'trending-flat' : up ? 'trending-up' : 'trending-down'} size={13} />
             {Math.abs(change).toFixed(1)}%
           </span>
           <span className="text-fg-subtle">{changeLabel ?? 'vs last month'}</span>

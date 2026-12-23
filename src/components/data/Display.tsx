@@ -6,15 +6,16 @@ import { bgTone, softStatic, type Tone } from '@/utilities/tones';
 
 /* ------------------------------------------------------------------ Avatar */
 
-export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 const AVATAR: Record<AvatarSize, string> = {
   xs: 'size-6 text-[0.625rem]',
   sm: 'size-8 text-xs',
   md: 'size-10 text-sm',
   lg: 'size-12 text-base',
   xl: 'size-16 text-lg',
+  '2xl': 'size-28 text-3xl',
 };
-const STATUS_DOT: Record<AvatarSize, string> = { xs: 'size-1.5', sm: 'size-2', md: 'size-2.5', lg: 'size-3', xl: 'size-3.5' };
+const STATUS_DOT: Record<AvatarSize, string> = { xs: 'size-1.5', sm: 'size-2', md: 'size-2.5', lg: 'size-3', xl: 'size-3.5', '2xl': 'size-5' };
 const AVATAR_TONES: Tone[] = ['primary', 'success', 'warning', 'info', 'danger', 'secondary'];
 
 export interface AvatarProps {

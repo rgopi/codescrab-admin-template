@@ -103,7 +103,7 @@ export default function ContactsPage() {
 
   return (
     <>
-      <PageHeader title="Contacts" description="Your team, clients and vendors in one address book." breadcrumbs={[{ label: 'Apps' }, { label: 'Contacts' }]} actions={<Button icon="user-plus" onClick={() => { setErrors({}); setEdit(blank); }}>Add contact</Button>} />
+      <PageHeader title="Contacts" description="Your team, clients and vendors in one address book." breadcrumbs={[{ label: 'Applications' }, { label: 'Contacts' }]} actions={<Button icon="user-plus" onClick={() => { setErrors({}); setEdit(blank); }}>Add contact</Button>} />
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <span className="overflow-x-auto">
           <SegmentedControl label="Group" value={group} onChange={setGroup} options={(['All', 'Favourites', 'Team', 'Clients', 'Vendors', 'Personal'] as const).map((g) => ({ value: g, label: g }))} />

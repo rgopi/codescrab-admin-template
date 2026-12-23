@@ -40,7 +40,7 @@ export default function RegisterPage() {
           <Input {...form.bind('name')} autoComplete="name" icon="user" autoFocus />
         </Field>
         <Field label="Work email" required error={form.error('email')}>
-          <Input {...form.bind('email')} type="email" autoComplete="email" icon="mail" placeholder="you@yourdomain.com" />
+          <Input {...form.bind('email')} type="email" autoComplete="email" icon="mail" placeholder="gopi@yourdomain.com" />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Company" optional>

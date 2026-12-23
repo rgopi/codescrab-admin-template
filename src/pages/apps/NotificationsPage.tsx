@@ -48,7 +48,7 @@ export default function NotificationsPage() {
 
   return (
     <>
-      <PageHeader title="Notifications" description="Everything that needs your attention, and how you want to hear about it." breadcrumbs={[{ label: 'Apps' }, { label: 'Notifications' }]} />
+      <PageHeader title="Notifications" description="Everything that needs your attention, and how you want to hear about it." breadcrumbs={[{ label: 'Applications' }, { label: 'Notifications' }]} />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <NotificationCenter
           items={items}

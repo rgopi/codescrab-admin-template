@@ -3,7 +3,7 @@ import { Button } from '@/components/buttons/Button';
 import { Checkbox, ChoiceGroup, Radio, Range, Switch } from '@/components/forms/Choice';
 import { Field } from '@/components/forms/Field';
 import { FormWizard } from '@/components/forms/FormWizard';
-import { FloatingInput, Input, InputGroup, PasswordInput, Select, Textarea } from '@/components/forms/Input';
+import { FloatingInput, FloatingPasswordInput, FloatingSelect, FloatingTextarea, Input, InputGroup, PasswordInput, Select, Textarea } from '@/components/forms/Input';
 import { Dropzone, FileInput } from '@/components/forms/Upload';
 import { passwordStrength, rules, useForm } from '@/components/forms/validation';
 import { useToast } from '@/components/feedback/Toast';
@@ -219,7 +219,7 @@ export const formDocs: ComponentDoc[] = [
     category: 'Forms',
     icon: 'type',
     description: 'Text, email, number and search fields with labels, hints, errors, icons, sizes, password reveal and floating labels.',
-    importCode: "import { Input, PasswordInput, FloatingInput } from '@/components/forms/Input';\nimport { Field } from '@/components/forms/Field';",
+    importCode: "import { Input, PasswordInput, FloatingInput, FloatingPasswordInput, FloatingSelect, FloatingTextarea } from '@/components/forms/Input';\nimport { Field } from '@/components/forms/Field';",
     keywords: ['text field', 'textbox', 'password', 'floating label', 'form control'],
     examples: [
       {
@@ -230,7 +230,7 @@ export const formDocs: ComponentDoc[] = [
               <Input placeholder="Gopi Ram" />
             </Field>
             <Field label="Email" optional>
-              <Input type="email" icon="mail" placeholder="you@yourdomain.com" />
+              <Input type="email" icon="mail" placeholder="gopi@yourdomain.com" />
             </Field>
           </div>
         ),
@@ -238,7 +238,7 @@ export const formDocs: ComponentDoc[] = [
   <Input placeholder="Gopi Ram" />
 </Field>
 <Field label="Email" optional>
-  <Input type="email" icon="mail" placeholder="you@yourdomain.com" />
+  <Input type="email" icon="mail" placeholder="gopi@yourdomain.com" />
 </Field>`,
       },
       {
@@ -289,6 +289,25 @@ export const formDocs: ComponentDoc[] = [
   <PasswordInput />
 </Field>
 <FloatingInput label="Company name" />`,
+      },
+      {
+        title: 'Floating labels',
+        description: 'Wrap a control in Field without a label to add a hint, an error or the required mark.',
+        render: () => (
+          <div className="grid w-full max-w-2xl gap-4 sm:grid-cols-2">
+            <Field required hint="We reply to this address."><FloatingInput label="Email" type="email" /></Field>
+            <Field error="Use at least 8 characters."><FloatingPasswordInput label="Password" defaultValue="short" autoComplete="off" /></Field>
+            <FloatingSelect label="City" options={['Chennai', 'Kochi', 'Pune'].map((c) => ({ value: c, label: c }))} />
+            <FloatingInput label="Date" type="date" />
+            <div className="sm:col-span-2"><FloatingTextarea label="Notes" rows={3} /></div>
+          </div>
+        ),
+        code: `<Field required hint="We reply to this address.">
+  <FloatingInput label="Email" type="email" />
+</Field>
+<FloatingPasswordInput label="Password" />
+<FloatingSelect label="City" options={cities} />
+<FloatingTextarea label="Notes" rows={3} />`,
       },
       {
         title: 'Horizontal field',

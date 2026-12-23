@@ -59,7 +59,7 @@ export default function ComingSoonPage() {
             }}
           >
             <div className="flex flex-col gap-2 sm:flex-row">
-              <Input type="email" aria-label="Email address" placeholder="you@yourdomain.com" value={email} invalid={!!err} aria-describedby={err ? 'notify-err' : undefined} onChange={(e) => setEmail(e.target.value)} className="flex-1" />
+              <Input type="email" aria-label="Email address" placeholder="gopi@yourdomain.com" value={email} invalid={!!err} aria-describedby={err ? 'notify-err' : undefined} onChange={(e) => setEmail(e.target.value)} className="flex-1" />
               <Button type="submit" icon="bell">Notify me</Button>
             </div>
             {err && <p id="notify-err" className="mt-2 text-start text-sm text-danger-soft-fg">{err}</p>}

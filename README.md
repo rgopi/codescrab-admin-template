@@ -42,7 +42,8 @@ See [DEVELOPMENT_CHECKLIST.md](DEVELOPMENT_CHECKLIST.md) for build progress, pha
 30. [Troubleshooting](#30-troubleshooting)
 31. [Development guidelines](#31-development-guidelines)
 32. [Roadmap](#32-roadmap)
-33. [License](#33-license)
+33. [Sample pages and their data](#33-sample-pages-and-their-data)
+34. [License](#34-license)
 
 ## 1. Introduction
 
@@ -164,12 +165,13 @@ tests/            automated checks run by `npm test`
 src/
   components/     reusable UI: buttons, forms, feedback, modals, overlays, navigation, cards, data, theme
   configuration/  theme, layout, navigation, page registry and routes
-  documentation/  component and plugin docs that power the explorers
+  documentation/  component, plugin and utility docs that power the explorers
   hooks/          useTheme, useLayout, useFloating, useFocusTrap, useDismiss, useNavigation
   icons/          <Icon>, registry, drawing helpers and category files
   layouts/        AppLayout, AuthLayout, LayoutProvider, sidebar, navbar, footer, customizer
-  pages/          one folder per module (dashboards, ecommerce, cms, business, apps, projects, status, site, utility, explorer...)
-  plugins/        custom plugins (datepicker, charts, datatable, editor, kanban, calendar, filemanager, maps...)
+  pages/          one folder per module (dashboards, ecommerce, cms, business, apps, projects, search, feedback, landing, site, utility, explorer...)
+  plugins/        custom plugins (datepicker, charts, datatable, editor, kanban, calendar, filemanager, maps, carousel, tour, chat...)
+  services/       mock API with JSON data (replace with your backend)
   styles/         Tailwind entry (index.css) and animations
   themes/         token contract, six theme files, theme runtime
   utilities/      cn(), tone class maps, formatting (INR, dates, bytes)
@@ -309,7 +311,7 @@ The menu is data in `src/configuration/navigation.ts`, used by both the sidebar 
 export const NAVIGATION: NavSection[] = [
   {
     id: 'apps',
-    title: 'Apps',
+    title: 'Applications',
     items: [
       { id: 'chat', label: 'Chat', icon: 'chat', path: '/apps/chat' },
       {
@@ -330,6 +332,18 @@ export const NAVIGATION: NavSection[] = [
 - `badge` takes a text and a tone.
 - `children` can nest.
 - `mega: true` shows the children as mega-menu columns in the horizontal layout.
+
+The menu has these groups:
+
+| Group | Contents |
+|---|---|
+| Dashboards | Getting started, 15 dashboards, widgets |
+| Applications | Email, chat, task manager, to-do list, calendar, contacts, files, tickets, projects, team and profiles |
+| Modules | E-commerce, business, blog and CMS, users, my account |
+| Pages | Pricing, search, landing pages, and more pages (sign-in, errors, utility, website) |
+| Components | UI elements, advanced UI, forms, tables, maps, charts, utilities, icons |
+| Feedback and content | Reviews, loaders, image gallery |
+| Customize, Documentation, Legal | Themes and layout, guides and explorers, licences |
 
 Menu items whose page is not registered are hidden automatically, so the menu never links to a missing page. The menu search, the active-item highlight and the breadcrumbs all come from this file.
 
@@ -528,9 +542,20 @@ const columns: DataColumn<Order>[] = [
 - multi-column sort with Shift-click
 - column show and hide
 - row selection and bulk actions
-- export to CSV or JSON, and print
+- export of the selected rows or of all filtered results to CSV, JSON or Excel (`.xlsx`), and print
+- chips for the active filters, with **Clear all filters**
 - an optional sticky header (`stickyHeader`)
 - sideways scrolling inside its card on narrow screens
+
+When the data is on a server, use `useServerTable` with `ServerTable`. Search, filters, sorting and paging then run in your API, and the table handles loading, empty and error states:
+
+```tsx
+const table = useServerTable<Customer>({ url: '/api/customers', pageSize: 25, filters: { status: '' } });
+
+<ServerTable table={table} columns={columns} rowKey={(r) => r.id} caption="Customers" />
+```
+
+`/ui/data-tables` shows both kinds on the same 200 records. The request and answer format, and how to swap the mock for your API, are in [docs/data-table-api.md](docs/data-table-api.md).
 
 ## 21. Charts
 
@@ -613,6 +638,29 @@ import { ImageGallery } from '@/plugins/gallery/ImageGallery';
 | `loading`, `skeletonCount`, `emptyState` | loading skeletons and a custom empty state | off |
 
 Each image is `{ id, src, thumb?, alt, title?, description?, category?, tags?, width, height }`. Tiles show `thumb` and the lightbox shows `src`. `width` and `height` are the picture's real size and are used to reserve space. The building blocks (`GalleryGrid`, `GalleryMasonry`, `GalleryLightbox`, `GalleryFilter`, `GalleryToolbar`, `GalleryEmptyState`) are in `src/plugins/gallery/` for custom layouts. The demo pictures in `galleryImages.ts` are original SVG illustrations drawn in code, so they work offline and include no third-party photos. Replace them with your own URLs. No extra dependency is needed.
+
+### Carousel, media player, tour and chat widget
+
+| Plugin | Import | Docs |
+|---|---|---|
+| `Carousel` | `@/plugins/carousel/Carousel` | `/ui/plugins/carousel` |
+| `MediaPlayer` | `@/plugins/media/MediaPlayer` | `/ui/plugins/media-player` |
+| `Tour` | `@/plugins/tour/Tour` | `/ui/plugins/tour` |
+| `ChatWidget` | `@/plugins/chat/ChatWidget` | `/ui/plugins/chat-widget` |
+
+The sample video in `public/assets/media/` and the audio tunes were made for this template, so you can keep or delete them.
+
+### Map markers, routes and providers
+
+`WorldMap` and `IndiaMap` take `markers` (with an optional `popup`) and `routes`. They need no key and no network. `/ui/maps` shows every option.
+
+To show a street map from a provider, use `MapEmbed` and set one variable in `.env.local`:
+
+```bash
+VITE_MAP_EMBED_URL="https://maps.yourdomain.com/embed?lat={lat}&lon={lon}"
+```
+
+`{lat}` and `{lon}` are replaced with the position. The address must start with `https://`. When the variable is missing, `MapEmbed` shows the built-in map of India. Values that start with `VITE_` are visible to every visitor, so do not put a secret key there. If your provider needs a key in the address, restrict that key to your domain. If your site sends a Content-Security-Policy header, allow the provider in `frame-src`.
 
 ### Maps and flags
 
@@ -836,7 +884,55 @@ To keep it working in your own code:
 
 See [DEVELOPMENT_CHECKLIST.md](DEVELOPMENT_CHECKLIST.md) for the status of each phase.
 
-## 33. License
+## 33. Sample pages and their data
+
+These pages work fully in the browser with fictional data. Changes stay in memory, so a page reload restores the samples. Nothing is sent to a server.
+
+| Page | Route | Data to replace |
+|---|---|---|
+| Task manager | `/business/tasks` | `Task` and `saveTask()` in `src/pages/business/data.ts` |
+| To-do list | `/apps/todo` | `TodoList`, `TodoItem` and `todoStore` in `src/pages/apps/todo.ts` |
+| Chat, full page | `/apps/chat` | `Conv` and `Msg` in `src/pages/apps/chatConversation.ts`; samples in `ChatPage.tsx` |
+| Chat widget | `/apps/chat-widget` | `respond` prop; sample answers in `src/pages/apps/chatScript.ts` |
+| Search home, web results | `/search`, `/search/results?q=` | `src/pages/search/results.json` and `searchResults()` in `search.ts` |
+| Ratings and reviews | `/pages/reviews` | `src/pages/feedback/reviews.json` (type `Review`) |
+| Teams, profile layouts | `/business/teams`, `/users/profiles` | `TEAMS` and `EMPLOYEES` in `src/pages/business/data.ts` |
+| API data tables | `/ui/data-tables` | see [docs/data-table-api.md](docs/data-table-api.md) |
+| Pricing | `/pages/pricing` | `PLANS` and `ROWS` in `src/pages/site/PricingPage.tsx` |
+| Widgets | `/dashboards/widgets` | figures inside `src/pages/dashboards/WidgetsPage.tsx` |
+| Landing pages | `/landing/saas`, `/landing/agency`, `/landing/app`, `/landing/contact` | text inside each page; shared sections in `src/pages/landing/kit.tsx` |
+
+### Data structures
+
+```ts
+// Task manager
+{ id, title, projectId, assignee, status: 'todo' | 'doing' | 'review' | 'done',
+  priority: 'low' | 'medium' | 'high' | 'urgent', dueIn /* days from today */, estimate, labels, description?, updatedAt? }
+
+// To-do list
+{ id, name, icon, shared?, items: [{ id, title, done, priority: 'low' | 'medium' | 'high', category, dueIn /* or null */, notes? }] }
+
+// Chat conversation
+{ id, name, group? /* names */, online, unread, muted?, messages: [{ id, from, text, at, file?, image?, system? }] }
+
+// Search result
+{ id, type: 'web' | 'news' | 'image' | 'video', title, url, category, description, date?, duration?, image? }
+
+// Review
+{ id, author, rating /* 1 to 5 */, title, body, date, subject?, kind?: 'product' | 'service', verified?, helpful?, reply? }
+```
+
+### How they behave, and what is simulated
+
+- **Task manager**: drag cards between columns, or focus a card, press Space and use the arrow keys. Filters and counts update together.
+- **To-do list**: deleted items can be restored from **Recently deleted** until the page is reloaded.
+- **Chat**: replies and typing are scripted, and the call window is a demo. No call is made. The options button (three dots) searches, exports (JSON, TXT, CSV), mutes, marks as read or unread, clears and closes a conversation. Muting stops the pop-up for new messages. These choices last until the page is reloaded.
+- **Chat widget**: answers come from a script. It is not an AI service or a support agent. Return your own answer from `respond`, which may be async.
+- **Search**: ranks 44 local records. It is not a web search. Recent searches are kept in the browser.
+- **Reviews, contact and message forms**: they validate, then show a success message. Nothing is sent.
+- **Pricing**: the buttons open a demo dialog. No payment is taken.
+
+## 34. License
 
 To be decided by the project owner. Until then, all rights in the template's own code are reserved by the owner.
 

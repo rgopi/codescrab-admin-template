@@ -9,6 +9,21 @@ import { Popover, Tooltip } from '@/components/overlays/Tooltip';
 import { Icon } from '@/icons/Icon';
 import type { ComponentDoc } from '../types';
 
+function CloseDemo() {
+  const [open, setOpen] = useState<'any' | 'button' | 'plain' | null>(null);
+  const close = () => setOpen(null);
+  return (
+    <div className="flex flex-wrap gap-2">
+      <Button variant="outline" tone="secondary" onClick={() => setOpen('any')}>Close any way</Button>
+      <Button variant="outline" tone="secondary" onClick={() => setOpen('button')}>Backdrop does not close</Button>
+      <Button variant="outline" tone="secondary" onClick={() => setOpen('plain')}>Opens near the top</Button>
+      <Modal open={open !== null} onClose={close} title="Closing a modal" dismissible={open !== 'button'} position={open === 'plain' ? 'top' : 'center'} footer={<Button onClick={close}>Done</Button>}>
+        <p className="text-sm text-fg-muted">{open === 'button' ? 'Use the close button, Done or Escape. A click outside does nothing, so typed text is safe.' : 'Use the close button, Done, Escape, or click outside.'}</p>
+      </Modal>
+    </div>
+  );
+}
+
 function ModalDemo() {
   const [size, setSize] = useState<ModalSize | null>(null);
   const [form, setForm] = useState(false);
@@ -153,6 +168,13 @@ export const overlayDocs: ComponentDoc[] = [
 >
   <Field label="Email"><Input data-autofocus /></Field>
 </Modal>`,
+        noHtml: true,
+      },
+      {
+        title: 'Ways to close',
+        render: () => <CloseDemo />,
+        code: `<Modal open={open} onClose={close} title="Edit note" dismissible={false}>…</Modal>
+<Modal open={open} onClose={close} title="Notice" position="top">…</Modal>`,
         noHtml: true,
       },
       {

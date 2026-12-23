@@ -759,7 +759,7 @@ export function Sparkline({
   const d = smoothPath(pts);
   const bw = (width - 4) / data.length;
   return (
-    <svg width={width} height={height} role="img" aria-label={label ?? `Trend from ${lo} to ${hi}`} className={cn('overflow-visible', className)}>
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" role="img" aria-label={label ?? `Trend from ${lo} to ${hi}`} className={cn('overflow-visible', className)}>
       {type === 'bar' ? (
         data.map((v, i) => {
           const h = Math.max(1.5, ((v - Math.min(0, lo)) / ((hi - Math.min(0, lo)) || 1)) * (height - 2));
