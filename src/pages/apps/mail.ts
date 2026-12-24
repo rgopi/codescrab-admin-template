@@ -54,7 +54,7 @@ const initial: Mail[] = [
     attachments: [],
     ...extra,
   })),
-  { id: 's1', folder: 'sent', from: 'Gopi Ram', email: 'gopi@yourdomain.com', to: 'meera.iyer@yourdomain.com', subject: 'Re: Homepage designs for review', body: 'Looks great. Two small notes on the checkout. Let’s discuss on Thursday.', date: at(0, 10, 40), read: true, starred: false, labels: ['Team'], attachments: [] },
+  { id: 's1', folder: 'sent', from: 'Gopi Ram', email: 'gopi@yourdomain.com', to: 'meera@yourdomain.com', subject: 'Re: Homepage designs for review', body: 'Looks great. Two small notes on the checkout. Let’s discuss on Thursday.', date: at(0, 10, 40), read: true, starred: false, labels: ['Team'], attachments: [] },
   { id: 's2', folder: 'sent', from: 'Gopi Ram', email: 'gopi@yourdomain.com', to: 'anjali@yourdomain.com', subject: 'Re: Wedding favours – final count', body: 'Thank you, Anjali. Invoice attached; delivery on 26 December between 10 am and 1 pm.', date: at(1, 18), read: true, starred: false, labels: ['Orders'], attachments: [] },
   { id: 'd1', folder: 'drafts', from: 'Gopi Ram', email: 'gopi@yourdomain.com', to: 'kabir.singh@yourdomain.com', subject: 'Nexa discount', body: 'Kabir, okay with 10%, not 12%, unless they commit to', date: at(1, 16), read: true, starred: false, labels: [], attachments: [] },
   { id: 'x1', folder: 'spam', from: 'Prize Desk', email: 'winner@yourdomain.com', to: 'gopi@yourdomain.com', subject: 'You have won a free phone!!!', body: 'Click here to claim.', date: at(2, 3), read: false, starred: false, labels: [], attachments: [] },

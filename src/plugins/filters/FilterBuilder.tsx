@@ -42,6 +42,9 @@ function Group({ fields, group, onChange, onRemove, depth, maxDepth, name, class
           onChange={(join) => onChange({ ...group, join })}
           options={[{ value: 'and', label: 'All rules' }, { value: 'or', label: 'Any rule' }]}
         />
+        <Button size="xs" variant={group.not ? 'solid' : 'outline'} tone={group.not ? 'warning' : 'secondary'} aria-pressed={!!group.not} title="Turn the result around" onClick={() => onChange({ ...group, not: !group.not })}>
+          Not
+        </Button>
         <div className="ms-auto flex flex-wrap gap-1">
           <Button size="xs" variant="ghost" icon="plus" onClick={() => add(newRule(fields[0]!))}>
             Rule

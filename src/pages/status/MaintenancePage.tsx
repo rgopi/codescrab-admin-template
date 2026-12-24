@@ -5,6 +5,8 @@ import { Icon } from '@/icons/Icon';
 import { cn } from '@/utilities/cn';
 import { StatusShell } from './StatusShell';
 
+/** Shown as the return time. Set it when you plan real maintenance, for example "Sunday, 6:00 am IST". */
+const RETURN_TIME = 'the time you announce here';
 const STEPS = [
   { label: 'Back up the database', done: true },
   { label: 'Upgrade the payment service', done: true },
@@ -29,9 +31,9 @@ export default function MaintenancePage() {
             <Icon name="wrench" size={28} />
           </span>
           <h1 className="mt-5 text-3xl font-bold tracking-tight text-fg sm:text-4xl">We’ll be back shortly</h1>
-          <p className="mt-3 text-fg-muted">Scheduled maintenance is in progress to make the store faster and more reliable. Orders you already placed are safe and will ship as planned.</p>
+          <p className="mt-3 text-fg-muted">We are working on the site to make it faster and more reliable. Your account and your orders are safe.</p>
           <p className="mt-4 text-sm text-fg">
-            <span className="font-medium">Expected back:</span> 16 Dec 2026, 2:00 pm IST
+            <span className="font-medium">Expected back:</span> {RETURN_TIME}
           </p>
           <Progress value={pct} label="Maintenance progress" showValue className="mt-6" tone="warning" />
           <ol className="mt-6 space-y-3">
@@ -77,7 +79,8 @@ export default function MaintenancePage() {
               </li>
             ))}
           </ul>
-          <p className="mt-5 border-t border-border pt-4 text-xs text-fg-muted">Updates on X at @yourdomain.</p>
+          <p className="mt-5 border-t border-border pt-4 text-sm text-fg-muted">Need help now? Write to <a href="mailto:support@yourdomain.com" className="text-link hover:underline">support@yourdomain.com</a>.</p>
+          <p className="mt-3 text-xs text-fg-muted">Sample page: the progress and the states are not real.</p>
         </aside>
       </div>
     </StatusShell>

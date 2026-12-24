@@ -19,7 +19,7 @@ const FIELDS: ImportField[] = [
 const SAMPLE: ImportRow[] = [
   { name: 'Priya Nair', email: 'priya.nair@yourdomain.com', phone: '+91 9876XXXXXX', city: 'Kochi', group: 'Retail', joined: '12/04/2026', balance: '1250' },
   { name: 'Arjun Reddy', email: 'arjun.reddy@yourdomain.com', phone: '+91 9876XXXXXX', city: 'Hyderabad', group: 'Wholesale', joined: '03/09/2025', balance: '0' },
-  { name: 'Meera Iyer', email: 'meera.iyer@yourdomain', phone: '+91 9876XXXXXX', city: 'Chennai', group: 'Gold', joined: '31/02/2026', balance: '980' },
+  { name: 'Meera Iyer', email: 'meera@yourdomain', phone: '+91 9876XXXXXX', city: 'Chennai', group: 'Gold', joined: '31/02/2026', balance: '980' },
 ];
 
 export default function ImportPage() {

@@ -175,6 +175,19 @@ export const buttonDocs: ComponentDoc[] = [
 <Button disabled>Disabled</Button>`,
       },
       {
+        title: 'Loading line',
+        description: 'The label stays readable. Give progress when you know it.',
+        render: () => (
+          <div className="flex flex-wrap gap-2">
+            <Button loading loadingStyle="line">Saving</Button>
+            <Button loading loadingStyle="line" variant="outline">Loading</Button>
+            <Button loading loadingStyle="line" progress={60} tone="success">Uploading</Button>
+          </div>
+        ),
+        code: `<Button loading={busy} loadingStyle="line">Saving</Button>
+<Button loading={busy} loadingStyle="line" progress={60} tone="success">Uploading</Button>`,
+      },
+      {
         title: 'Block',
         render: () => <Button block>Full width button</Button>,
         code: `<Button block>Full width button</Button>`,
@@ -216,6 +229,8 @@ export const buttonDocs: ComponentDoc[] = [
       { name: 'icon / iconEnd', type: 'string', description: 'Icon name before or after the label.' },
       { name: 'iconOnly', type: 'boolean', default: 'false', description: 'Square icon button. Give it an aria-label.' },
       { name: 'loading', type: 'boolean', default: 'false', description: 'Shows a spinner, disables the button and sets aria-busy.' },
+      { name: 'loadingStyle', type: "'spinner' | 'line'", default: "'spinner'", description: 'A line along the bottom edge keeps the label and the width.' },
+      { name: 'progress', type: 'number', description: 'From 0 to 100. The line shows the real progress.' },
       { name: 'loadingText', type: 'ReactNode', description: 'Label while loading.' },
       { name: 'block', type: 'boolean', default: 'false', description: 'Full width.' },
       { name: '...rest', type: 'ButtonHTMLAttributes', description: 'Any native button attribute. type defaults to "button".' },

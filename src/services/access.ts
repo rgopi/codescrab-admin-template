@@ -85,6 +85,11 @@ const PAGE_MODULES: [start: string, module: ModuleId][] = [
   ['/hr/payroll', 'invoices'],
   ['/bookings', 'orders'],
   ['/workspace', 'settings'],
+  ['/workflows', 'settings'],
+  ['/market', 'dashboard'],
+  ['/real-estate', 'customers'],
+  ['/cinema/halls', 'products'],
+  ['/classifieds/manage', 'content'],
 ];
 
 export function moduleFor(path: string): ModuleId | undefined {

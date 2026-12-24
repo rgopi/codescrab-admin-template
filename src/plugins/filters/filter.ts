@@ -1,4 +1,4 @@
-/** Filter rules joined with "and" or "or", in groups inside groups. */
+/** Filter rules joined with "and" or "or", in groups inside groups. A group can be turned around with "not". */
 
 export type FilterFieldType = 'text' | 'number' | 'date' | 'select' | 'boolean';
 export interface FilterField {
@@ -19,6 +19,8 @@ export interface FilterRule {
 export interface FilterGroup {
   id: string;
   join: 'and' | 'or';
+  /** Turns the group around: true when its rules do not match. */
+  not?: boolean;
   items: (FilterRule | FilterGroup)[];
 }
 
@@ -83,19 +85,21 @@ export function matchesFilter<T>(group: FilterGroup, row: T, fields: FilterField
       if (field) results.push(matchRule(item, (row as Record<string, unknown>)[field.key], field.type));
     }
   }
-  return !results.length || (group.join === 'and' ? results.every(Boolean) : results.some(Boolean));
+  if (!results.length) return true;
+  return (group.join === 'and' ? results.every(Boolean) : results.some(Boolean)) !== !!group.not;
 }
 
 /** The filter as a sentence: `City is Pune and (Amount is more than 500 or ...)`. */
 export function describeFilter(group: FilterGroup, fields: FilterField[]): string {
   const parts = group.items.flatMap((item) => {
-    if (isGroup(item)) return countRules(item) ? [countRules(item) > 1 ? `(${describeFilter(item, fields)})` : describeFilter(item, fields)] : [];
+    if (isGroup(item)) return countRules(item) ? [countRules(item) > 1 && !item.not ? `(${describeFilter(item, fields)})` : describeFilter(item, fields)] : [];
     const field = fields.find((f) => f.key === item.field);
     if (!field || !isComplete(item)) return [];
     const op = OPERATORS[field.type].find(([id]) => id === item.op)?.[1] ?? item.op;
     return [`${field.label} ${op}${needsValue(item.op) ? ` ${item.value}` : ''}${item.op === 'between' ? ` and ${item.to}` : ''}`];
   });
-  return parts.join(` ${group.join} `);
+  const text = parts.join(` ${group.join} `);
+  return group.not && text ? `not (${text})` : text;
 }
 
 /** Checks a saved or imported filter; drops anything that does not fit the fields. */
@@ -109,7 +113,7 @@ export function normalizeFilter(input: unknown, fields: FilterField[], depth = 0
     const op = field && OPERATORS[field.type].find(([id]) => id === r.op)?.[0];
     return op ? [{ id: filterId(), field: field.key, op, value: String(r.value ?? ''), ...(op === 'between' && { to: String(r.to ?? '') }) }] : [];
   });
-  return { id: filterId(), join: v.join === 'or' ? 'or' : 'and', items };
+  return { id: filterId(), join: v.join === 'or' ? 'or' : 'and', ...(v.not === true && { not: true }), items };
 }
 
 let next = 0;

@@ -131,6 +131,16 @@ All plugins are original React + Tailwind code in `src/plugins/`, with no third-
 - [x] Browser-checked all 15: no console errors or unknown icons, no sideways scrolling at 375 px, dark mode, charts and maps render; `npm run build` passes
 - [x] `tools/check-icons.py` lists unknown icon names in source files. It found and fixed broken `x` and `message` icon names in the tag input, image viewer and plugin docs
 
+## Advanced components and industry pages (2026-12-24)
+
+- [x] Improved: Button (loading line, progress), Modal (backdrop options), dialogs (work while open, icon), dropdown submenus, filter groups with "not", Carousel (drag, counter), OTP and maintenance pages
+- [x] New components: transfer list, OTP verification, nested menu, filter pills, enquiry form
+- [x] New plugins: flow builder, seat map, swipe viewer, uploader, message text
+- [x] Pages: portfolio (4 layouts), flow builder, workflow studio, market, news feed, AI chat, building projects, cinema, bus, classifieds
+- [x] Cinema and bus use one seat plan; the classifieds site and admin use one list
+- [x] No new dependencies
+- [x] Tests in `tests/advanced.test.ts` and `tests/industry.test.ts`
+
 ## Front-end expansion, part 2 (2026-12-24)
 
 - [x] Foundations: role-based access (`src/services/access.ts`, `Can`), four languages (`src/i18n`), starter version (`tools/starter.mjs`)

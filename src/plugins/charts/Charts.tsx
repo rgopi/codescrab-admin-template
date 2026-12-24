@@ -203,6 +203,8 @@ export function BarChart({ title, description, labels, series, height = 280, hor
         const plotB = height - padB;
         const band = ((horizontal ? plotB - plotT : plotR - plotL) / Math.max(1, labels.length));
         const inner = band * 0.7;
+        /** Leaves out labels that would overlap. The tooltip and the table keep them all. */
+        const every = horizontal ? 1 : Math.max(1, Math.ceil((Math.max(...labels.map((l) => l.length)) * 5.5 + 4) / band));
         const barW = stacked ? inner : inner / Math.max(1, visible.length);
         const v = horizontal ? linear([0, top], [plotL, plotR]) : linear([0, top], [plotB, plotT]);
         const tip: TooltipState | null =
@@ -267,7 +269,7 @@ export function BarChart({ title, description, labels, series, height = 280, hor
                       textAnchor={horizontal ? 'end' : 'middle'}
                       className={AXIS_TEXT}
                     >
-                      {horizontal && l.length > 16 ? `${l.slice(0, 15)}…` : l}
+                      {j % every ? '' : horizontal && l.length > 16 ? `${l.slice(0, 15)}…` : l}
                     </text>
                   </g>
                 );

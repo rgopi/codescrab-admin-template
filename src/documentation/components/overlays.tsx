@@ -196,6 +196,7 @@ export const overlayDocs: ComponentDoc[] = [
       { name: 'title / description', type: 'ReactNode', description: 'Header; linked with aria-labelledby/-describedby.' },
       { name: 'footer', type: 'ReactNode', description: 'Action buttons.' },
       { name: 'size', type: "'sm' | 'md' | 'lg' | 'xl' | 'full'", default: "'md'", description: 'Width.' },
+      { name: 'backdrop', type: "'blur' | 'dim' | 'transparent' | false", default: "'blur'", description: 'What covers the page. false keeps it visible and ignores clicks outside.' },
       { name: 'position', type: "'center' | 'top'", default: "'center'", description: 'Vertical placement.' },
       { name: 'dismissible', type: 'boolean', default: 'true', description: 'Backdrop click and Escape close it.' },
       { name: 'scrollBody', type: 'boolean', default: 'true', description: 'Long content scrolls inside.' },
@@ -371,7 +372,7 @@ export const overlayDocs: ComponentDoc[] = [
       },
     ],
     props: [
-      { name: 'items', type: 'MenuEntry[]', description: 'Items, labels and dividers.' },
+      { name: 'items', type: 'MenuEntry[]', description: 'Items, labels and dividers. An item with children opens a submenu, and on phones it slides to the next level.' },
       { name: 'trigger', type: '(props, open) => ReactNode', description: 'Spread props onto your trigger element.' },
       { name: 'placement', type: 'Placement', default: "'bottom-start'", description: 'Menu position.' },
     ],

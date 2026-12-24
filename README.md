@@ -76,9 +76,10 @@ The template has three built-in explorers, so you can find what is there without
   - business modules: CRM, HR, point of sale, bookings, school, hospital and an online store
   - builders and tools: import wizard, dashboard, form and filter builders, QR and barcodes, signatures, scheduler
   - workspace: API keys, webhooks, subscription and billing, audit log, email templates
+  - industry pages: market dashboard, building projects, cinema and bus booking, classifieds, news feed, AI chat, workflow studio and four portfolio layouts
 - **Role-based access**: menus, pages and buttons follow the role. **Four languages** (English, Tamil, Hindi, Arabic) for menus, page titles and shared controls.
 - **Installable app** that opens visited pages without a connection, and a **starter version** without the sample pages (`npm run starter -- ../my-app`).
-- **55+ components** and **49 plugins**. The plugins include a date picker, charts, data table, rich text editor, Kanban board, calendar, file manager, an image gallery with lightbox, maps and flags.
+- **60+ components** and **54 plugins**. The plugins include a date picker, charts, data table, rich text editor, Kanban board, calendar, file manager, an image gallery with lightbox, maps and flags.
 - **1,300+ original SVG icons**, including India and religion sets, plus 258 flags and India and world maps.
 - **Indian defaults**: ₹ in lakh and crore, GST (CGST, SGST, IGST), UPI, Indian states and the April to March financial year.
 - **Accessible**: keyboard support, focus management, ARIA roles and visible focus rings throughout.
@@ -584,17 +585,17 @@ Also available: `PolarAreaChart`, `RadarChart`, `ScatterChart` (with bubbles), `
 
 ## 22. Plugins
 
-The plugin explorer at **UI kit → Plugins** (`/ui/plugins`) lists 49 plugins. Each one has a live demo, configuration options, API, usage and source code.
+The plugin explorer at **UI kit → Plugins** (`/ui/plugins`) lists 54 plugins. Each one has a live demo, configuration options, API, usage and source code.
 
 | Category | Plugins |
 |---|---|
 | Date and time | DatePicker, MonthPicker, YearPicker, TimePicker, TimeRangePicker, Calendar |
-| Inputs | ColorPicker, Autocomplete (async), MultiSelect, TagInput |
+| Inputs | ColorPicker, Autocomplete (async), MultiSelect, TagInput, Uploader and UploadModal |
 | Editors | RichTextEditor (sanitized HTML), CodeEditor |
-| Media | ImageCropper, ImageViewer, ImageGallery (grid, masonry, lightbox) |
+| Media | ImageCropper, ImageViewer, ImageGallery (grid, masonry, lightbox), SwipeViewer |
 | Boards and trees | `useDnd` drag and drop, KanbanBoard, TreeView, EventCalendar, FileManager |
-| Builders and tools | ImportWizard, FilterBuilder, DashboardGrid, FormBuilder, QrCode and Barcode, SignaturePad, OrgChart, ResourceScheduler, SplitPane, VirtualList, `emailHtml` |
-| Notifications and dialogs | NotificationCenter, `useDialogs` (confirm, prompt, alert), toast manager |
+| Builders and tools | ImportWizard, FilterBuilder, DashboardGrid, FormBuilder, QrCode and Barcode, SignaturePad, OrgChart, ResourceScheduler, SplitPane, VirtualList, `emailHtml`, FlowBuilder, SeatMap |
+| Notifications and dialogs | NotificationCenter, `useDialogs` (confirm, prompt, alert), toast manager, MessageText |
 | Charts | Line, area, bar, pie, donut, polar area, radar, scatter, bubble, gauge, funnel, sparkline, heatmap, treemap, candlestick |
 | Maps and flags | WorldMap, IndiaMap, VectorMap, Flag |
 | Data | DataTable |
@@ -922,6 +923,44 @@ Everything runs in the browser. Items marked "saved" stay in this browser after 
 | Hospital | `/hospital/patients`, `/appointments`, `/beds`, `/prescriptions` | `src/pages/hospital/data.ts` |
 | Online store | `/shop`, `/shop/cart`, `/shop/checkout` | products and orders of the e-commerce module; cart in `src/pages/shop/cart.ts` (saved) |
 | Workspace | `/workspace/*` | API keys, plan and emails are saved; `audit()` in `src/services/audit.ts` writes the log |
+
+### Industry pages
+
+| Page | Routes | Data and rules |
+|---|---|---|
+| Portfolio | `/portfolio/classic`, `/creative`, `/case-studies`, `/minimal`, `/project/:slug` | `src/pages/portfolio/data.ts`; one list of projects for all four layouts |
+| Market | `/market/overview`, `/watchlist`, `/asset/:symbol`, `/portfolio`, `/alerts` | `src/pages/market/data.ts`; prices are invented and move in the browser |
+| News feed | `/apps/feed` | `src/pages/feed/data.ts` (saved) |
+| AI chat | `/apps/ai-chat` | `src/pages/assistant/data.ts` (saved); answers in `src/services/assistant.ts` |
+| Building projects | `/real-estate/projects`, `/:slug` | `src/pages/realestate/data.ts` |
+| Cinema | `/cinema`, `/cinema/halls` | `src/pages/cinema/data.ts` (saved); halls are seat plans |
+| Bus | `/bus` | `src/pages/bus/data.ts` (bookings saved); buses are seat plans |
+| Classifieds | `/classifieds`, `/classifieds/ad/:id`, `/classifieds/manage` | `src/pages/classifieds/data.ts` (saved); the public site and the admin page share one list |
+| Workflow studio | `/workflows`, `/workflows/:id` | `src/pages/workflows/data.ts` (saved) |
+| Flow builder | `/tools/flow-builder` | `src/plugins/flow/flow.ts` |
+
+**Connect an AI model.** Replace the body of `streamReply()` in `src/services/assistant.ts` with a call to your own server and yield the text as it arrives. The file has an example. Keep the provider's key on the server, never in this project.
+
+**Connect real prices.** Fill `quotes` and return candles from `series()` in `src/pages/market/data.ts`. Remove `startFeed()` and the "Simulated data" note when the prices are real.
+
+The JSON these builders save:
+
+```ts
+// Seat plan (src/plugins/seats/seats.ts), used by the hall builder, cinema and bus
+{ version: 1, id, name, front: 'screen' | 'driver',
+  types: [{ id, label, price, kind: 'seat' | 'accessible' | 'blocked', tone: 1 to 5 }],
+  rows: [{ label: 'A', cells: [{ id: 'A1', type: 'standard' }, null /* aisle */] }] }
+
+// Flow (src/plugins/flow/flow.ts)
+{ version: 1, name, fields: [{ key, label, type }],
+  nodes: [{ id, type, x, y, label, branches?: [{ id, label, when /* rules */, fallback? }] }],
+  edges: [{ id, from, port /* 'out', a branch id, 'approved' or 'rejected' */, to }] }
+
+// Workflow (src/pages/workflows/data.ts)
+{ id, name, status, owner, updated, fields, steps: [{ id, type, name, config, when?, yes?: [], no?: [] }] }
+```
+
+Workflows and flows are only simulated: a test run shows what would happen and sends nothing. Bookings, uploads and enquiries stay in the browser, and booking references are made up.
 
 Know the limits before you go live:
 

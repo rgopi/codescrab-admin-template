@@ -38,6 +38,12 @@ export interface ModalProps {
   position?: 'center' | 'top';
   /** Clicking the backdrop closes the modal. Default true. */
   dismissible?: boolean;
+  /**
+   * What covers the page: `blur` (default), `dim`, `transparent` (nothing is
+   * dimmed, a click outside still closes) or `false` (nothing is dimmed and a
+   * click outside does nothing). Focus stays in the dialog in every case.
+   */
+  backdrop?: 'blur' | 'dim' | 'transparent' | false;
   /** Scroll the body inside the modal instead of the page. */
   scrollBody?: boolean;
   /** Id of an element inside the body that names the dialog, when there is no title. */
@@ -46,7 +52,7 @@ export interface ModalProps {
 }
 
 /** Dialog with focus trap, scroll lock, Escape/backdrop close and enter/exit animation. */
-export function Modal({ open, onClose, title, description, children, footer, size = 'md', position = 'center', dismissible = true, scrollBody = true, labelledBy, className }: ModalProps) {
+export function Modal({ open, onClose, title, description, children, footer, size = 'md', position = 'center', dismissible = true, backdrop = 'blur', scrollBody = true, labelledBy, className }: ModalProps) {
   const { mounted, visible } = usePresence(open);
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -60,8 +66,8 @@ export function Modal({ open, onClose, title, description, children, footer, siz
       <div className={cn('fixed inset-0 z-[70] flex justify-center overflow-y-auto p-4', position === 'center' ? 'items-center' : 'items-start pt-[10vh]')}>
         <div
           aria-hidden="true"
-          onClick={dismissible ? onClose : undefined}
-          className={cn('fixed inset-0 bg-overlay backdrop-blur-[2px] transition-opacity duration-200', visible ? 'opacity-100' : 'opacity-0')}
+          onClick={dismissible && backdrop ? onClose : undefined}
+          className={cn('fixed inset-0 transition-opacity duration-200', (backdrop === 'blur' || backdrop === 'dim') && 'bg-overlay', backdrop === 'blur' && 'backdrop-blur-[2px]', visible ? 'opacity-100' : 'opacity-0')}
         />
         <div
           ref={panelRef}

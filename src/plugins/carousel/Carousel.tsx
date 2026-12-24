@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
+import { EmptyState } from '@/components/feedback/Feedback';
 import { Icon } from '@/icons/Icon';
 import { cn } from '@/utilities/cn';
 
@@ -17,6 +18,12 @@ export interface CarouselProps {
   loop?: boolean;
   arrows?: boolean | 'outside';
   dots?: boolean;
+  /** Show the position as text, such as "2 of 8". */
+  counter?: boolean;
+  /** Controls the first visible slide, for example from thumbnails. */
+  index?: number;
+  /** Shown when there are no slides. */
+  empty?: ReactNode;
   /** Called with the first visible slide. */
   onChange?: (index: number) => void;
   className?: string;
@@ -24,10 +31,10 @@ export interface CarouselProps {
 
 /**
  * Slider built on native scroll snapping, so touch swipes and trackpads work
- * without extra code. Arrow buttons, dots, arrow keys and autoplay drive the
+ * without extra code, plus dragging with the mouse. Arrow buttons, dots, arrow keys and autoplay drive the
  * same scroll position. Works in right-to-left pages.
  */
-export function Carousel({ slides, label, perView = 1, gap = 16, autoplay, loop = true, arrows = true, dots = true, onChange, className }: CarouselProps) {
+export function Carousel({ slides, label, perView = 1, gap = 16, autoplay, loop = true, arrows = true, dots = true, counter, index: wanted, empty, onChange, className }: CarouselProps) {
   const track = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [index, setIndex] = useState(0);
@@ -56,12 +63,58 @@ export function Carousel({ slides, label, perView = 1, gap = 16, autoplay, loop 
     },
     [gap, lastIndex, loop, per],
   );
+  // Follow the controlled index, but not while it only echoes our own scrolling.
+  const reported = useRef(0);
+  useEffect(() => {
+    if (wanted !== undefined && wanted !== reported.current) {
+      reported.current = wanted;
+      goTo(wanted);
+    }
+  }, [wanted, goTo]);
+
+  // Mouse dragging. Touch and trackpads already scroll natively.
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || slides.length <= per || (e.target as HTMLElement).closest('input, textarea, select')) return;
+    drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft, moved: false };
+  };
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    if (!d.moved && Math.abs(dx) < 6) return;
+    if (!d.moved) {
+      d.moved = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      e.currentTarget.style.scrollSnapType = 'none';
+    }
+    e.currentTarget.scrollLeft = d.left - dx;
+  };
+  const endDrag = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    if (!d.moved) {
+      drag.current = null;
+      return;
+    }
+    const el = e.currentTarget;
+    const gone = (Math.abs(el.scrollLeft) - Math.abs(d.left)) / stepSize();
+    const from = Math.round(Math.abs(d.left) / stepSize());
+    // A short pull is enough to change the slide.
+    const to = Math.abs(gone) > 0.15 ? from + Math.sign(gone) * Math.max(1, Math.round(Math.abs(gone))) : from;
+    goTo(Math.min(lastIndex, Math.max(0, to)));
+    setTimeout(() => {
+      el.style.scrollSnapType = '';
+      drag.current = null;
+    }, 350);
+  };
   const onScroll = () => {
     const el = track.current;
     if (!el) return;
     const i = Math.min(lastIndex, Math.round(Math.abs(el.scrollLeft) / stepSize()));
     if (i !== index) {
       setIndex(i);
+      reported.current = i;
       onChange?.(i);
     }
   };
@@ -87,6 +140,7 @@ export function Carousel({ slides, label, perView = 1, gap = 16, autoplay, loop 
       <Icon name={d < 0 ? 'chevron-left' : 'chevron-right'} size={18} className="rtl:rotate-180" />
     </button>
   );
+  if (!slides.length) return <div className={className}>{empty ?? <EmptyState icon="images" title="No slides yet" description="Slides show here once there is something to display." />}</div>;
   const showArrows = !!arrows && slides.length > per;
 
   return (
@@ -107,6 +161,18 @@ export function Carousel({ slides, label, perView = 1, gap = 16, autoplay, loop 
           role="group"
           aria-label={`${label}, slides`}
           onScroll={onScroll}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onDragStart={(e) => e.preventDefault()}
+          onClickCapture={(e) => {
+            // The click that ends a drag must not open the slide's link.
+            if (drag.current?.moved) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+          }}
           onKeyDown={(e) => {
             if (e.target !== e.currentTarget) return;
             const rtl = getComputedStyle(e.currentTarget).direction === 'rtl';
@@ -135,7 +201,7 @@ export function Carousel({ slides, label, perView = 1, gap = 16, autoplay, loop 
         </div>
         {showArrows && arrow(1)}
       </div>
-      {(dots || autoplay) && slides.length > per && (
+      {(dots || autoplay || counter) && slides.length > per && (
         <div className="mt-3 flex items-center justify-center gap-1">
           {dots &&
             Array.from({ length: lastIndex + 1 }, (_, i) => (
@@ -143,6 +209,7 @@ export function Carousel({ slides, label, perView = 1, gap = 16, autoplay, loop 
                 <span className={cn('h-2 rounded-full transition-all', i === index ? 'w-5 bg-primary' : 'w-2 bg-border-strong')} />
               </button>
             ))}
+          {counter && <span role="status" className="mx-2 text-sm text-fg-muted tabular-nums">{index + 1} of {lastIndex + 1}</span>}
           {!!autoplay && (
             <button type="button" aria-label={stopped ? 'Play slides' : 'Pause slides'} onClick={() => setStopped(!stopped)} className="ms-2 grid size-7 place-items-center rounded-full text-fg-muted hover:bg-surface-muted hover:text-fg">
               <Icon name={stopped ? 'play' : 'pause'} size={14} />

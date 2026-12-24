@@ -27,6 +27,10 @@ export type MenuEntry =
       disabled?: boolean;
       /** Makes the item a checkable menu item. */
       checked?: boolean;
+      /** Opens a submenu, to any depth. On phones it replaces the list and gets a "Back" row. */
+      children?: MenuEntry[];
+      /** Runs onSelect without closing the menu. */
+      keepOpen?: boolean;
       onSelect?: () => void;
     }
   | { type: 'divider'; id: string }
@@ -40,13 +44,27 @@ interface MenuListProps {
   onClose: (reason: 'select' | 'escape' | 'tab') => void;
   id?: string;
   labelledBy?: string;
+  label?: string;
   className?: string;
   style?: React.CSSProperties;
   menuRef?: Ref<HTMLDivElement>;
 }
 
-/** Keyboard-accessible list of menu items (role="menu"). */
-export function MenuList({ items, onClose, id, labelledBy, className, style, menuRef }: MenuListProps) {
+/** Keyboard-accessible list of menu items (role="menu"), with submenus. Right arrow opens a submenu and Left arrow leaves it. */
+export function MenuList({ items: allItems, onClose, id, labelledBy, label, className, style, menuRef }: MenuListProps) {
+  const [trail, setTrail] = useState<string[]>([]);
+  const [sub, setSub] = useState<number | null>(null);
+  // Phones have no room for a menu beside the menu, so the submenu takes its place.
+  const narrow = typeof window !== 'undefined' && window.innerWidth < 640;
+  let items = allItems;
+  let parent: ItemEntry | undefined;
+  for (const step of trail) {
+    const found = items.find((e): e is ItemEntry => isItem(e) && e.id === step);
+    if (!found?.children) break;
+    parent = found;
+    items = found.children;
+  }
+  if (parent) items = [{ id: 'menu-back', label: 'Back', description: parent.label, icon: 'arrow-left', keepOpen: true, onSelect: () => setTrail((t) => t.slice(0, -1)) }, { type: 'divider', id: 'menu-back-line' }, ...items];
   const listRef = useRef<HTMLDivElement | null>(null);
   const [active, setActive] = useState(-1);
   const enabled = items.map((e, i) => (isItem(e) && !e.disabled ? i : -1)).filter((i) => i >= 0);
@@ -56,7 +74,7 @@ export function MenuList({ items, onClose, id, labelledBy, className, style, men
     setActive(enabled[0] ?? -1);
     listRef.current?.focus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [trail]);
 
   useEffect(() => {
     if (active >= 0) listRef.current?.querySelector<HTMLElement>(`[data-menu-index="${active}"]`)?.focus();
@@ -68,9 +86,22 @@ export function MenuList({ items, onClose, id, labelledBy, className, style, men
     if (next !== undefined) setActive(next);
   };
 
-  const select = (entry: ItemEntry) => {
+  const openSub = (i: number) => {
+    const entry = items[i] as ItemEntry;
     if (entry.disabled) return;
-    onClose('select');
+    if (narrow) setTrail((t) => [...t, entry.id]);
+    else setSub(i);
+  };
+  const closeSub = () => {
+    const i = sub;
+    setSub(null);
+    if (i !== null) listRef.current?.querySelector<HTMLElement>(`[data-menu-index="${i}"]`)?.focus();
+  };
+
+  const select = (entry: ItemEntry, i: number) => {
+    if (entry.disabled) return;
+    if (entry.children) return openSub(i);
+    if (!entry.keepOpen) onClose('select');
     entry.onSelect?.();
   };
 
@@ -84,6 +115,19 @@ export function MenuList({ items, onClose, id, labelledBy, className, style, men
         e.preventDefault();
         move(-1);
         break;
+      case 'ArrowRight':
+      case 'ArrowLeft': {
+        const forward = (e.key === 'ArrowRight') !== (document.documentElement.dir === 'rtl');
+        const entry = items[active];
+        if (forward && entry && isItem(entry) && entry.children) {
+          e.preventDefault();
+          openSub(active);
+        } else if (!forward && trail.length) {
+          e.preventDefault();
+          setTrail((t) => t.slice(0, -1));
+        }
+        break;
+      }
       case 'Home':
         e.preventDefault();
         setActive(enabled[0] ?? -1);
@@ -121,6 +165,7 @@ export function MenuList({ items, onClose, id, labelledBy, className, style, men
       id={id}
       role="menu"
       aria-labelledby={labelledBy}
+      aria-label={label}
       tabIndex={-1}
       onKeyDown={onKeyDown}
       style={style}
@@ -144,16 +189,23 @@ export function MenuList({ items, onClose, id, labelledBy, className, style, men
             role={checkable ? 'menuitemcheckbox' : 'menuitem'}
             aria-checked={checkable ? entry.checked : undefined}
             aria-disabled={entry.disabled || undefined}
+            aria-haspopup={entry.children ? 'menu' : undefined}
+            aria-expanded={entry.children ? sub === i : undefined}
             tabIndex={-1}
             data-menu-index={i}
-            onClick={() => select(entry)}
+            onClick={() => select(entry, i)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                select(entry);
+                e.stopPropagation();
+                select(entry, i);
               }
             }}
-            onMouseMove={() => !entry.disabled && active !== i && setActive(i)}
+            onMouseMove={() => {
+              if (entry.disabled) return;
+              if (sub !== null && sub !== i) setSub(null);
+              if (active !== i && sub !== i) setActive(i);
+            }}
             className={cn(
               'flex cursor-pointer items-center gap-2.5 rounded-control px-2.5 py-1.5 text-sm outline-none',
               entry.disabled && 'cursor-not-allowed opacity-50',
@@ -170,9 +222,43 @@ export function MenuList({ items, onClose, id, labelledBy, className, style, men
               {entry.description && <span className="block truncate text-xs text-fg-subtle">{entry.description}</span>}
             </span>
             {entry.shortcut && <kbd className="ms-4 font-mono text-xs text-fg-subtle">{entry.shortcut}</kbd>}
+            {entry.children && <Icon name="chevron-right" size={15} className="ms-2 shrink-0 text-fg-subtle rtl:rotate-180" />}
           </div>
         );
       })}
+      {sub !== null && (items[sub] as ItemEntry | undefined)?.children && (
+        <SubMenu key={sub} label={(items[sub] as ItemEntry).label} items={(items[sub] as ItemEntry).children!} anchor={() => listRef.current?.querySelector<HTMLElement>(`[data-menu-index="${sub}"]`) ?? null} onBack={closeSub} onClose={onClose} />
+      )}
+    </div>
+  );
+}
+
+/** A menu beside its parent item. It stays inside the parent menu in the page, so a click in it is not a click outside. */
+function SubMenu({ label, items, anchor, onBack, onClose }: { label: string; items: MenuEntry[]; anchor: () => HTMLElement | null; onBack: () => void; onClose: MenuListProps['onClose'] }) {
+  const anchorRef = useRef<HTMLElement | null>(anchor());
+  const ref = useRef<HTMLDivElement | null>(null);
+  const pos = useFloating(anchorRef, ref, true, 'right-start');
+  return (
+    <div
+      role="none"
+      onKeyDown={(e) => {
+        const back = (e.key === 'ArrowLeft') !== (document.documentElement.dir === 'rtl') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight');
+        // The submenu handled this key already. Only "back" and Escape return to the parent.
+        e.stopPropagation();
+        if (back && !e.defaultPrevented) {
+          e.preventDefault();
+          onBack();
+        }
+      }}
+    >
+      <MenuList
+        menuRef={ref}
+        items={items}
+        label={label}
+        onClose={(reason) => (reason === 'escape' ? onBack() : onClose(reason))}
+        className={cn('fixed', !pos && 'opacity-0')}
+        style={pos ? { top: pos.top, left: pos.left } : { top: 0, left: 0 }}
+      />
     </div>
   );
 }

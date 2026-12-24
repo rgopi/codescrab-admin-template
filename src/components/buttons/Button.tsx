@@ -21,6 +21,10 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   iconOnly?: boolean;
   loading?: boolean;
   loadingText?: ReactNode;
+  /** `line` keeps the icon and label and runs a line along the bottom edge. Default "spinner". */
+  loadingStyle?: 'spinner' | 'line';
+  /** With `loadingStyle="line"`: percent done, 0 to 100. Leave it out when the length is unknown. */
+  progress?: number;
   block?: boolean;
 }
 
@@ -65,29 +69,43 @@ export function buttonClass({
 
 /**
  * Button with tones, variants, sizes, shapes, icons and a loading state.
- * While `loading`, it is disabled and shows a spinner (aria-busy).
+ * While `loading`, it is disabled (so it cannot be pressed twice) and shows a
+ * spinner, or a line along the bottom edge with `loadingStyle="line"`.
  */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { tone, variant, size = 'md', shape, icon, iconEnd, iconOnly, loading, loadingText, block, className, children, disabled, type = 'button', ...rest },
+  { tone, variant, size = 'md', shape, icon, iconEnd, iconOnly, loading, loadingText, loadingStyle = 'spinner', progress, block, className, children, disabled, type = 'button', ...rest },
   ref,
 ) {
   const iconPx = ICON_SIZE[size];
+  const line = !!loading && loadingStyle === 'line';
+  const done = progress === undefined ? undefined : Math.round(Math.min(100, Math.max(0, progress)));
   return (
     <button
       ref={ref}
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={cn(buttonClass({ tone, variant, size, shape, iconOnly, block }), className)}
+      className={cn(buttonClass({ tone, variant, size, shape, iconOnly, block }), line && 'relative overflow-hidden disabled:opacity-100!', className)}
       {...rest}
     >
-      {loading ? (
+      {loading && !line ? (
         <Spinner size={size === 'xs' || size === 'sm' ? 'xs' : 'sm'} label="" className="shrink-0" />
       ) : (
         icon && <Icon name={icon} size={iconPx} className="shrink-0" />
       )}
       {!iconOnly && (loading && loadingText ? loadingText : children)}
       {iconEnd && !iconOnly && <Icon name={iconEnd} size={iconPx} className="shrink-0 rtl:-scale-x-100" />}
+      {line && (
+        <>
+          <span className="sr-only">{done === undefined ? ', working' : `, ${done}% done`}</span>
+          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-current/20">
+            <span
+              className={cn('block h-full bg-current', done === undefined ? 'absolute w-1/3 animate-indeterminate motion-reduce:left-0 motion-reduce:w-full motion-reduce:animate-none' : 'transition-[width] duration-200 motion-reduce:transition-none')}
+              style={done === undefined ? undefined : { width: `${done}%` }}
+            />
+          </span>
+        </>
+      )}
     </button>
   );
 });

@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Button } from '@/components/buttons/Button';
 import { Input } from '@/components/forms/Input';
-import { Modal } from '@/components/modals/Modal';
+import { Modal, type ModalProps } from '@/components/modals/Modal';
 import { Icon } from '@/icons/Icon';
 import { cn } from '@/utilities/cn';
 
@@ -15,6 +15,16 @@ export interface ConfirmOptions {
   tone?: DialogTone;
   /** Ask the user to type this text before the confirm button turns on (for destructive actions). */
   requireText?: string;
+  /**
+   * Work to finish before the dialog closes. The buttons are off meanwhile.
+   * If it throws, the message is shown and the dialog stays open.
+   */
+  onConfirm?: () => void | Promise<void>;
+  /** Icon name. Follows the tone by default. */
+  icon?: string;
+  /** Close with Escape or a click outside. Default true. */
+  dismissible?: boolean;
+  backdrop?: ModalProps['backdrop'];
 }
 
 export interface PromptOptions {
@@ -33,6 +43,10 @@ export interface AlertOptions {
   message?: ReactNode;
   tone?: DialogTone;
   okLabel?: string;
+  /** Icon name. Follows the tone by default. */
+  icon?: string;
+  dismissible?: boolean;
+  backdrop?: ModalProps['backdrop'];
 }
 
 export interface DialogApi {
@@ -61,6 +75,7 @@ function DialogView({ entry, onDone }: { entry: Entry; onDone: (value: unknown) 
   const [open, setOpen] = useState(true);
   const [value, setValue] = useState(entry.kind === 'prompt' ? (entry.o.defaultValue ?? '') : '');
   const [error, setError] = useState<string>();
+  const [busy, setBusy] = useState(false);
   const result = useRef<unknown>(entry.kind === 'confirm' ? false : entry.kind === 'prompt' ? null : undefined);
   const close = (v?: unknown) => {
     if (v !== undefined) result.current = v;
@@ -71,30 +86,43 @@ function DialogView({ entry, onDone }: { entry: Entry; onDone: (value: unknown) 
   const tone: DialogTone = entry.kind === 'prompt' ? 'primary' : (entry.o.tone ?? (entry.kind === 'confirm' ? 'danger' : 'info'));
   const blocked = entry.kind === 'confirm' && !!entry.o.requireText && value !== entry.o.requireText;
 
-  const submit = () => {
+  const submit = async () => {
+    if (busy) return;
     if (entry.kind === 'prompt') {
       const err = entry.o.validate?.(value);
       if (err) return setError(err);
       return close(value);
     }
     if (blocked) return;
+    if (entry.kind === 'confirm' && entry.o.onConfirm) {
+      setError(undefined);
+      setBusy(true);
+      try {
+        await entry.o.onConfirm();
+      } catch (e) {
+        setBusy(false);
+        return setError(e instanceof Error && e.message ? e.message : 'That did not work. Try again.');
+      }
+    }
     close(entry.kind === 'confirm' ? true : undefined);
   };
 
   return (
     <Modal
       open={open}
-      onClose={() => close()}
+      onClose={() => !busy && close()}
+      dismissible={!busy && (entry.kind === 'prompt' || entry.o.dismissible !== false)}
+      backdrop={entry.kind === 'prompt' ? undefined : entry.o.backdrop}
       size="sm"
       labelledBy={`dlg-title-${entry.id}`}
       footer={
         <div className="flex justify-end gap-2">
           {entry.kind !== 'alert' && (
-            <Button variant="outline" onClick={() => close()}>
+            <Button variant="outline" disabled={busy} onClick={() => close()}>
               {(entry.kind === 'confirm' && entry.o.cancelLabel) || 'Cancel'}
             </Button>
           )}
-          <Button tone={tone === 'primary' || tone === 'info' ? 'primary' : tone} disabled={blocked} onClick={submit}>
+          <Button tone={tone === 'primary' || tone === 'info' ? 'primary' : tone} disabled={blocked} loading={busy} onClick={() => void submit()}>
             {entry.kind === 'alert' ? (entry.o.okLabel ?? 'OK') : (entry.o.confirmLabel ?? (entry.kind === 'prompt' ? 'Save' : 'Confirm'))}
           </Button>
         </div>
@@ -103,12 +131,12 @@ function DialogView({ entry, onDone }: { entry: Entry; onDone: (value: unknown) 
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          submit();
+          void submit();
         }}
         className="flex gap-4"
       >
         <span className={cn('grid size-10 shrink-0 place-items-center rounded-full', ICON_BG[tone])}>
-          <Icon name={entry.kind === 'prompt' ? 'pencil' : ICON[tone]} size={20} />
+          <Icon name={entry.kind === 'prompt' ? 'pencil' : (entry.o.icon ?? ICON[tone])} size={20} />
         </span>
         <div className="min-w-0 flex-1">
           <h2 id={`dlg-title-${entry.id}`} className="text-base font-semibold text-fg">{entry.o.title}</h2>
@@ -142,6 +170,7 @@ function DialogView({ entry, onDone }: { entry: Entry; onDone: (value: unknown) 
               <Input autoFocus value={value} onChange={(e) => setValue(e.target.value)} autoComplete="off" />
             </label>
           )}
+          {entry.kind === 'confirm' && error && <p role="alert" className="mt-3 text-sm text-danger-soft-fg">{error}</p>}
           <button type="submit" hidden />
         </div>
       </form>

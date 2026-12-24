@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type DragEvent } from 'react';
 import { Icon } from '@/icons/Icon';
 import { useFieldControl } from './Field';
 import { cn } from '@/utilities/cn';
+import { matchesAccept } from '@/plugins/upload/uploads';
 import { formatBytes } from '@/utilities/format';
 
 /** Styled native file input. */
@@ -70,10 +71,6 @@ export interface DropzoneProps {
   onChange?: (files: File[]) => void;
   className?: string;
 }
-
-const matchesAccept = (file: File, accept?: string[]) =>
-  !accept?.length ||
-  accept.some((a) => (a.endsWith('/*') ? file.type.startsWith(a.slice(0, -1)) : a.startsWith('.') ? file.name.toLowerCase().endsWith(a) : file.type === a));
 
 /** Drag-and-drop uploader with type/size validation, previews, progress and remove. */
 export function Dropzone({ accept, maxSize = 5 * 1024 * 1024, maxFiles = 10, simulateUpload = true, onChange, className }: DropzoneProps) {
