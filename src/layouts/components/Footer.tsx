@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { isRegistered } from '@/configuration/pages';
 import { useLayout } from '@/hooks/useLayout';
+import { useI18n } from '@/i18n';
 import { cn } from '@/utilities/cn';
 
 const LINKS = [
@@ -12,6 +13,7 @@ const LINKS = [
 
 export function Footer() {
   const { settings } = useLayout();
+  const { t } = useI18n();
   return (
     <footer
       className={cn(
@@ -21,12 +23,12 @@ export function Footer() {
     >
       <div className="flex flex-col items-center justify-between gap-2 sm:flex-row">
         <p>
-          © {new Date().getFullYear()} <span className="font-medium text-fg">CodeScrab Admin</span>. Built with Tailwind CSS.
+          © {new Date().getFullYear()} <span className="font-medium text-fg">CodeScrab Admin</span>. {t('Built with Tailwind CSS.')}
         </p>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-1">
           {LINKS.filter((l) => isRegistered(l.path)).map((l) => (
             <Link key={l.path} to={l.path} className="hover:text-link">
-              {l.label}
+              {t(l.label)}
             </Link>
           ))}
         </nav>

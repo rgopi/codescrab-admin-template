@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button, buttonClass } from '@/components/buttons/Button';
 import { Input } from '@/components/forms/Input';
+import { isRegistered } from '@/configuration/pages';
 import { Icon } from '@/icons/Icon';
 import { CodeArt, StatusShell } from './StatusShell';
 
@@ -26,7 +27,7 @@ export function ErrorPage({ code, title, message, tone = 'primary', extra, searc
         <CodeArt code={code} tone={tone} />
         <h1 className="mt-4 text-3xl font-bold tracking-tight text-fg">{title}</h1>
         <p className="mt-3 text-fg-muted">{message}</p>
-        {search && (
+        {search && isRegistered('/pages/search') && (
           <form
             role="search"
             className="mx-auto mt-6 flex max-w-sm gap-2"

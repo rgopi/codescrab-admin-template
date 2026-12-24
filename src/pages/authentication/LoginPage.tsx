@@ -7,6 +7,7 @@ import { Input, PasswordInput } from '@/components/forms/Input';
 import { rules, useForm, type Schema } from '@/components/forms/validation';
 import { Alert } from '@/components/feedback/Feedback';
 import { useToast } from '@/components/feedback/Toast';
+import { useI18n } from '@/i18n';
 import { HOME_PATH } from '@/configuration/routes';
 import { AuthFooter, AuthHeading, DemoHint, fakeRequest, OrDivider, SocialButtons, TextLink } from './kit';
 
@@ -17,6 +18,7 @@ const schema: Schema<Values> = {
 };
 
 export default function LoginPage() {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const toast = useToast();
   const [params] = useSearchParams();
@@ -43,7 +45,7 @@ export default function LoginPage() {
 
   return (
     <>
-      <AuthHeading title="Sign in" description="Welcome back. Sign in to your CodeScrab workspace." />
+      <AuthHeading title={t('Sign in')} description={t('Welcome back. Sign in to your CodeScrab workspace.')} />
       {params.get('reason') === 'expired' && (
         <Alert tone="warning" className="mb-5">
           Your session expired. Sign in again to continue where you left off.
@@ -56,24 +58,24 @@ export default function LoginPage() {
       )}
 
       <SocialButtons action="Sign in" onSelect={(p) => toast.info(`${p} sign-in`, 'Connect your identity provider in the auth service to enable this.')} />
-      <OrDivider>or sign in with email</OrDivider>
+      <OrDivider>{t('or sign in with email')}</OrDivider>
 
       <form noValidate onSubmit={submit} className="grid gap-4">
-        <Field label="Email" required error={form.error('email')}>
+        <Field label={t('Email')} required error={form.error('email')}>
           <Input {...form.bind('email')} type="email" icon="mail" autoComplete="username" placeholder="gopi@yourdomain.com" autoFocus />
         </Field>
-        <Field label="Password" required error={form.error('password')}>
+        <Field label={t('Password')} required error={form.error('password')}>
           <PasswordInput {...form.bind('password')} icon="lock" autoComplete="current-password" disabled={attempts >= 3} />
         </Field>
         <div className="flex items-center justify-between gap-3">
-          <Checkbox label="Keep me signed in" checked={form.values.remember} onChange={(e) => form.setValue('remember', e.target.checked)} />
-          <TextLink to="/auth/forgot-password" className="text-sm">Forgot password?</TextLink>
+          <Checkbox label={t('Keep me signed in')} checked={form.values.remember} onChange={(e) => form.setValue('remember', e.target.checked)} />
+          <TextLink to="/auth/forgot-password" className="text-sm">{t('Forgot password?')}</TextLink>
         </div>
         <Button type="submit" block size="lg" loading={form.submitting} loadingText="Signing in" disabled={attempts >= 3}>
-          Sign in
+          {t('Sign in')}
         </Button>
         <Button variant="ghost" tone="secondary" block icon="otp" onClick={() => navigate('/auth/otp')}>
-          Sign in with a one-time code
+          {t('Sign in with a one-time code')}
         </Button>
       </form>
 

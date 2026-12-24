@@ -4,6 +4,9 @@ import { CommandPalette } from '@/components/navigation/CommandPalette';
 import { Logo } from '@/components/navigation/Logo';
 import { getPage } from '@/configuration/pages';
 import { useLayout } from '@/hooks/useLayout';
+import { useI18n } from '@/i18n';
+import { Icon } from '@/icons/Icon';
+import { useAppState } from '@/services/offline';
 import { cn } from '@/utilities/cn';
 import { Customizer } from './components/Customizer';
 import { Footer } from './components/Footer';
@@ -33,6 +36,8 @@ function PageLoading() {
 export default function AppLayout() {
   const { settings, mobileOpen, setMobileOpen } = useLayout();
   const { pathname } = useLocation();
+  const { online } = useAppState();
+  const { t } = useI18n();
   const vertical = settings.layout === 'vertical';
   const compact = vertical && settings.sidebarCompact;
   const sidebarBar = settings.sidebarColor !== 'default' ? settings.sidebarColor : undefined;
@@ -92,6 +97,12 @@ export default function AppLayout() {
         <div className="flex min-w-0 flex-1 flex-col">
           <Navbar brand={!vertical ? <Logo className="me-2 hidden text-navbar-fg lg:flex" /> : undefined} />
           {!vertical && <HorizontalMenu />}
+          {!online && (
+            <p role="status" className="flex items-center justify-center gap-2 border-b border-border bg-warning-soft px-4 py-2 text-center text-sm text-warning-soft-fg">
+              <Icon name="cloud-off" size={16} className="shrink-0" />
+              {t('You are offline. Pages you opened before still work.')}
+            </p>
+          )}
           <main id="main-content" tabIndex={-1} className="flex-1 px-4 py-6 focus:outline-none sm:px-6 lg:px-8">
             <Suspense fallback={<PageLoading />}>
               <Outlet />

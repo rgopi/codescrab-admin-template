@@ -3,8 +3,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import type { NavItem, NavSection } from '@/configuration/navigation';
 import { useLayout } from '@/hooks/useLayout';
 import { useNavigation } from '@/hooks/useNavigation';
+import { useI18n } from '@/i18n';
 import { Icon } from '@/icons/Icon';
 import { Logo } from '@/components/navigation/Logo';
+import { roleById, useRole } from '@/services/access';
 import { currentUser } from '@/services/session';
 import { cn } from '@/utilities/cn';
 import { SidebarNav } from './SidebarNav';
@@ -33,6 +35,8 @@ function flatten(sections: NavSection[]): FlatLink[] {
 export function Sidebar({ compact, onClose }: { compact: boolean; onClose?: () => void }) {
   const { sections, pathname } = useNavigation();
   const { settings, update, setCustomizerOpen } = useLayout();
+  const { t } = useI18n();
+  const role = t(roleById(useRole()).name);
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
@@ -50,7 +54,7 @@ export function Sidebar({ compact, onClose }: { compact: boolean; onClose?: () =
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close menu"
+            aria-label={t('Close menu')}
             className="ms-auto grid size-9 place-items-center rounded-control text-sidebar-fg hover:bg-sidebar-hover"
           >
             <Icon name="close" />
@@ -75,8 +79,8 @@ export function Sidebar({ compact, onClose }: { compact: boolean; onClose?: () =
         <div className="px-2 pt-3">
           <button
             type="button"
-            aria-label="Search menu"
-            title="Search menu"
+            aria-label={t('Search menu')}
+            title={t('Search menu')}
             onClick={() => update({ sidebarCompact: false })}
             className="mx-auto grid size-10 place-items-center rounded-control text-sidebar-fg hover:bg-sidebar-hover"
           >
@@ -86,7 +90,7 @@ export function Sidebar({ compact, onClose }: { compact: boolean; onClose?: () =
       ) : (
         <div className="px-3 pt-3">
           <label className="relative block">
-            <span className="sr-only">Search menu</span>
+            <span className="sr-only">{t('Search menu')}</span>
             <Icon name="search" size={16} className="pointer-events-none absolute start-2.5 top-1/2 -translate-y-1/2 text-sidebar-fg-muted" />
             <input
               ref={searchRef}
@@ -101,7 +105,7 @@ export function Sidebar({ compact, onClose }: { compact: boolean; onClose?: () =
                   setQuery('');
                 }
               }}
-              placeholder="Search menu…"
+              placeholder={t('Search menu…')}
               className="h-9 w-full rounded-control border border-sidebar-border bg-transparent ps-8 pe-3 text-sm text-sidebar-fg placeholder:text-sidebar-fg-muted focus:border-sidebar-active-fg focus:outline-none"
             />
           </label>
@@ -127,7 +131,7 @@ export function Sidebar({ compact, onClose }: { compact: boolean; onClose?: () =
               ))}
             </ul>
           ) : (
-            <p className="px-3 py-6 text-center text-sm text-sidebar-fg-muted">No menu items match “{query}”.</p>
+            <p className="px-3 py-6 text-center text-sm text-sidebar-fg-muted">{t('No menu items match “{query}”.', { query })}</p>
           )
         ) : (
           <SidebarNav sections={sections} pathname={pathname} compact={compact} />
@@ -139,14 +143,14 @@ export function Sidebar({ compact, onClose }: { compact: boolean; onClose?: () =
         <div className={cn('flex items-center gap-3', compact && 'justify-center')}>
           <span
             className="grid size-9 shrink-0 place-items-center rounded-full bg-sidebar-active text-sm font-semibold text-sidebar-active-fg"
-            title={compact ? `${currentUser.name}, ${currentUser.role}` : undefined}
+            title={compact ? `${currentUser.name}, ${role}` : undefined}
           >
             {currentUser.initials}
           </span>
           {!compact && (
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-sidebar-fg">{currentUser.name}</p>
-              <p className="truncate text-xs text-sidebar-fg-muted">{currentUser.role}</p>
+              <p className="truncate text-xs text-sidebar-fg-muted">{role}</p>
             </div>
           )}
           {!compact && (

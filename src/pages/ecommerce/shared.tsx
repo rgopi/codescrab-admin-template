@@ -11,11 +11,12 @@ import { Field } from '@/components/forms/Field';
 import { Input, Select, Textarea } from '@/components/forms/Input';
 import { Modal } from '@/components/modals/Modal';
 import { PageHeader } from '@/components/navigation/PageHeader';
-import { Dropdown } from '@/components/overlays/Menu';
+import { Dropdown, type MenuEntry } from '@/components/overlays/Menu';
 import { Icon } from '@/icons/Icon';
 import { DataTable, type DataColumn } from '@/plugins/datatable/DataTable';
 import { useDialogs } from '@/plugins/overlays/DialogManager';
 import { cn } from '@/utilities/cn';
+import { createStore, useStore, type Store } from '@/utilities/store';
 import { softStatic, type Tone } from '@/utilities/tones';
 import { inr } from '../dashboards/kit';
 import { categoryById, type OrderStatus, type PaymentStatus, type Product } from './data';
@@ -130,7 +131,12 @@ export interface EntityManagerProps<T extends { id: string }> {
   /** Singular noun, such as "coupon". */
   noun: string;
   icon: string;
-  initial: T[];
+  /** First rows, when the page keeps its own list. */
+  initial?: T[];
+  /** Shared list, when other pages use the same records. */
+  store?: Store<T[]>;
+  /** More entries in the menu of each row. */
+  rowActions?: (row: T) => MenuEntry[];
   columns: DataColumn<T>[];
   fields: FieldDef<T>[];
   /** Values for a new record. */
@@ -150,10 +156,12 @@ export interface EntityManagerProps<T extends { id: string }> {
  * export, and add, edit and delete through a modal form. Used by categories,
  * brands, coupons, gift cards, shipping zones and similar pages.
  */
-export function EntityManager<T extends { id: string }>({ title, description, noun, icon, initial, columns, fields, blank, stats, validate, before, exportFileName, embedded }: EntityManagerProps<T>) {
+export function EntityManager<T extends { id: string }>({ title, description, noun, icon, initial = [], store, rowActions, columns, fields, blank, stats, validate, before, exportFileName, embedded }: EntityManagerProps<T>) {
   const toast = useToast();
   const dialogs = useDialogs();
-  const [rows, setRows] = useState<T[]>(initial);
+  const [list] = useState(() => store ?? createStore<T[]>(initial));
+  const rows = useStore(list);
+  const setRows = (change: (rows: T[]) => T[]) => list.set(change(list.get()));
   const [editing, setEditing] = useState<T | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const isNew = editing ? !rows.some((r) => r.id === editing.id) : false;
@@ -162,10 +170,10 @@ export function EntityManager<T extends { id: string }>({ title, description, no
     setErrors({});
     setEditing(row ? { ...row } : ({ ...blank, id: `new-${Date.now()}` } as T));
   };
-  const remove = async (list: T[], clear?: () => void) => {
-    const what = list.length === 1 ? `this ${noun}` : `${list.length} ${noun}s`;
+  const remove = async (gone: T[], clear?: () => void) => {
+    const what = gone.length === 1 ? `this ${noun}` : `${gone.length} ${noun}s`;
     if (!(await dialogs.confirm({ title: `Delete ${what}?`, message: 'This cannot be undone.', confirmLabel: 'Delete' }))) return;
-    setRows((r) => r.filter((x) => !list.includes(x)));
+    setRows((r) => r.filter((x) => !gone.includes(x)));
     clear?.();
     toast.success(`Deleted ${what}`);
   };
@@ -202,6 +210,7 @@ export function EntityManager<T extends { id: string }>({ title, description, no
               items={[
                 { id: 'edit', label: 'Edit', icon: 'edit', onSelect: () => open(row) },
                 { id: 'dup', label: 'Duplicate', icon: 'copy', onSelect: () => open({ ...row, id: `new-${Date.now()}` }) },
+                ...(rowActions?.(row) ?? []),
                 { type: 'divider', id: 'd' },
                 { id: 'delete', label: 'Delete', icon: 'trash', danger: true, onSelect: () => void remove([row]) },
               ]}
@@ -216,7 +225,7 @@ export function EntityManager<T extends { id: string }>({ title, description, no
       },
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [columns],
+    [columns, rowActions],
   );
 
   return (

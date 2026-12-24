@@ -4,6 +4,8 @@ import { LISTED_PAGES } from '@/configuration/pages';
 import { THEMES } from '@/configuration/theme.config';
 import { useLayout } from '@/hooks/useLayout';
 import { useTheme } from '@/hooks/useTheme';
+import { useCanOpen } from '@/services/access';
+import { useI18n } from '@/i18n';
 import { Icon } from '@/icons/Icon';
 import { cn } from '@/utilities/cn';
 
@@ -21,6 +23,8 @@ interface Command {
 export function CommandPalette() {
   const { paletteOpen, setPaletteOpen, settings, update, setCustomizerOpen } = useLayout();
   const { setTheme, setMode } = useTheme();
+  const { t } = useI18n();
+  const canOpen = useCanOpen();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [index, setIndex] = useState(0);
@@ -31,13 +35,13 @@ export function CommandPalette() {
 
   const commands = useMemo<Command[]>(
     () => [
-      ...LISTED_PAGES.map((p) => ({
+      ...LISTED_PAGES.filter((p) => canOpen(p.path)).map((p) => ({
         id: `page:${p.path}`,
         group: 'Pages' as const,
-        label: p.title,
+        label: t(p.title),
         hint: p.category,
         icon: p.icon ?? 'file',
-        keywords: `${p.description} ${p.keywords?.join(' ') ?? ''} ${p.path}`,
+        keywords: `${p.description} ${p.keywords?.join(' ') ?? ''} ${p.path} ${p.title}`,
         run: () => navigate(p.path),
       })),
       ...THEMES.map((t) => ({
@@ -85,7 +89,9 @@ export function CommandPalette() {
       },
       { id: 'layout:customizer', group: 'Layout', label: 'Open layout customizer', icon: 'sliders', keywords: 'settings options', run: () => setCustomizerOpen(true) },
     ],
-    [navigate, setTheme, setMode, settings, update, setCustomizerOpen],
+    // `t` and `canOpen` only matter when the palette opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [paletteOpen, navigate, setTheme, setMode, settings, update, setCustomizerOpen],
   );
 
   const results = useMemo(() => {

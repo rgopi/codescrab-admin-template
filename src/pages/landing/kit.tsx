@@ -28,10 +28,10 @@ export interface LandingFrameProps {
 /** Website shell: sticky navigation, theme controls, skip link and footer. */
 export function LandingFrame({ brand, links, actions, footer, children }: LandingFrameProps) {
   return (
-    <div id="top" className="min-h-screen bg-surface text-fg">
+    <div id="top" className="flex min-h-screen flex-col bg-surface text-fg">
       <a href="#content" className="fixed start-3 top-3 z-[70] -translate-y-20 rounded-control bg-primary px-4 py-2 text-sm font-medium text-on-primary focus:translate-y-0">Skip to content</a>
       <SiteNavbar brand={<Brand {...brand} />} links={links} align="center" sticky actions={<><ModeToggle showLabels={false} />{actions}</>} />
-      <main id="content">{children}</main>
+      <main id="content" className="flex-1">{children}</main>
       <footer className="border-t border-border bg-surface-muted">
         <div className="mx-auto grid max-w-6xl gap-8 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>

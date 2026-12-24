@@ -5,6 +5,7 @@ import { AvatarGroup } from '@/components/data/Display';
 import { Alert, Badge } from '@/components/feedback/Feedback';
 import { useToast } from '@/components/feedback/Toast';
 import { PageHeader } from '@/components/navigation/PageHeader';
+import { audit } from '@/services/audit';
 import { cn } from '@/utilities/cn';
 import { useDialogs } from '@/plugins/overlays/DialogManager';
 import { ACTIONS, DEFAULT_PERMISSIONS, MODULES, ROLES, userStore, usePermissions, useUsers, type PermissionSet, type RoleId } from './data';
@@ -83,8 +84,10 @@ export default function RolesPage() {
                     <Button
                       disabled={!dirty}
                       onClick={() => {
+                        const changed = MODULES.filter((m) => saved[roleId][m.id].join() !== draft[m.id].join());
+                        audit('Users', 'Changed the permissions of a role', role.name, { level: 'warning', changes: changed.map((m) => [m.label, saved[roleId][m.id].join(', ') || 'None', draft[m.id].join(', ') || 'None']) });
                         userStore.setPermissions(roleId, draft);
-                        toast.success('Permissions saved', `${members.length} ${members.length === 1 ? 'member' : 'members'} get the new access on their next page load.`);
+                        toast.success('Permissions saved', `${members.length} ${members.length === 1 ? 'member' : 'members'} get the new access straight away.`);
                       }}
                     >
                       Save changes

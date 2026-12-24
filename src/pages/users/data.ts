@@ -4,9 +4,11 @@
  * Replace the store with your API.
  */
 import { useSyncExternalStore } from 'react';
+import { setPermissions, type RoleId } from '@/services/access';
+
+export { ACTIONS, DEFAULT_PERMISSIONS, MODULES, ROLES, roleById, usePermissions, type Action, type ModuleId, type PermissionSet, type Role, type RoleId } from '@/services/access';
 
 export type UserStatus = 'Active' | 'Invited' | 'Suspended';
-export type RoleId = 'admin' | 'manager' | 'editor' | 'support' | 'finance' | 'viewer';
 
 export interface User {
   id: string;
@@ -24,52 +26,6 @@ export interface User {
   twoFactor: boolean;
   presence: 'online' | 'away' | 'busy' | 'offline';
 }
-
-export interface Role {
-  id: RoleId;
-  name: string;
-  description: string;
-  tone: 'primary' | 'danger' | 'success' | 'warning' | 'info' | 'secondary';
-  system?: boolean;
-}
-
-export const ROLES: Role[] = [
-  { id: 'admin', name: 'Administrator', description: 'Full access, including billing, users and security settings.', tone: 'danger', system: true },
-  { id: 'manager', name: 'Manager', description: 'Manages team members, projects, orders and reports.', tone: 'primary' },
-  { id: 'editor', name: 'Editor', description: 'Creates and edits products, posts and pages.', tone: 'info' },
-  { id: 'finance', name: 'Finance', description: 'Invoices, payments, refunds and tax reports.', tone: 'success' },
-  { id: 'support', name: 'Support agent', description: 'Answers tickets and views customers and orders.', tone: 'warning' },
-  { id: 'viewer', name: 'Viewer', description: 'Read-only access to dashboards and reports.', tone: 'secondary', system: true },
-];
-export const roleById = (id: RoleId) => ROLES.find((r) => r.id === id)!;
-
-export const MODULES = [
-  { id: 'dashboard', label: 'Dashboards and reports' },
-  { id: 'orders', label: 'Orders' },
-  { id: 'products', label: 'Products and inventory' },
-  { id: 'customers', label: 'Customers' },
-  { id: 'invoices', label: 'Invoices and payments' },
-  { id: 'content', label: 'Blog and pages' },
-  { id: 'support', label: 'Support tickets' },
-  { id: 'users', label: 'Users and roles' },
-  { id: 'settings', label: 'Workspace settings' },
-] as const;
-export const ACTIONS = ['view', 'create', 'edit', 'delete', 'export'] as const;
-export type ModuleId = (typeof MODULES)[number]['id'];
-export type Action = (typeof ACTIONS)[number];
-export type PermissionSet = Record<ModuleId, Action[]>;
-
-const all: Action[] = [...ACTIONS];
-const read: Action[] = ['view'];
-const none: Action[] = [];
-export const DEFAULT_PERMISSIONS: Record<RoleId, PermissionSet> = {
-  admin: { dashboard: all, orders: all, products: all, customers: all, invoices: all, content: all, support: all, users: all, settings: all },
-  manager: { dashboard: ['view', 'export'], orders: ['view', 'create', 'edit', 'export'], products: ['view', 'create', 'edit'], customers: ['view', 'create', 'edit', 'export'], invoices: ['view', 'export'], content: ['view', 'edit'], support: ['view', 'edit'], users: ['view', 'create', 'edit'], settings: read },
-  editor: { dashboard: read, orders: read, products: ['view', 'create', 'edit'], customers: none, invoices: none, content: ['view', 'create', 'edit', 'delete'], support: none, users: none, settings: none },
-  finance: { dashboard: ['view', 'export'], orders: ['view', 'export'], products: read, customers: read, invoices: all, content: none, support: none, users: none, settings: none },
-  support: { dashboard: read, orders: ['view', 'edit'], products: read, customers: ['view', 'edit'], invoices: read, content: none, support: ['view', 'create', 'edit'], users: none, settings: none },
-  viewer: { dashboard: read, orders: read, products: read, customers: read, invoices: none, content: read, support: none, users: none, settings: none },
-};
 
 export interface Group {
   id: string;
@@ -149,7 +105,6 @@ const initialUsers: User[] = PEOPLE.map(([name, title, department, role, groups,
 /* ---------- tiny store ---------- */
 
 let users = initialUsers;
-let permissions: Record<RoleId, PermissionSet> = DEFAULT_PERMISSIONS;
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 const subscribe = (l: () => void) => {
@@ -172,13 +127,9 @@ export const userStore = {
     emit();
     return id;
   },
-  setPermissions(role: RoleId, set: PermissionSet) {
-    permissions = { ...permissions, [role]: set };
-    emit();
-  },
+  setPermissions,
 };
 
 export const useUsers = () => useSyncExternalStore(subscribe, () => users);
-export const usePermissions = () => useSyncExternalStore(subscribe, () => permissions);
 
 export const STATUS_TONE: Record<UserStatus, 'success' | 'warning' | 'danger'> = { Active: 'success', Invited: 'warning', Suspended: 'danger' };

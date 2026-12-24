@@ -5,7 +5,7 @@
  * Replace the store with your API.
  */
 import { useSyncExternalStore } from 'react';
-import { seeded } from '../dashboards/kit';
+import { seeded } from '@/utilities/random';
 
 /* ------------------------------------------------------------------ catalogue */
 
@@ -295,6 +295,13 @@ const initialOrders: Order[] = Array.from({ length: 64 }, (_, i) => {
   };
 });
 
+/** Discount of each code for a subtotal; 0 when the order is too small. */
+export const COUPONS: Record<string, (sub: number) => number> = {
+  WELCOME10: (s) => Math.round(s * 0.1),
+  FLAT200: (s) => (s >= 1499 ? 200 : 0),
+  DIWALI25: (s) => Math.min(1000, Math.round(s * 0.25)),
+};
+
 /** Totals of an order: GST is included in prices, so it is worked out backwards. */
 export function orderTotals(o: Pick<Order, 'lines' | 'shipping' | 'discount'>) {
   const subtotal = o.lines.reduce((a, l) => a + l.qty * l.price, 0);
@@ -398,7 +405,7 @@ export const shop = {
   },
   newOrder(): Pick<Order, 'id' | 'number' | 'date'> {
     const top = Math.max(...state.orders.map((o) => Number(o.number.slice(3))));
-    return { id: nextId('o', state.orders), number: `CS-${top + 1}`, date: fmtDateTime(TODAY) };
+    return { id: nextId('o', state.orders), number: `CS-${top + 1}`, date: fmtDateTime(new Date()) };
   },
   setOrderStatus(ids: string[], status: OrderStatus, note?: string) {
     set({

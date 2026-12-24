@@ -131,6 +131,18 @@ All plugins are original React + Tailwind code in `src/plugins/`, with no third-
 - [x] Browser-checked all 15: no console errors or unknown icons, no sideways scrolling at 375 px, dark mode, charts and maps render; `npm run build` passes
 - [x] `tools/check-icons.py` lists unknown icon names in source files. It found and fixed broken `x` and `message` icon names in the tag input, image viewer and plugin docs
 
+## Front-end expansion, part 2 (2026-12-24)
+
+- [x] Foundations: role-based access (`src/services/access.ts`, `Can`), four languages (`src/i18n`), starter version (`tools/starter.mjs`)
+- [x] Plugins: import wizard (CSV, Excel), filter builder with saved views, dashboard grid, form builder and renderer, QR code and barcodes, signature pad, organization chart, resource scheduler, split panels, long list, email HTML; heatmap, treemap and candlestick charts
+- [x] Modules: CRM, HR, point of sale, bookings, school, hospital, online store
+- [x] Workspace: API keys, webhooks, subscription and billing, audit log, email templates
+- [x] Installable app with offline pages
+- [x] Business sample dates follow the real date
+- [x] No new dependencies
+- [x] Tests in `tests/import-and-codes.test.ts`, `tests/builders.test.ts` and `tests/modules.test.ts`
+- [ ] Left out on request: create, edit and delete example against an API
+
 ## Chat menu, table exports and email identity (2026-12-24)
 
 - [x] Chat: options menu in the open conversation and on each row of the list: search with highlights and previous/next, export (JSON, TXT, CSV), mute, mark as read or unread, clear with confirmation, close

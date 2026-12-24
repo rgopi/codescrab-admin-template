@@ -1,3 +1,4 @@
+import { LanguageMenu } from './components/LanguageMenu';
 import { Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Logo } from '@/components/navigation/Logo';
@@ -30,6 +31,7 @@ export default function AuthLayout() {
         <div className="flex items-center justify-between gap-3">
           <Logo className="text-fg lg:invisible" />
           <div className="flex items-center gap-2">
+            <LanguageMenu triggerClassName="text-fg hover:bg-surface-muted" />
             <ModeToggle showLabels={false} />
             <ThemeSwitcher />
           </div>

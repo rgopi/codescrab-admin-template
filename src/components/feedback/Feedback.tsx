@@ -236,6 +236,7 @@ export function EmptyState({
   description,
   actions,
   compact,
+  heading: Heading = 'h3',
   className,
 }: {
   icon?: string;
@@ -243,6 +244,8 @@ export function EmptyState({
   description?: ReactNode;
   actions?: ReactNode;
   compact?: boolean;
+  /** Use h1 when this is the whole page. */
+  heading?: 'h1' | 'h2' | 'h3';
   className?: string;
 }) {
   return (
@@ -250,7 +253,7 @@ export function EmptyState({
       <span className={cn('grid place-items-center rounded-full bg-primary-soft text-primary-soft-fg', compact ? 'size-11' : 'size-14')}>
         <Icon name={icon} size={compact ? 22 : 28} />
       </span>
-      <h3 className={cn('mt-4 font-semibold text-fg', !compact && 'text-lg')}>{title}</h3>
+      <Heading className={cn('mt-4 font-semibold text-fg', !compact && 'text-lg')}>{title}</Heading>
       {description && <p className="mt-1 max-w-sm text-sm text-fg-muted">{description}</p>}
       {actions && <div className="mt-5 flex flex-wrap justify-center gap-2">{actions}</div>}
     </div>

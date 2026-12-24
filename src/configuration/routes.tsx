@@ -4,18 +4,29 @@
  */
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-dom';
 import { Spinner } from '@/components/feedback/Spinner';
+import { PageAccess } from '@/components/access/Can';
 import AppLayout from '@/layouts/AppLayout';
 import AuthLayout from '@/layouts/AuthLayout';
 import NotFoundPage from '@/pages/system/NotFoundPage';
 import RouteError from '@/pages/system/RouteError';
-import { PAGES, type PageLayout } from './pages';
+import { HOME_PATH, PAGES, type PageLayout } from './pages';
 
-export const HOME_PATH = '/dashboards/default';
+export { HOME_PATH };
 
 const routesFor = (layout: PageLayout): RouteObject[] =>
   PAGES.filter((p) => (p.layout ?? 'app') === layout).map((p) => ({
     path: p.path,
-    lazy: async () => ({ Component: (await p.load()).default }),
+    lazy: async () => {
+      const Page = (await p.load()).default;
+      // Every page checks the role, so typing the address does not get around the menu.
+      return {
+        Component: () => (
+          <PageAccess>
+            <Page />
+          </PageAccess>
+        ),
+      };
+    },
   }));
 
 export const router = createBrowserRouter([

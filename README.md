@@ -64,7 +64,7 @@ The template has three built-in explorers, so you can find what is there without
 - **Six color themes**: Ocean Blue (default), Emerald Grove, Violet Nova, Amber Sunset, Golden Horizon and Crimson Pulse. Each has light and dark modes, and you can add an optional custom accent color.
 - **Light, dark and system modes.** The choice is saved and applied before first paint, so the page does not flash.
 - **Layouts**: vertical or horizontal menu, compact sidebar, sidebar and navbar colors, fixed or static bars, boxed width, RTL, plus the auth, blank and print layouts.
-- **150+ pages**:
+- **200+ pages**:
   - 15 dashboards
   - authentication, users and account
   - a 40-page e-commerce module
@@ -73,7 +73,12 @@ The template has three built-in explorers, so you can find what is there without
   - email, chat, contacts, notifications, tickets, calendar and file manager
   - project management with Kanban and a Gantt chart
   - error and status pages, website pages and utility pages
-- **55+ components** and **29 plugins**. The plugins include a date picker, charts, data table, rich text editor, Kanban board, calendar, file manager, an image gallery with lightbox, maps and flags.
+  - business modules: CRM, HR, point of sale, bookings, school, hospital and an online store
+  - builders and tools: import wizard, dashboard, form and filter builders, QR and barcodes, signatures, scheduler
+  - workspace: API keys, webhooks, subscription and billing, audit log, email templates
+- **Role-based access**: menus, pages and buttons follow the role. **Four languages** (English, Tamil, Hindi, Arabic) for menus, page titles and shared controls.
+- **Installable app** that opens visited pages without a connection, and a **starter version** without the sample pages (`npm run starter -- ../my-app`).
+- **55+ components** and **49 plugins**. The plugins include a date picker, charts, data table, rich text editor, Kanban board, calendar, file manager, an image gallery with lightbox, maps and flags.
 - **1,300+ original SVG icons**, including India and religion sets, plus 258 flags and India and world maps.
 - **Indian defaults**: ₹ in lakh and crore, GST (CGST, SGST, IGST), UPI, Indian states and the April to March financial year.
 - **Accessible**: keyboard support, focus management, ARIA roles and visible focus rings throughout.
@@ -579,7 +584,7 @@ Also available: `PolarAreaChart`, `RadarChart`, `ScatterChart` (with bubbles), `
 
 ## 22. Plugins
 
-The plugin explorer at **UI kit → Plugins** (`/ui/plugins`) lists 29 plugins. Each one has a live demo, configuration options, API, usage and source code.
+The plugin explorer at **UI kit → Plugins** (`/ui/plugins`) lists 49 plugins. Each one has a live demo, configuration options, API, usage and source code.
 
 | Category | Plugins |
 |---|---|
@@ -588,8 +593,9 @@ The plugin explorer at **UI kit → Plugins** (`/ui/plugins`) lists 29 plugins. 
 | Editors | RichTextEditor (sanitized HTML), CodeEditor |
 | Media | ImageCropper, ImageViewer, ImageGallery (grid, masonry, lightbox) |
 | Boards and trees | `useDnd` drag and drop, KanbanBoard, TreeView, EventCalendar, FileManager |
+| Builders and tools | ImportWizard, FilterBuilder, DashboardGrid, FormBuilder, QrCode and Barcode, SignaturePad, OrgChart, ResourceScheduler, SplitPane, VirtualList, `emailHtml` |
 | Notifications and dialogs | NotificationCenter, `useDialogs` (confirm, prompt, alert), toast manager |
-| Charts | Line, area, bar, pie, donut, polar area, radar, scatter, bubble, gauge, funnel, sparkline |
+| Charts | Line, area, bar, pie, donut, polar area, radar, scatter, bubble, gauge, funnel, sparkline, heatmap, treemap, candlestick |
 | Maps and flags | WorldMap, IndiaMap, VectorMap, Flag |
 | Data | DataTable |
 
@@ -879,7 +885,7 @@ To keep it working in your own code:
 ## 32. Roadmap
 
 - Optional backend adapters (REST and GraphQL examples) to replace the sample stores.
-- Translation support (i18n) for interface text, alongside the existing RTL support.
+- Translations for the text inside the sample pages (menus, titles and shared controls are done).
 - More dashboard variants and page templates.
 
 See [DEVELOPMENT_CHECKLIST.md](DEVELOPMENT_CHECKLIST.md) for the status of each phase.
@@ -901,6 +907,36 @@ These pages work fully in the browser with fictional data. Changes stay in memor
 | Pricing | `/pages/pricing` | `PLANS` and `ROWS` in `src/pages/site/PricingPage.tsx` |
 | Widgets | `/dashboards/widgets` | figures inside `src/pages/dashboards/WidgetsPage.tsx` |
 | Landing pages | `/landing/saas`, `/landing/agency`, `/landing/app`, `/landing/contact` | text inside each page; shared sections in `src/pages/landing/kit.tsx` |
+
+### Business modules, tools and workspace
+
+Everything runs in the browser. Items marked "saved" stay in this browser after a reload (`createStore` in `src/utilities/store.ts`). To connect a server, replace the store in the data file with your API calls. The pages do not change.
+
+| Module | Routes | Data and rules |
+|---|---|---|
+| CRM | `/crm/leads`, `/pipeline`, `/follow-ups` | `src/pages/crm/data.ts` |
+| HR | `/hr/attendance`, `/leave`, `/payroll`, `/hiring`, `/org-chart` | `src/pages/hr/data.ts`; salary and tax rules in `pay.ts` |
+| Point of sale | `/pos/billing`, `/pos/sales` | `src/pages/pos/data.ts` (saved); GST and rounding in `bill.ts` |
+| Bookings | `/bookings/calendar`, `/bookings/list`, `/book` | `src/pages/bookings/data.ts`; free times in `slots.ts` |
+| School | `/school/students`, `/timetable`, `/results`, `/fees` | `src/pages/school/data.ts` |
+| Hospital | `/hospital/patients`, `/appointments`, `/beds`, `/prescriptions` | `src/pages/hospital/data.ts` |
+| Online store | `/shop`, `/shop/cart`, `/shop/checkout` | products and orders of the e-commerce module; cart in `src/pages/shop/cart.ts` (saved) |
+| Workspace | `/workspace/*` | API keys, plan and emails are saved; `audit()` in `src/services/audit.ts` writes the log |
+
+Know the limits before you go live:
+
+- The tax, provident fund and allergy rules are examples, not professional advice. Check them for your business.
+- Role-based access hides pages and buttons. Your server must check every request again.
+- API keys, webhook messages, payments and emails are simulated. No request leaves the browser.
+- Ask a native speaker to review the translations in `src/i18n`.
+
+### Installable app
+
+`npm run build` includes `public/sw.js` and `public/manifest.webmanifest`. It works on https and on localhost, not in the development server. Change the name, colours and icons in the manifest, and raise `VERSION` in `sw.js` when you want to delete old copies. Requests to `/api` are never saved.
+
+### Starter version
+
+`npm run starter -- ../my-app` copies the layouts, components, themes, icons and plugins without the sample pages. Then run `npm install` and `npm run dev` in the new folder.
 
 ### Data structures
 

@@ -9,7 +9,8 @@ const seeded = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647
 const rnd = seeded(4242);
 const pick = <T,>(a: readonly T[]) => a[Math.floor(rnd() * a.length)]!;
 const int = (a: number, b: number) => Math.floor(a + rnd() * (b - a + 1));
-const TODAY = new Date(2026, 11, 16);
+/** Sample dates are counted from the real today, so the demo never looks old. */
+const TODAY = new Date(new Date().setHours(0, 0, 0, 0));
 export const day = (offset: number) => new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() + offset);
 /** Days between the demo's "today" and a yyyy-mm-dd date; the inverse of isoDate(day(n)). */
 export const dayOffset = (iso: string) => Math.round((+new Date(`${iso}T00:00:00`) - +TODAY) / 86_400_000);

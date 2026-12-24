@@ -32,8 +32,8 @@ export function Customizer() {
         aria-label="Customize layout"
         tabIndex={-1}
         className={cn(
-          'absolute inset-y-0 end-0 flex w-full max-w-sm flex-col bg-surface shadow-popover transition-transform duration-300 ease-out focus:outline-none',
-          open ? 'translate-x-0' : 'translate-x-full rtl:-translate-x-full',
+          'absolute inset-y-0 end-0 flex w-full max-w-sm flex-col bg-surface shadow-popover duration-300 ease-out focus:outline-none',
+          open ? 'translate-x-0 transition-[translate]' : 'invisible transition-[translate,visibility] translate-x-full rtl:-translate-x-full',
         )}
       >
         <div className="flex h-navbar shrink-0 items-center justify-between border-b border-border px-5">

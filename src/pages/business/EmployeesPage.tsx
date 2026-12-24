@@ -1,7 +1,7 @@
 import { Avatar } from '@/components/data/Display';
 import { inr, num } from '../dashboards/kit';
 import { EntityManager, ToneBadge } from '../ecommerce/shared';
-import { DEPARTMENTS, EMPLOYEE_TONE, EMPLOYEES, PHONE, type Employee } from './data';
+import { day, DEPARTMENTS, EMPLOYEE_TONE, EMPLOYEES, fmt, PHONE, type Employee } from './data';
 
 export default function EmployeesPage() {
   return (
@@ -12,7 +12,7 @@ export default function EmployeesPage() {
       icon="users"
       initial={EMPLOYEES}
       exportFileName="employees"
-      blank={{ code: '', name: '', email: '', phone: PHONE, department: 'Engineering', title: '', location: 'Bengaluru', type: 'Full-time', status: 'Probation', joined: '16 Dec 2026', ctc: 0, manager: 'Gopi Ram' }}
+      blank={{ code: '', name: '', email: '', phone: PHONE, department: 'Engineering', title: '', location: 'Bengaluru', type: 'Full-time', status: 'Probation', joined: fmt(day(0)), ctc: 0, manager: 'Gopi Ram' }}
       validate={(r, others) =>
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email) ? 'Enter a valid work email.' : others.some((o) => o.email === r.email) ? 'Another employee uses this email.' : others.some((o) => o.code === r.code) ? 'This employee ID is taken.' : r.ctc < 0 ? 'CTC cannot be negative.' : undefined
       }

@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react';
 import { ThemeSwitcher } from '@/components/theme/ThemeSwitcher';
 import { useLayout } from '@/hooks/useLayout';
+import { useI18n } from '@/i18n';
 import { useTheme } from '@/hooks/useTheme';
 import { Icon } from '@/icons/Icon';
 import { cn } from '@/utilities/cn';
+import { LanguageMenu } from './LanguageMenu';
 import { NotificationsMenu } from './NotificationsMenu';
 import { UserMenu } from './UserMenu';
 
@@ -18,6 +20,7 @@ const NEXT_MODE = { light: 'dark', dark: 'system', system: 'light' } as const;
 export function Navbar({ brand, className }: { brand?: ReactNode; className?: string }) {
   const { settings, update, setMobileOpen, setPaletteOpen, setCustomizerOpen } = useLayout();
   const { mode, setMode } = useTheme();
+  const { t } = useI18n();
   const vertical = settings.layout === 'vertical';
   const iconButton = 'grid size-9 place-items-center rounded-control text-navbar-fg transition-colors hover:bg-navbar-hover';
 
@@ -31,7 +34,7 @@ export function Navbar({ brand, className }: { brand?: ReactNode; className?: st
       )}
     >
       <div className="flex h-navbar items-center gap-1.5 px-3 sm:gap-2 sm:px-5">
-        <button type="button" aria-label="Open menu" onClick={() => setMobileOpen(true)} className={cn(iconButton, 'lg:hidden')}>
+        <button type="button" aria-label={t('Open menu')} onClick={() => setMobileOpen(true)} className={cn(iconButton, 'lg:hidden')}>
           <Icon name="menu" />
         </button>
         {vertical && (
@@ -54,12 +57,12 @@ export function Navbar({ brand, className }: { brand?: ReactNode; className?: st
           className="ms-1 hidden h-9 w-full max-w-xs items-center gap-2 rounded-control bg-navbar-hover px-3 text-sm opacity-90 transition hover:opacity-100 md:flex"
         >
           <Icon name="search" size={17} className="opacity-70" />
-          <span className="flex-1 text-start opacity-70">Search pages and actions…</span>
+          <span className="flex-1 text-start opacity-70">{t('Search pages and actions…')}</span>
           <kbd className="rounded border border-navbar-border px-1.5 font-mono text-[0.6875rem] opacity-80">Ctrl K</kbd>
         </button>
 
         <div className="ms-auto flex items-center gap-0.5 sm:gap-1">
-          <button type="button" aria-label="Search" onClick={() => setPaletteOpen(true)} className={cn(iconButton, 'md:hidden')}>
+          <button type="button" aria-label={t('Search')} onClick={() => setPaletteOpen(true)} className={cn(iconButton, 'md:hidden')}>
             <Icon name="search" />
           </button>
           <button
@@ -80,9 +83,12 @@ export function Navbar({ brand, className }: { brand?: ReactNode; className?: st
           >
             <Icon name="text-direction" />
           </button>
+          <div className="hidden sm:block">
+            <LanguageMenu />
+          </div>
           <ThemeSwitcher variant="bar" className="hidden sm:inline-block" />
           <NotificationsMenu />
-          <button type="button" aria-label="Customize layout" onClick={() => setCustomizerOpen(true)} className={iconButton}>
+          <button type="button" aria-label={t('Customize layout')} onClick={() => setCustomizerOpen(true)} className={iconButton}>
             <Icon name="settings" />
           </button>
           <span className="mx-1 hidden h-6 w-px bg-navbar-border sm:block" aria-hidden="true" />

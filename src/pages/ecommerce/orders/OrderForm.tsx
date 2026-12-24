@@ -11,14 +11,8 @@ import { PageHeader } from '@/components/navigation/PageHeader';
 import { Icon } from '@/icons/Icon';
 import { useDialogs } from '@/plugins/overlays/DialogManager';
 import { inr } from '../../dashboards/kit';
-import { getCustomer, orderTotals, PAYMENT_METHODS, shop, useCustomers, useProducts, type Order, type OrderLine, type PaymentMethod } from '../data';
+import { COUPONS, getCustomer, orderTotals, PAYMENT_METHODS, shop, useCustomers, useProducts, type Order, type OrderLine, type PaymentMethod } from '../data';
 import { InfoList, ProductImage } from '../shared';
-
-const COUPONS: Record<string, (sub: number) => number> = {
-  WELCOME10: (s) => Math.round(s * 0.1),
-  FLAT200: (s) => (s >= 1499 ? 200 : 0),
-  DIWALI25: (s) => Math.min(1000, Math.round(s * 0.25)),
-};
 
 /** Shared by Create order and Edit order. */
 export function OrderForm({ order }: { order?: Order }) {

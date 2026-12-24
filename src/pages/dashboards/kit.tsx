@@ -14,6 +14,7 @@ import { Dropdown, type MenuEntry } from '@/components/overlays/Menu';
 import { Icon } from '@/icons/Icon';
 import { Flag } from '@/plugins/flags/Flag';
 import { cn } from '@/utilities/cn';
+import { seeded } from '@/utilities/random';
 import type { Tone } from '@/utilities/tones';
 
 /* ---------------------------------------------------------------- formatters */
@@ -33,14 +34,7 @@ export const pct = (v: number, d = 1) => `${v.toFixed(d)}%`;
 
 /* ---------------------------------------------------------------- sample data */
 
-/** Deterministic pseudo-random numbers, so sample data is the same on every load. */
-export function seeded(seed: number) {
-  let s = seed >>> 0 || 1;
-  return () => {
-    s = (s * 1664525 + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
+export { seeded };
 
 /** A trending series: base, growth per step and noise. */
 export function trend(seed: number, n: number, base: number, growth = 0.03, noise = 0.12) {
