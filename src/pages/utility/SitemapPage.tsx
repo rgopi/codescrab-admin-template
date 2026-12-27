@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Input } from '@/components/forms/Input';
 import { PageHeader } from '@/components/navigation/PageHeader';
 import { Icon } from '@/icons/Icon';
-import { visibleNavigation, type NavItem } from '@/configuration/navigation';
+import { unwrapMenus, visibleNavigation, type NavItem } from '@/configuration/navigation';
 import { isRegistered, LISTED_PAGES } from '@/configuration/pages';
 
 const links = (item: NavItem): NavItem[] => (item.children ? item.children.flatMap(links) : item.path ? [item] : []);
@@ -21,7 +21,7 @@ export default function SitemapPage() {
       <Input icon="search" aria-label="Filter pages" placeholder="Filter pages" value={q} onChange={(e) => setQ(e.target.value)} className="mb-6 max-w-sm" />
       <div className="space-y-10">
         {sections.map((s) => {
-          const groups = s.items.map((item) => ({ item, pages: links(item).filter(match) })).filter((g) => g.pages.length);
+          const groups = unwrapMenus(s.items).map((item) => ({ item, pages: links(item).filter(match) })).filter((g) => g.pages.length);
           if (!groups.length) return null;
           return (
             <section key={s.id} aria-labelledby={`sm-${s.id}`}>

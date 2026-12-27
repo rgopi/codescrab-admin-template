@@ -46,6 +46,14 @@ export function visibleNavigation(isRegistered: (path: string) => boolean): NavS
   return NAVIGATION.map((s) => ({ ...s, items: prune(s.items) })).filter((s) => s.items.length > 0);
 }
 
+/**
+ * Lifts menus out of a wrapper such as "Web Product", whose children are full
+ * menus with their own icons, for layouts that show each menu as a column or card.
+ */
+export function unwrapMenus(items: NavItem[]): NavItem[] {
+  return items.flatMap((item) => (item.children?.some((c) => c.icon) ? unwrapMenus(item.children) : [item]));
+}
+
 /** Chain of nav items from the root to the item whose path matches. */
 export function findTrail(sections: NavSection[], path: string): NavItem[] {
   const walk = (items: NavItem[], trail: NavItem[]): NavItem[] | null => {

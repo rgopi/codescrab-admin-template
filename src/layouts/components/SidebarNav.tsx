@@ -65,7 +65,7 @@ const rowClass = (active: boolean, depth: number) =>
   );
 
 function ItemIcon({ item, depth, active }: { item: NavItem; depth: number; active: boolean }) {
-  if (item.icon && depth === 0) return <Icon name={item.icon} size={19} className="shrink-0" />;
+  if (item.icon) return <Icon name={item.icon} size={depth === 0 ? 19 : 17} className="shrink-0" />;
   return (
     <span className="grid size-[19px] shrink-0 place-items-center" aria-hidden="true">
       <span className={cn('size-1.5 rounded-full transition-colors', active ? 'bg-sidebar-active-fg' : 'bg-sidebar-fg-muted/60')} />
@@ -147,7 +147,10 @@ function CompactItem({ item, pathname }: { item: NavItem; pathname: string }) {
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
     const rtl = document.documentElement.dir === 'rtl';
-    setPos({ top: rect.top, inlineStart: rtl ? window.innerWidth - rect.left + 8 : rect.right + 8 });
+    // Move long menus up so they fit on screen; anything taller scrolls.
+    const height = 40 + (item.children?.length ?? 0) * 36;
+    const top = Math.max(16, Math.min(rect.top, window.innerHeight - 16 - height));
+    setPos({ top, inlineStart: rtl ? window.innerWidth - rect.left + 8 : rect.right + 8 });
   };
   const hide = () => {
     closeTimer.current = window.setTimeout(() => setPos(null), 120);
@@ -194,8 +197,8 @@ function CompactItem({ item, pathname }: { item: NavItem; pathname: string }) {
       {pos && (
         <div
           id={flyoutId}
-          style={{ top: pos.top, insetInlineStart: pos.inlineStart }}
-          className="fixed z-50 max-h-[calc(100vh-2rem)] min-w-52 overflow-y-auto rounded-card border border-sidebar-border bg-sidebar p-1.5 text-sidebar-fg shadow-popover"
+          style={{ top: pos.top, insetInlineStart: pos.inlineStart, maxHeight: `calc(100vh - ${pos.top + 16}px)` }}
+          className="fixed z-50 min-w-52 overflow-y-auto rounded-card border border-sidebar-border bg-sidebar p-1.5 text-sidebar-fg shadow-popover"
         >
           {item.children ? (
             <>

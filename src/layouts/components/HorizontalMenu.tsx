@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { containsPath, type NavItem, type NavSection } from '@/configuration/navigation';
+import { containsPath, unwrapMenus, type NavItem, type NavSection } from '@/configuration/navigation';
 import { useDismiss } from '@/hooks/useDismiss';
 import { useLayout } from '@/hooks/useLayout';
 import { useNavigation } from '@/hooks/useNavigation';
@@ -20,7 +20,7 @@ function toColumns(section: NavSection): Column[] {
   const columns: Column[] = [];
   const loose: NavItem[] = [];
   const leaves = (item: NavItem): NavItem[] => (item.children ? item.children.flatMap(leaves) : [item]);
-  for (const item of section.items) {
+  for (const item of unwrapMenus(section.items)) {
     if (!item.children) loose.push(item);
     else if (item.children.some((c) => c.children)) {
       for (const group of item.children) columns.push({ id: group.id, title: group.label, icon: item.icon, links: leaves(group) });

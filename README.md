@@ -345,7 +345,7 @@ The menu has these groups:
 |---|---|
 | Dashboards | Getting started, 15 dashboards, widgets |
 | Applications | Email, chat, task manager, to-do list, calendar, contacts, files, tickets, projects, team and profiles |
-| Modules | E-commerce, business, blog and CMS, users, my account |
+| Modules | Web Product (e-commerce, business, industry modules, builders, workspace, blog and CMS), users, my account |
 | Pages | Pricing, search, landing pages, and more pages (sign-in, errors, utility, website) |
 | Components | UI elements, advanced UI, forms, tables, maps, charts, utilities, icons |
 | Feedback and content | Reviews, loaders, image gallery |

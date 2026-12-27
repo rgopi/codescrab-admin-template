@@ -47,6 +47,7 @@ export default {
   'Profile layouts': 'प्रोफ़ाइल लेआउट',
   'User directory': 'उपयोगकर्ता निर्देशिका',
   'Modules': 'मॉड्यूल',
+  'Web Product': 'वेब उत्पाद',
   'Products': 'उत्पाद',
   'Orders': 'ऑर्डर',
   'Customers': 'ग्राहक',

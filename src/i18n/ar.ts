@@ -47,6 +47,7 @@ export default {
   'Profile layouts': 'تخطيطات الملف الشخصي',
   'User directory': 'دليل المستخدمين',
   'Modules': 'الوحدات',
+  'Web Product': 'منتج الويب',
   'Products': 'المنتجات',
   'Orders': 'الطلبات',
   'Customers': 'العملاء',

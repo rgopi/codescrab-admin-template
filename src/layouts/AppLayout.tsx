@@ -87,7 +87,7 @@ export default function AppLayout() {
             className={cn(
               'hidden shrink-0 border-e border-sidebar-border bg-sidebar text-sidebar-fg transition-[width] duration-200 lg:block',
               compact ? 'w-sidebar-compact' : 'w-sidebar',
-              settings.sidebarFixed ? 'sticky top-0 h-screen' : 'min-h-screen',
+              settings.sidebarFixed ? 'sticky top-0 z-40 h-screen' : 'min-h-screen',
             )}
           >
             <Sidebar compact={compact} />

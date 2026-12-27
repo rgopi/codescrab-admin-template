@@ -47,6 +47,7 @@ export default {
   'Profile layouts': 'சுயவிவர வடிவமைப்புகள்',
   'User directory': 'பயனர் விவரத்திரட்டு',
   'Modules': 'தொகுதிகள்',
+  'Web Product': 'இணையத் தயாரிப்பு',
   'Products': 'பொருட்கள்',
   'Orders': 'ஆர்டர்கள்',
   'Customers': 'வாடிக்கையாளர்கள்',
