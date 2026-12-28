@@ -51,7 +51,7 @@ export default function LoadersPage() {
 
   return (
     <>
-      <PageHeader title="Spinners and loaders" description="Loading indicators for buttons, cards, lists and whole pages." breadcrumbs={[{ label: 'Feedback and content' }, { label: 'Spinners and loaders' }]} />
+      <PageHeader title="Spinners and loaders" description="Loading indicators for buttons, cards, lists and whole pages." />
       <div className="grid gap-6 lg:grid-cols-2">
         <Card title="Preview" subtitle="Pick a type, colour and size." className="lg:col-span-2">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">

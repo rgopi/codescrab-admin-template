@@ -96,7 +96,7 @@ export default function ReviewsPage() {
 
   return (
     <>
-      <PageHeader title="Ratings and reviews" description="Rating controls, summaries, review lists and a review form. All reviews are fictional." breadcrumbs={[{ label: 'Feedback and content' }, { label: 'Ratings and reviews' }]} />
+      <PageHeader title="Ratings and reviews" description="Rating controls, summaries, review lists and a review form. All reviews are fictional." />
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="grid min-w-0 content-start gap-6">
           <Card title="Customer reviews" subtitle="Select a bar to see only that rating.">

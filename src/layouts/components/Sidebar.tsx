@@ -112,8 +112,14 @@ export function Sidebar({ compact, onClose }: { compact: boolean; onClose?: () =
         </div>
       )}
 
-      {/* Navigation */}
-      <div className={cn('min-h-0 flex-1 overflow-y-auto py-4', compact ? 'px-2' : 'px-3')}>
+      {/* Navigation: the only part that scrolls */}
+      <div
+        className={cn(
+          'mt-3 min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain pt-1 pb-4',
+          // The rail is too narrow for a scrollbar; it still scrolls by wheel, touch and keyboard.
+          compact ? 'px-2 [scrollbar-width:none]' : 'px-3 [scrollbar-color:var(--color-sidebar-border)_transparent] [scrollbar-width:thin]',
+        )}
+      >
         {q ? (
           results.length ? (
             <ul aria-label="Menu search results" className="space-y-0.5">

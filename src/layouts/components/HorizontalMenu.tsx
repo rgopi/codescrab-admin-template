@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { containsPath, unwrapMenus, type NavItem, type NavSection } from '@/configuration/navigation';
+import { activeMenuPath, containsPath, unwrapMenus, type NavItem, type NavSection } from '@/configuration/navigation';
 import { useDismiss } from '@/hooks/useDismiss';
 import { useLayout } from '@/hooks/useLayout';
 import { useNavigation } from '@/hooks/useNavigation';
@@ -23,16 +23,23 @@ function toColumns(section: NavSection): Column[] {
   for (const item of unwrapMenus(section.items)) {
     if (!item.children) loose.push(item);
     else if (item.children.some((c) => c.children)) {
-      for (const group of item.children) columns.push({ id: group.id, title: group.label, icon: item.icon, links: leaves(group) });
+      const links = item.children.filter((c) => !c.children);
+      if (links.length) columns.push({ id: item.id, title: item.label, icon: item.icon, links });
+      for (const group of item.children) if (group.children) columns.push({ id: group.id, title: group.label, icon: group.icon ?? item.icon, links: leaves(group) });
     } else columns.push({ id: item.id, title: item.label, icon: item.icon, links: item.children });
   }
   if (loose.length) columns.unshift({ id: `${section.id}-links`, title: section.title, links: loose });
   return columns;
 }
 
+/** Entries of the bar: one per section, or one per menu for a `split` section. */
+const toEntries = (sections: NavSection[]): (NavSection & { path?: string })[] =>
+  sections.flatMap((s) => (s.split ? s.items.map((i) => ({ id: i.id, title: i.label, path: i.path, items: i.children ?? [i] })) : [s]));
+
 /** Horizontal navigation bar with dropdowns and mega menus. */
 export function HorizontalMenu() {
   const { sections, pathname } = useNavigation();
+  const activePath = activeMenuPath(sections, pathname);
   const { settings } = useLayout();
   const [openId, setOpenId] = useState<string | null>(null);
   const barRef = useRef<HTMLDivElement>(null);
@@ -58,12 +65,23 @@ export function HorizontalMenu() {
       data-bar={settings.navbarColor !== 'default' ? settings.navbarColor : undefined}
       className="relative hidden border-b border-navbar-border bg-navbar text-navbar-fg lg:block"
     >
-      <nav aria-label="Main navigation" className="flex items-center gap-1 px-5">
-        {sections.map((section) => {
+      <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-x-0.5 px-5">
+        {toEntries(sections).map((section) => {
           const columns = toColumns(section);
           const mega = columns.length > 1;
-          const active = section.items.some((i) => containsPath(i, pathname));
+          const active = section.items.some((i) => containsPath(i, activePath));
           const open = openId === section.id;
+          const entryClass = cn(
+            'my-1.5 flex items-center gap-1 rounded-control px-1.5 py-2 text-sm font-medium transition-colors hover:bg-navbar-hover xl:gap-1.5 xl:px-2.5',
+            (active || open) && 'bg-navbar-hover',
+            active && 'text-sidebar-active-fg',
+          );
+          if (section.path)
+            return (
+              <NavLink key={section.id} to={section.path} end className={entryClass}>
+                {section.title}
+              </NavLink>
+            );
           return (
             <div
               key={section.id}
@@ -81,11 +99,7 @@ export function HorizontalMenu() {
                     setOpenId(section.id);
                   }
                 }}
-                className={cn(
-                  'my-1.5 flex items-center gap-1.5 rounded-control px-3 py-2 text-sm font-medium transition-colors hover:bg-navbar-hover',
-                  (active || open) && 'bg-navbar-hover',
-                  active && 'text-sidebar-active-fg',
-                )}
+                className={entryClass}
               >
                 {section.title}
                 <Icon name="chevron-down" size={15} className={cn('opacity-60 transition-transform', open && 'rotate-180')} />

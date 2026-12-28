@@ -273,4 +273,8 @@ export default {
   'Creative': 'क्रिएटिव',
   'Case studies': 'केस स्टडी',
   'Minimal': 'मिनिमल',
+  'Dashboard': 'डैशबोर्ड',
+  'Variants': 'प्रकार',
+  'Forms and data': 'फ़ॉर्म और डेटा',
+  'Resources': 'संसाधन',
 } satisfies Record<string, string>;

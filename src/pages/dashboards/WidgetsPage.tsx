@@ -122,7 +122,7 @@ export default function WidgetsPage() {
 
   return (
     <>
-      <PageHeader title="Widgets" description="Ready-made dashboard cards to copy into your own pages. Every figure is sample data." breadcrumbs={[{ label: 'Dashboards' }, { label: 'Widgets' }]} />
+      <PageHeader title="Widgets" description="Ready-made dashboard cards to copy into your own pages. Every figure is sample data." />
 
       <Section id="w-numbers" title="Numbers" text="One figure per card, with or without a trend.">
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

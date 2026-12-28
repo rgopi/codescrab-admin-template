@@ -33,7 +33,7 @@ export default function PageExplorerPage() {
 
   return (
     <>
-      <PageHeader title="Page explorer" description={`All ${pages.length} pages in the template. Search, preview at desktop, tablet or phone size, and open.`} breadcrumbs={[{ label: 'UI kit' }, { label: 'Page explorer' }]} />
+      <PageHeader title="Page explorer" description={`All ${pages.length} pages in the template. Search, preview at desktop, tablet or phone size, and open.`} />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[14rem_minmax(0,1fr)]">
         <nav aria-label="Categories" className="min-w-0 lg:sticky lg:top-24 lg:self-start">
           <ul className="flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:pb-0">

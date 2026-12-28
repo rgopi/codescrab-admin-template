@@ -253,7 +253,7 @@ function ClientExample() {
 export default function DataTablesPage() {
   return (
     <>
-      <PageHeader title="API data tables" description="The same 200 fictional records, paged by the server or in the browser." breadcrumbs={[{ label: 'Components' }, { label: 'Tables' }, { label: 'API data tables' }]} />
+      <PageHeader title="API data tables" description="The same 200 fictional records, paged by the server or in the browser." />
       <Tabs
         variant="pills"
         tabs={[

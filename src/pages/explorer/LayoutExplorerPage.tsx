@@ -51,7 +51,6 @@ export default function LayoutExplorerPage() {
       <PageHeader
         title="Layout explorer"
         description="Preview every layout and sidebar setup and switch with one click. Your choice is saved in this browser."
-        breadcrumbs={[{ label: 'UI kit' }, { label: 'Layout explorer' }]}
         actions={
           <>
             <Button variant="outline" tone="secondary" icon="refresh" disabled={!changed.length} onClick={() => { reset(); toast.success('Layout reset to default'); }}>Reset</Button>

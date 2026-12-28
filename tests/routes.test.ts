@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { LISTED_PAGES, PAGES, isRegistered } from '../src/configuration/pages.ts';
-import { NAVIGATION, visibleNavigation, type NavItem } from '../src/configuration/navigation.ts';
+import { activeMenuPath, NAVIGATION, visibleNavigation, type NavItem } from '../src/configuration/navigation.ts';
 
 const ROOT = join(import.meta.dirname, '..');
 const flat = (items: NavItem[]): NavItem[] => items.flatMap((i) => [i, ...flat(i.children ?? [])]);
@@ -52,4 +52,22 @@ test('every listed page can be reached from the menu, the page explorer or a par
   const explorer = readFileSync(join(ROOT, 'src/pages/explorer/PageExplorerPage.tsx'), 'utf8');
   assert.ok(explorer.includes('LISTED_PAGES'), 'page explorer lists every page');
   assert.ok(missing.length < LISTED_PAGES.length / 2, `${missing.length} pages only in the explorer`);
+});
+
+test('only Getting started is a single link; every other page has a parent menu', () => {
+  const single = NAVIGATION.flatMap((s) => s.items).filter((i) => !i.children);
+  assert.deepEqual(single.map((i) => i.id), ['getting-started']);
+});
+
+test('no page is in the menu twice', () => {
+  const paths = NAVIGATION.flatMap((s) => flat(s.items)).flatMap((i) => i.path ?? []);
+  assert.deepEqual(paths.filter((p, i) => paths.indexOf(p) !== i), []);
+});
+
+test('the menu highlight finds the page or its closest parent', () => {
+  assert.equal(activeMenuPath(NAVIGATION, '/apps/ai-chat'), '/apps/ai-chat');
+  assert.equal(activeMenuPath(NAVIGATION, '/apps/chat-widget'), '/apps/chat-widget');
+  assert.equal(activeMenuPath(NAVIGATION, '/market/asset/ABC'), '/market/asset');
+  assert.equal(activeMenuPath(NAVIGATION, '/ecommerce/marketing/reviews'), '/ecommerce/products/reviews');
+  assert.equal(activeMenuPath(NAVIGATION, '/nowhere'), '');
 });

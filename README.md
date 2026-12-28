@@ -316,17 +316,17 @@ The menu is data in `src/configuration/navigation.ts`, used by both the sidebar 
 ```ts
 export const NAVIGATION: NavSection[] = [
   {
-    id: 'apps',
-    title: 'Applications',
+    id: 'main',
+    title: 'Main',
+    split: true,
     items: [
-      { id: 'chat', label: 'Chat', icon: 'chat', path: '/apps/chat' },
       {
-        id: 'email',
-        label: 'Email',
-        icon: 'mail',
+        id: 'applications',
+        label: 'Applications',
+        icon: 'apps',
         children: [
-          { id: 'email-inbox', label: 'Inbox', path: '/apps/email', badge: { text: '4', tone: 'danger' } },
-          { id: 'email-compose', label: 'Compose', path: '/apps/email/compose' },
+          { id: 'calendar', label: 'Calendar', icon: 'calendar', path: '/apps/calendar' },
+          { id: 'tickets', label: 'Support tickets', icon: 'ticket', path: '/apps/tickets' },
         ],
       },
     ],
@@ -338,18 +338,20 @@ export const NAVIGATION: NavSection[] = [
 - `badge` takes a text and a tone.
 - `children` can nest.
 - `mega: true` shows the children as mega-menu columns in the horizontal layout.
+- `split: true` on a section gives each of its menus its own dropdown in the horizontal layout.
+
+Every page belongs to a menu. Only Getting started is a single link, and a test checks this.
 
 The menu has these groups:
 
 | Group | Contents |
 |---|---|
-| Dashboards | Getting started, 15 dashboards, widgets |
-| Applications | Email, chat, task manager, to-do list, calendar, contacts, files, tickets, projects, team and profiles |
-| Modules | Web Product (e-commerce, business, industry modules, builders, workspace, blog and CMS), users, my account |
-| Pages | Pricing, search, landing pages, and more pages (sign-in, errors, utility, website) |
-| Components | UI elements, advanced UI, forms, tables, maps, charts, utilities, icons |
-| Feedback and content | Reviews, loaders, image gallery |
-| Customize, Documentation, Legal | Themes and layout, guides and explorers, licences |
+| Main | Getting started, Dashboard (default, variants), Applications (news feed, tasks, to-do, calendar, contacts, files, tickets, notifications, widgets), Chat, Email, Projects, Pages (pricing, search, landing, portfolio, website, sign-in, errors, utility) |
+| Modules | Web Product (e-commerce, business, industry modules, builders, workspace, blog and CMS), users, my account, team and profiles |
+| Components | UI elements, advanced UI, forms and data, utilities |
+| Resources | Customize, documentation, legal |
+
+The sidebar opens the branch of the current page, closes the others and scrolls the active link into view. Arrow keys, Home and End move through the menu.
 
 Menu items whose page is not registered are hidden automatically, so the menu never links to a missing page. The menu search, the active-item highlight and the breadcrumbs all come from this file.
 

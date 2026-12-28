@@ -44,7 +44,6 @@ export default function TeamsPage() {
       <PageHeader
         title="Teams"
         description="Cross-functional groups and who is in them."
-        breadcrumbs={[{ label: 'Applications' }, { label: 'Team and profiles' }, { label: 'Teams' }]}
         actions={
           <>
             <Link to="/users/profiles" className={buttonClass({ variant: 'outline', tone: 'secondary' })}>Profile layouts</Link>

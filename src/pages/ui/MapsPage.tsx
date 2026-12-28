@@ -77,7 +77,7 @@ export default function MapsPage() {
 
   return (
     <>
-      <PageHeader title="Maps" description="Markers, popups, routes and a provider embed, with maps that work offline." breadcrumbs={[{ label: 'Components' }, { label: 'Maps' }]} />
+      <PageHeader title="Maps" description="Markers, popups, routes and a provider embed, with maps that work offline." />
       <Alert tone="info" title="Simulated data" className="mb-6">
         Places, stock and routes on this page are made up. Only the outlines and city positions are real, and they are stored in the project, so no map service is contacted.
       </Alert>

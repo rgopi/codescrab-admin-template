@@ -216,7 +216,7 @@ export default function ProfileLayoutsPage() {
 
   return (
     <>
-      <PageHeader title="Profile layouts" description="Six ways to show a person, from a full cover to plain text. The people are fictional." breadcrumbs={[{ label: 'Applications' }, { label: 'Team and profiles' }, { label: 'Profile layouts' }]} />
+      <PageHeader title="Profile layouts" description="Six ways to show a person, from a full cover to plain text. The people are fictional." />
       <div className="mb-6 flex flex-wrap items-end gap-4">
         <Field label="Person" className="w-full sm:w-64">
           <Select value={person.id} onChange={(e) => go({ person: e.target.value })} options={EMPLOYEES.map((e) => ({ value: e.id, label: `${e.name}, ${e.department}` }))} />

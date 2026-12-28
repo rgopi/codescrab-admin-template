@@ -273,4 +273,8 @@ export default {
   'Creative': 'إبداعي',
   'Case studies': 'دراسات حالة',
   'Minimal': 'بسيط',
+  'Dashboard': 'لوحة المعلومات',
+  'Variants': 'الأنواع',
+  'Forms and data': 'النماذج والبيانات',
+  'Resources': 'الموارد',
 } satisfies Record<string, string>;

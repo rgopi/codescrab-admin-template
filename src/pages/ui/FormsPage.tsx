@@ -273,7 +273,6 @@ export default function FormsPage() {
       <PageHeader
         title="Forms"
         description="Form layouts, validation, every input control and the advanced pickers, all working. Open a component's page for its props and code."
-        breadcrumbs={[{ label: 'UI kit', to: '/ui/components' }, { label: 'Forms' }]}
         actions={<Link to="/ui/components" className="inline-flex items-center gap-1 text-sm font-medium text-link hover:underline">All components <Icon name="arrow-right" size={14} className="rtl:rotate-180" /></Link>}
       />
       <div className="grid gap-6">

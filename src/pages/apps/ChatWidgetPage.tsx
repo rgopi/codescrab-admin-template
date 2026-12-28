@@ -36,7 +36,6 @@ export default function ChatWidgetPage() {
       <PageHeader
         title="Floating chat"
         description="A support chat popup in the bottom corner of the page."
-        breadcrumbs={[{ label: 'Applications' }, { label: 'Chat' }, { label: 'Floating popup' }]}
       />
       {/* The bottom space keeps the last card clear of the floating button. */}
       <div className="grid gap-6 pb-20 lg:grid-cols-2">

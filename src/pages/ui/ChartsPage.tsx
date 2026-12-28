@@ -76,7 +76,6 @@ export default function ChartsPage() {
       <PageHeader
         title="Charts"
         description="Every chart type in the CodeScrab charts plugin, drawn in SVG with no chart library. Colours follow the active theme; hover for values and click legend items to hide a series."
-        breadcrumbs={[{ label: 'UI kit', to: '/ui/components' }, { label: 'Charts' }]}
         actions={<SegmentedControl label="Range" value={range} onChange={setRange} options={[{ value: '6', label: 'Last 6 months' }, { value: '12', label: '12 months' }]} />}
       />
 

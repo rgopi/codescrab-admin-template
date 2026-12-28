@@ -273,4 +273,8 @@ export default {
   'Creative': 'படைப்பாற்றல்',
   'Case studies': 'ஆய்வுகள்',
   'Minimal': 'எளிமை',
+  'Dashboard': 'டாஷ்போர்டு',
+  'Variants': 'வகைகள்',
+  'Forms and data': 'படிவங்களும் தரவும்',
+  'Resources': 'வளங்கள்',
 } satisfies Record<string, string>;

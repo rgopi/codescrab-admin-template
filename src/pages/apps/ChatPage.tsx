@@ -206,7 +206,7 @@ export default function ChatPage() {
 
   return (
     <>
-      <PageHeader title="Chat" description="Direct messages and team channels. The people are fictional and replies are scripted." breadcrumbs={[{ label: 'Applications' }, { label: 'Chat' }, { label: 'Full page' }]} />
+      <PageHeader title="Chat" description="Direct messages and team channels. The people are fictional and replies are scripted." />
       <div className="grid h-[calc(100vh-15rem)] min-h-[32rem] grid-cols-[minmax(0,1fr)] overflow-hidden rounded-card border border-border bg-surface md:grid-cols-[18rem_minmax(0,1fr)]">
         <aside className={cn('flex min-h-0 flex-col border-border md:border-e', conv && 'hidden md:flex')} aria-label="Conversations">
           <div className="border-b border-border p-3">
