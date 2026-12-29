@@ -1,0 +1,1 @@
+import{p as e,t}from"./react-Bd13sch2.js";import{t as n}from"./DocPageView-BYKtHJI0.js";import{n as r}from"./plugins-ChhPzpEa.js";var i=t(),a={docs:r,basePath:`/ui/plugins`,label:`Plugins`,singular:`plugin`,propsTitle:`Options`};function o(){let{slug:t=``}=e();return(0,i.jsx)(n,{slug:t,collection:a},t)}export{o as default};

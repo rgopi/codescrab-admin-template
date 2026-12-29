@@ -1,0 +1,1 @@
+import{t as e}from"./OrderForm-CWuF5GR0.js";import{t}from"./react-Bd13sch2.js";var n=t();function r(){return(0,n.jsx)(e,{})}export{r as default};

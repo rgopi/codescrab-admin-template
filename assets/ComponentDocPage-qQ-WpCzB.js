@@ -1,0 +1,1 @@
+import{p as e,t}from"./react-Bd13sch2.js";import{n}from"./components-DEuNKp9j.js";import{t as r}from"./DocPageView-BYKtHJI0.js";var i=t(),a={docs:n,basePath:`/ui/components`,label:`Components`,singular:`component`};function o(){let{slug:t=``}=e();return(0,i.jsx)(r,{slug:t,collection:a},t)}export{o as default};

@@ -1,0 +1,1 @@
+function e(e,t,n=[]){let r=[];for(let[i,a]of Object.entries(e))n.includes(i)||a===t[i]||(a===!0?r.push(i):a===!1?r.push(`${i}={false}`):typeof a==`number`?r.push(`${i}={${a}}`):r.push(`${i}="${a}"`));return r.length?` `+r.join(` `):``}export{e as t};

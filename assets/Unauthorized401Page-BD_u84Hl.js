@@ -1,0 +1,1 @@
+import{l as e}from"./index-CYLVCEcT.js";import{t}from"./react-Bd13sch2.js";var n=t();function r(){return(0,n.jsx)(e,{code:`401`,tone:`info`,title:`Please sign in to continue`,message:`You need to be signed in to see this page. Your session may have ended after a period of inactivity.`,primary:{label:`Sign in`,to:`/auth/login`,icon:`log-in`}})}export{r as default};

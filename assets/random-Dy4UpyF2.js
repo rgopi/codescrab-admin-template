@@ -1,0 +1,1 @@
+function e(e){let t=e>>>0||1;return()=>(t=t*1664525+0x3c6ef35f>>>0,t/4294967296)}export{e as t};

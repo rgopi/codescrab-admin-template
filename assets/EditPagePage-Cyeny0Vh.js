@@ -1,0 +1,1 @@
+import{h as e,t}from"./react-Bd13sch2.js";import{c as n}from"./data-B5GQjfxG.js";import{t as r}from"./PageForm-BG9tEm5V.js";var i=t();function a(){let[t]=e(),a=n(),o=a.find(e=>e.id===t.get(`id`))??a[1]??a[0];return(0,i.jsx)(r,{page:o},o.id)}export{a as default};

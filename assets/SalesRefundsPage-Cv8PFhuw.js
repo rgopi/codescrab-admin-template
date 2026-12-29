@@ -1,0 +1,1 @@
+import e from"./RefundsPage-BOSTEu3G.js";import{t}from"./react-Bd13sch2.js";var n=t();function r(){return(0,n.jsx)(e,{title:`Refunds`})}export{r as default};

@@ -1,0 +1,1 @@
+import{t as e}from"./PageForm-BG9tEm5V.js";import{t}from"./react-Bd13sch2.js";var n=t();function r(){return(0,n.jsx)(e,{})}export{r as default};

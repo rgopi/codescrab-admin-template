@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="ocean-blue" data-mode="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/app-icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="CodeScrab Admin: a complete Tailwind CSS admin dashboard template." />
+    <title>CodeScrab Admin</title>
+    <script>
+      // Apply the stored theme before first paint to avoid a flash of the wrong
+      // theme. Mirrors src/themes/theme-manager.ts (same keys and fallbacks).
+      (function () {
+        var themes = ['ocean-blue', 'emerald-grove', 'violet-nova', 'amber-sunset', 'golden-horizon', 'crimson-pulse'];
+        var root = document.documentElement;
+        var get = function (k) {
+          try { return localStorage.getItem(k); } catch (e) { return null; }
+        };
+        var theme = get('codescrab:theme');
+        var mode = get('codescrab:mode');
+        if (themes.indexOf(theme) < 0) theme = 'ocean-blue';
+        if (mode !== 'light' && mode !== 'dark') mode = 'system';
+        var dark = mode === 'dark' || (mode === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+        root.setAttribute('data-theme', theme);
+        root.setAttribute('data-mode', dark ? 'dark' : 'light');
+        try {
+          var layout = JSON.parse(get('codescrab:layout') || '{}');
+          if (layout.direction === 'rtl') root.setAttribute('dir', 'rtl');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CYLVCEcT.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-Bd13sch2.js">
+    <link rel="modulepreload" crossorigin href="/assets/useTheme-DLxHd0tE.js">
+    <link rel="modulepreload" crossorigin href="/assets/useLayout-D_eLdmzV.js">
+    <link rel="modulepreload" crossorigin href="/assets/Portal-Ua7rDUTq.js">
+    <link rel="modulepreload" crossorigin href="/assets/icons-B2psg4IL.js">
+    <link rel="modulepreload" crossorigin href="/assets/cn-b34zkr0p.js">
+    <link rel="modulepreload" crossorigin href="/assets/Toast-cZRR89uZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/tones-CeilQi8z.js">
+    <link rel="modulepreload" crossorigin href="/assets/Button-CrA0-iUG.js">
+    <link rel="modulepreload" crossorigin href="/assets/Field-6DJYQwtW.js">
+    <link rel="modulepreload" crossorigin href="/assets/Input-CP4FBLOq.js">
+    <link rel="modulepreload" crossorigin href="/assets/useFocusTrap-ejQjIBSa.js">
+    <link rel="modulepreload" crossorigin href="/assets/Modal-tU1K3ucu.js">
+    <link rel="modulepreload" crossorigin href="/assets/DialogManager-BZYIyvvr.js">
+    <link rel="modulepreload" crossorigin href="/assets/pages-WkKotCi7.js">
+    <link rel="modulepreload" crossorigin href="/assets/useNavigation-D_EPAC-F.js">
+    <link rel="modulepreload" crossorigin href="/assets/Can-yi_CLK2c.js">
+    <link rel="modulepreload" crossorigin href="/assets/Logo-BZXTQwJf.js">
+    <link rel="modulepreload" crossorigin href="/assets/offline-cBMpUZBo.js">
+    <link rel="modulepreload" crossorigin href="/assets/ModeToggle-C0HwMIX5.js">
+    <link rel="modulepreload" crossorigin href="/assets/ThemeSwatch-CUH12R-4.js">
+    <link rel="modulepreload" crossorigin href="/assets/LayoutOptions-Cqv1ZMsg.js">
+    <link rel="modulepreload" crossorigin href="/assets/useDismiss-f9DqF99B.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Cppbexq6.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

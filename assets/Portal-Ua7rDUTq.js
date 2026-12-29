@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{_ as t}from"./react-Bd13sch2.js";var n=e(t(),1);function r({children:e}){return typeof document>`u`?null:(0,n.createPortal)(e,document.body)}export{r as t};

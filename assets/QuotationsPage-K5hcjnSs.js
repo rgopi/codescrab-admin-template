@@ -1,0 +1,1 @@
+import{t as e}from"./BillingDocsPage-DStUpWYg.js";import{t}from"./react-Bd13sch2.js";var n=t();function r(){return(0,n.jsx)(e,{kind:`quotation`})}export{r as default};

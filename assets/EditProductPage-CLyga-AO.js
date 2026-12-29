@@ -1,0 +1,1 @@
+import{h as e,t}from"./react-Bd13sch2.js";import{b as n}from"./data-B51Xvj_v.js";import{t as r}from"./ProductForm-CeZ4sS8u.js";var i=t();function a(){let[t]=e(),a=n(),o=a.find(e=>e.id===t.get(`id`))??a[0];return(0,i.jsx)(r,{product:o},o.id)}export{a as default};

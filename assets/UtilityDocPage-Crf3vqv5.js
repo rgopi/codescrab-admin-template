@@ -1,0 +1,1 @@
+import{p as e,t}from"./react-Bd13sch2.js";import{t as n}from"./DocPageView-BYKtHJI0.js";import{t as r}from"./utilities-BxXRmMLg.js";var i=t(),a={docs:r,basePath:`/ui/utilities`,label:`Utilities`,singular:`utility`};function o(){let{slug:t=``}=e();return(0,i.jsx)(n,{slug:t,collection:a},t)}export{o as default};
