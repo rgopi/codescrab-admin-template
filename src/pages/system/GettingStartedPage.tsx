@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '@/components/navigation/PageHeader';
+import { REPOSITORY_URL } from '@/configuration/links';
 import { LISTED_PAGES } from '@/configuration/pages';
 import { THEMES } from '@/configuration/theme.config';
 import { useLayout } from '@/hooks/useLayout';
 import { useTheme } from '@/hooks/useTheme';
+import { useI18n } from '@/i18n';
 import { Icon } from '@/icons/Icon';
 import { cn } from '@/utilities/cn';
 
@@ -33,7 +35,8 @@ const PHASES: [name: string, done: boolean][] = [
 export default function GettingStartedPage() {
   const { settings, setPaletteOpen, setCustomizerOpen } = useLayout();
   const { theme, resolvedMode } = useTheme();
-  const themeName = THEMES.find((t) => t.id === theme)?.name;
+  const { t } = useI18n();
+  const themeName = THEMES.find((x) => x.id === theme)?.name;
   const done = PHASES.filter(([, d]) => d).length;
 
   return (
@@ -43,6 +46,14 @@ export default function GettingStartedPage() {
         description="A Tailwind CSS admin template with its own components, plugins and icons. Use this page to find your way around."
         actions={
           <>
+            <a
+              href={REPOSITORY_URL}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex items-center gap-2 rounded-control border border-border bg-surface px-3 py-2 text-sm font-medium text-fg hover:bg-surface-muted"
+            >
+              <Icon name="github" size={17} /> {t('GitHub repository')}
+            </a>
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}

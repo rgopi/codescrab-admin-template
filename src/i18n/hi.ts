@@ -219,6 +219,8 @@ export default {
   'Account menu': 'खाता मेनू',
   'My profile': 'मेरी प्रोफ़ाइल',
   'Customize layout': 'लेआउट बदलें',
+  'View on GitHub': 'GitHub पर देखें',
+  'GitHub repository': 'GitHub रिपॉज़िटरी',
   'Sign out': 'साइन आउट',
   'Preview as role': 'भूमिका के रूप में देखें',
   'Administrator': 'प्रशासक',

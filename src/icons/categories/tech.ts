@@ -156,6 +156,7 @@ export const moreDevelopmentIcons = defineIcons('development', [
   ['git-fork', circle(6, 5, 2) + circle(18, 5, 2) + circle(12, 19, 2) + path('M6 7v1.5a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 11.5V17'), ['fork', 'copy repository']],
   ['git-compare', circle(6, 6, 2) + circle(18, 18, 2) + path('M6 8v8a3 3 0 0 0 3 3h5M18 16V8a3 3 0 0 0-3-3h-5M12 16.5 14.5 19 12 21.5M12 7.5 9.5 5 12 2.5'), ['diff', 'compare']],
   ['repository', path('M5 19.5v-15A1.5 1.5 0 0 1 6.5 3H19v14.5H6.5A1.5 1.5 0 0 0 5 19a1.5 1.5 0 0 0 1.5 1.5H8') + path('M11 18.5V22l1.5-1 1.5 1v-3.5'), ['repo', 'project', 'source']],
+  ['github', path('M9.3 15.3C6.2 14.9 4.5 13 4.5 9.8c0-1.4.4-2.5 1.2-3.4-.3-1-.2-2.2.2-3.4 1.3 0 2.5.6 3.6 1.4a10.5 10.5 0 0 1 5 0c1.1-.8 2.3-1.4 3.6-1.4.4 1.2.5 2.4.2 3.4.8.9 1.2 2 1.2 3.4 0 3.2-1.7 5.1-4.8 5.5.5.6.8 1.3.8 2.2v4M9.3 15.3c-.5.6-.8 1.3-.8 2.2v4M8.5 18.8c-2.6.6-3.3-.6-4-1.7-.4-.6-.9-1-1.5-1.1'), ['source code', 'repository', 'open source']],
   ['api', rect(3, 7, 18, 10, 2) + path('M6 14.5 7.5 9.5 9 14.5M6.5 13h2M11 14.5v-5h1.5a1.5 1.5 0 0 1 0 3H11M16.5 9.5v5'), ['endpoint', 'interface', 'integration']],
   ['webhook', circle(6, 17, 2.5) + circle(18, 17, 2.5) + circle(12, 6, 2.5) + path('M8.5 17h7M10.8 8.3 7.3 14.8M13.2 8.3l3.5 6.5'), ['callback', 'event hook', 'integration']],
   ['function', path('M9.5 20c2 0 2.5-1.5 3-4l2-9.5c.5-2.5 1-4 3-4M8 10h9'), ['fx', 'formula', 'method']],

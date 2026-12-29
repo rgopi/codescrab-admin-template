@@ -219,6 +219,8 @@ export default {
   'Account menu': 'கணக்கு மெனு',
   'My profile': 'என் சுயவிவரம்',
   'Customize layout': 'தளவமைப்பை மாற்று',
+  'View on GitHub': 'GitHub-இல் காண்க',
+  'GitHub repository': 'GitHub களஞ்சியம்',
   'Sign out': 'வெளியேறு',
   'Preview as role': 'பங்காகக் காண்க',
   'Administrator': 'நிர்வாகி',

@@ -219,6 +219,8 @@ export default {
   'Account menu': 'قائمة الحساب',
   'My profile': 'ملفي الشخصي',
   'Customize layout': 'تخصيص التخطيط',
+  'View on GitHub': 'عرض على GitHub',
+  'GitHub repository': 'مستودع GitHub',
   'Sign out': 'تسجيل الخروج',
   'Preview as role': 'معاينة كدور',
   'Administrator': 'مسؤول',

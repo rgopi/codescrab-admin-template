@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { REPOSITORY_URL } from '@/configuration/links';
 import { isRegistered } from '@/configuration/pages';
 import { useLayout } from '@/hooks/useLayout';
 import { Icon } from '@/icons/Icon';
@@ -6,6 +7,7 @@ import { LANGUAGES, useI18n, type Lang } from '@/i18n';
 import { ROLES, setRole, useCanOpen, useRole, type RoleId } from '@/services/access';
 import { currentUser } from '@/services/session';
 import { Select } from '@/components/forms/Input';
+import { cn } from '@/utilities/cn';
 import { useSwitchLanguage } from './LanguageMenu';
 import { NavbarPopover } from './NavbarPopover';
 
@@ -62,6 +64,11 @@ export function UserMenu() {
               <Icon name="sliders" size={18} className="text-fg-subtle" />
               {t('Customize layout')}
             </button>
+            {/* The navbar shows this link from the sm breakpoint up. */}
+            <a href={REPOSITORY_URL} target="_blank" rel="noreferrer noopener" onClick={close} className={cn(itemClass, 'sm:hidden')}>
+              <Icon name="github" size={18} className="text-fg-subtle" />
+              {t('View on GitHub')}
+            </a>
           </div>
           <div className="grid gap-2 border-t border-border p-3">
             <label className="grid gap-1 text-xs font-medium text-fg-muted">

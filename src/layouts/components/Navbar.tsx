@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { ThemeSwitcher } from '@/components/theme/ThemeSwitcher';
+import { REPOSITORY_URL } from '@/configuration/links';
 import { useLayout } from '@/hooks/useLayout';
 import { useI18n } from '@/i18n';
 import { useTheme } from '@/hooks/useTheme';
@@ -87,6 +88,16 @@ export function Navbar({ brand, className }: { brand?: ReactNode; className?: st
             <LanguageMenu />
           </div>
           <ThemeSwitcher variant="bar" className="hidden sm:inline-block" />
+          <a
+            href={REPOSITORY_URL}
+            target="_blank"
+            rel="noreferrer noopener"
+            aria-label={t('View on GitHub')}
+            title={t('View on GitHub')}
+            className={cn(iconButton, 'hidden sm:grid')}
+          >
+            <Icon name="github" />
+          </a>
           <NotificationsMenu />
           <button type="button" aria-label={t('Customize layout')} onClick={() => setCustomizerOpen(true)} className={iconButton}>
             <Icon name="settings" />
